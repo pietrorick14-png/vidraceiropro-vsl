@@ -911,7 +911,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
     <div class="plans">
       <article class="plan">
         <div><h3>Individual</h3><p class="who">Pra quem toca a vidraçaria sozinho</p></div>
-        <div><div class="price"><span class="cur">R$</span><span class="val" data-m="89,90" data-a="66,58">89,90</span><span class="per">/mês</span></div><p class="price-sub" data-m="" data-a="R$ 799 por ano · economia de R$ 279,80"></p></div>
+        <div><div class="price"><span class="cur">R$</span><span class="val" data-m="89,90" data-a="54,75">89,90</span><span class="per">/mês</span></div><p class="price-sub" data-m="" data-a="R$ 657 por ano · economia de R$ 421,80"></p></div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Todos os projetos em 3D</li>
           <li><svg><use href="#i-check"/></svg>Orçamento, lucro e PDF</li>
@@ -925,7 +925,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
       <article class="plan hi">
         <span class="ribbon">Pra vidraçaria com equipe</span>
         <div><h3>Equipe</h3><p class="who">Você, o medidor e o instalador na mesma conta</p></div>
-        <div><div class="price"><span class="cur">R$</span><span class="val" data-m="119,90" data-a="91,58">119,90</span><span class="per">/mês</span></div><p class="price-sub" data-m="" data-a="R$ 1.099 por ano · economia de R$ 339,80"></p></div>
+        <div><div class="price"><span class="cur">R$</span><span class="val" data-m="119,90" data-a="83,08">119,90</span><span class="per">/mês</span></div><p class="price-sub" data-m="" data-a="R$ 997 por ano · economia de R$ 441,80"></p></div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Tudo do Individual</li>
                     <li><svg><use href="#i-check"/></svg>Celulares e computadores sem limite</li>
@@ -1092,8 +1092,8 @@ const FN = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-site', 
 
   /* assinar: pergunta se paga no cartão ou no Pix */
   const ps = document.getElementById('psheet');
-  const PRECO = {individual:{nome:'Individual', mensal:{c:'89,90', p:'99,90'}, anual:{c:'799', p:'799'}},
-                 equipe:{nome:'Equipe', mensal:{c:'119,90', p:'129,90'}, anual:{c:'1.099', p:'1.099'}}};
+  const PRECO = {individual:{nome:'Individual', mensal:{c:'89,90', p:'99,90'}, anual:{c:'657', p:'657'}},
+                 equipe:{nome:'Equipe', mensal:{c:'119,90', p:'129,90'}, anual:{c:'997', p:'997'}}};
   let psVolta = null;
   const psFecha = () => { ps.hidden = true; document.body.style.overflow = ''; if (psVolta) psVolta.focus(); };
   document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
