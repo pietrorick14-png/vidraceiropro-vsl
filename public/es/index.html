@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidraceiro Pro</title>
+<meta name="description" content="Proyecto en 3D y presupuesto listo en el celular para vidrieros y carpinteros de aluminio. Manda el enlace por WhatsApp y cierra más presupuestos.">
+<!-- Utmify: rastreamento de UTMs -->
+<script src="/radar.js" data-pixels="1447247143568249"></script>
+<!-- Utmify: pixel de conversão do Vidraceiro Pro -->
+<!-- Meta: pixel antigo do Vidraceiro Pro (1586880086287607), roda junto com o da Utmify -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1586880086287607');fbq('trackSingle','1586880086287607','PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1586880086287607&ev=PageView&noscript=1"/></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Página de um mundo só (escura, cor do app). Ideia de layout: o vidro e a cota de medida — linhas de dimensão com "cm" atravessam a página como numa planta técnica. */
+  --ink:#061316;
+  --panel:#0b1f23;
+  --panel-2:#0f282d;
+  --line:rgba(140,220,228,.16);
+  --text:#eaf5f4;
+  --muted:#93aeb0;
+  --teal:#3fd6cf;
+  --gold:#f7c448;
+  --red:#ff7a6b;
+  --ok:#3ee08f;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:22px;
+  --gut:clamp(16px,4.5vw,40px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+html,body{overscroll-behavior-x:none}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.55 var(--f-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-stretch:118%;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(32px,6.4vw,58px);font-weight:850}
+h3{font-size:22px;font-weight:800;font-stretch:108%}
+p{margin:0}
+.wrap{width:min(1160px,100% - var(--gut)*2);margin-inline:auto}
+.gold{color:var(--gold)}
+.teal{color:var(--teal)}
+.mono{font-family:var(--f-mono);font-weight:500;letter-spacing:.02em}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+.tag::before{content:"";width:22px;height:1px;background:currentColor;box-shadow:-3px 0 0 -0px currentColor}
+.lede{color:var(--muted);font-size:clamp(17px,2.1vw,20px);max-width:58ch}
+section{position:relative;padding:clamp(72px,11vw,128px) 0}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(32px,5vw,56px)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ---------- botões ---------- */
+.btn{--bg:var(--gold);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:999px;border:0;background:var(--bg);color:#1b1404;font:800 17px/1 var(--f-display);font-stretch:112%;letter-spacing:.01em;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px -10px rgba(247,196,72,.55),inset 0 -3px 0 rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(247,196,72,.7),inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px}
+.btn.ghost{--bg:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--teal)}
+.btn.block{width:100%}
+
+/* ---------- cota (linha de dimensão) ---------- */
+.dim{position:absolute;display:flex;align-items:center;justify-content:center;color:var(--teal);pointer-events:none}
+.dim i{position:absolute;background:currentColor;opacity:.7}
+.dim span{position:relative;font:700 12px/1 var(--f-mono);background:var(--ink);padding:5px 8px;border-radius:6px;border:1px solid rgba(63,214,207,.45);white-space:nowrap}
+.dim.h{height:20px}
+.dim.h i.l{left:0;right:0;top:50%;height:1px}
+.dim.h i.a,.dim.h i.b{top:2px;bottom:2px;width:1px}
+.dim.h i.a{left:0}.dim.h i.b{right:0}
+.dim.v{width:20px}
+.dim.v i.l{top:0;bottom:0;left:50%;width:1px}
+.dim.v i.a,.dim.v i.b{left:2px;right:2px;height:1px}
+.dim.v i.a{top:0}.dim.v i.b{bottom:0}
+.dim.v span{writing-mode:vertical-rl;transform:rotate(180deg);padding:8px 5px}
+
+/* ---------- topo ---------- */
+.top{position:absolute;inset:0 0 auto;z-index:5;padding:18px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px/1 var(--f-display);font-stretch:110%}
+.brand img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(63,214,207,.35))}
+.top .mini{font:600 13px/1 var(--f-mono);color:var(--muted)}
+
+.hero{padding:104px 0 clamp(56px,9vw,96px);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;z-index:-1;background:
+  radial-gradient(60% 50% at 78% 38%,rgba(63,214,207,.20),transparent 70%),
+  radial-gradient(40% 35% at 10% 10%,rgba(247,196,72,.10),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(70% 60% at 70% 40%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(70% 60% at 70% 40%,#000 10%,transparent 75%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(42px,8.4vw,92px);font-weight:900;font-stretch:122%;line-height:.94}
+.hero h1 .l2{display:block;color:var(--gold)}
+.hero .lede{margin-top:22px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--muted);font-size:15px}
+.proof b{color:var(--text)}
+.proof span{display:inline-flex;align-items:center;gap:8px}
+.proof svg{width:18px;height:18px;color:var(--teal)}
+
+.stage{position:relative;justify-self:center;width:min(330px,78vw);padding:34px 0 0 34px}
+.phone{position:relative;border-radius:42px;padding:10px;background:linear-gradient(160deg,#1d3a40,#071518 55%,#14292d);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(160,230,235,.18),inset 0 0 0 1px rgba(255,255,255,.04)}
+.phone .scr{position:relative;border-radius:33px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.phone .scr.tall{aspect-ratio:480/1006}
+.phone video,.phone img.poster{width:100%;height:100%;object-fit:cover}
+.phone::before{content:"";position:absolute;top:18px;left:50%;width:84px;height:22px;transform:translateX(-50%);border-radius:20px;background:#000;z-index:2}
+.stage .dim.h{top:0;left:44px;right:10px}
+.stage .dim.v{left:0;top:44px;bottom:10px}
+.badge-float{position:absolute;right:-14px;bottom:56px;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(8,26,30,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 18px 40px -18px #000;font-size:14px;line-height:1.25}
+.badge-float b{display:block;font:800 18px/1 var(--f-display);font-stretch:110%;color:var(--ok)}
+.badge-float .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(62,224,143,.15);color:var(--ok)}
+.badge-float .dot svg{width:18px;height:18px}
+
+/* animação de entrada (parte já visível em repouso) */
+@media (prefers-reduced-motion:no-preference){
+  .hero .stage{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+  .stage .dim.h{animation:drawx .9s .45s cubic-bezier(.6,0,.2,1) both;transform-origin:left}
+  .stage .dim.v{animation:drawy .9s .65s cubic-bezier(.6,0,.2,1) both;transform-origin:bottom}
+  .badge-float{animation:pop .6s 1.2s cubic-bezier(.2,1.4,.4,1) both}
+  .hero h1 .l2{animation:glint 1.4s .3s ease both}
+}
+@keyframes rise{from{transform:translateY(40px) rotate(2deg)}to{transform:none}}
+@keyframes drawx{from{transform:scaleX(.08)}to{transform:none}}
+@keyframes drawy{from{transform:scaleY(.08)}to{transform:none}}
+@keyframes pop{from{transform:scale(.6)}to{transform:none}}
+@keyframes glint{from{filter:brightness(1.8)}to{filter:none}}
+
+/* ---------- faixa de modelos ---------- */
+.ticker{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;padding:16px 0}
+.ticker .track{display:flex;gap:44px;width:max-content;font:800 clamp(18px,2.6vw,26px)/1 var(--f-display);font-stretch:120%;text-transform:uppercase;white-space:nowrap}
+.ticker .track span{display:inline-flex;align-items:center;gap:44px}
+.ticker .track span::after{content:"";width:10px;height:10px;border:2px solid var(--gold);transform:rotate(45deg)}
+.ticker .track em{font-style:normal;color:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.ticker .track{animation:tick 38s linear infinite}}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- dor (cartões empilhando) ---------- */
+.pain{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,72px)}
+.pain .sec-head{position:sticky;top:90px;align-self:start}
+.stack{display:grid;gap:22px;padding-bottom:20px}
+.card-pain{position:sticky;top:calc(96px + var(--i)*18px);min-height:210px;padding:28px;border-radius:var(--r);background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);box-shadow:0 -18px 40px -24px #000;transform:rotate(calc((var(--i) - 1.5)*.6deg))}
+.card-pain .n{font:700 13px/1 var(--f-mono);color:var(--red);letter-spacing:.06em}
+.card-pain h3{margin:14px 0 10px;font-size:clamp(24px,3.2vw,32px)}
+.card-pain p{color:var(--muted)}
+.card-pain .x{position:absolute;right:22px;top:22px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,122,107,.12);color:var(--red)}
+.card-pain .x svg{width:20px;height:20px}
+
+/* ---------- antes x depois ---------- */
+.ba{position:relative;max-width:560px;margin-inline:auto;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -40px #000;--pos:50%;touch-action:pan-y;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--pos))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--gold);transform:translateX(-1px);pointer-events:none}
+.ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:56px;height:56px;transform:translate(-50%,-50%);border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1404' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lbl{position:absolute;top:16px;padding:8px 12px;border-radius:10px;font:700 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.ba .lbl.l{left:16px;background:rgba(0,0,0,.65);color:#fff}
+.ba .lbl.r{right:16px;background:var(--teal);color:#032321}
+.ba-cap{display:flex;justify-content:space-between;gap:16px;max-width:560px;margin:18px auto 0;color:var(--muted);font-size:15px}
+.ba-cap b{color:var(--text)}
+
+/* ---------- passos ---------- */
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,6vw,96px)}
+.steps .sticky{position:sticky;top:80px;align-self:start;display:grid;place-items:center;padding:20px 0}
+.steps .sticky .phone{width:min(300px,70vw)}
+.steps .sticky video{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+.steps .sticky video.on{opacity:1}
+.step{min-height:70vh;display:grid;align-content:center;gap:14px;padding:24px 0;opacity:.35;transition:opacity .4s}
+.step.on{opacity:1}
+.step .num{font:900 clamp(72px,11vw,120px)/.8 var(--f-display);font-stretch:125%;color:transparent;-webkit-text-stroke:1.5px var(--teal)}
+.step.on .num{color:var(--teal);-webkit-text-stroke:0}
+.step h3{font-size:clamp(28px,4vw,40px)}
+.step p{color:var(--muted);max-width:42ch}
+.step .phone{display:none;width:min(260px,72vw);margin-top:14px}
+
+/* ---------- carrossel 3D ---------- */
+.models{overflow:hidden}
+.rail{width:min(1160px,100% - var(--gut)*2);margin-inline:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:6px 0 10px}
+
+.model{border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+@media (max-width:900px){.rail{grid-template-columns:repeat(2,1fr);gap:12px}.model .cap{padding:10px 12px 12px}.model .cap b{font-size:15px}.model .cap span{font-size:11px}}
+.model.mid{border-color:rgba(63,214,207,.6)}
+.model .vid{aspect-ratio:9/16;background:#0a1a1d}
+.model video{width:100%;height:100%;object-fit:cover}
+.model .cap{padding:14px 16px 16px;display:grid;gap:4px}
+.model .cap b{font:800 18px/1.1 var(--f-display);font-stretch:112%}
+.model .cap span{font:500 12px/1.2 var(--f-mono);color:var(--teal)}
+.rail-nav{display:flex;justify-content:center;gap:12px}
+.rail-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.rail-nav button:hover{border-color:var(--teal)}
+.rail-nav svg{width:22px;height:22px}
+
+/* ---------- funções ---------- */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.feat{position:relative;display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:end;padding:26px;border-radius:var(--r);background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);overflow:hidden}
+.feat::before{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(rgba(63,214,207,.18),transparent 70%)}
+.feat .txt{display:grid;gap:10px;align-self:start;position:relative}
+.feat .k{font:700 12px/1 var(--f-mono);color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.feat h3{font-size:clamp(22px,2.6vw,28px)}
+.feat p{color:var(--muted);font-size:16px}
+.feat .phone{border-radius:26px;padding:6px;margin-bottom:-60px}
+.feat .phone::before{display:none}
+.feat .phone .scr{border-radius:21px}
+.feat.wide{grid-column:span 2;grid-template-columns:1fr 210px}
+
+/* ---------- cliente ---------- */
+.client{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,6vw,80px);align-items:center}
+.wa{max-width:430px;border-radius:26px;overflow:hidden;background:#0b141a;border:1px solid #1f2c33;box-shadow:0 40px 80px -40px #000}
+.wa-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#1f2c33}
+.wa-head .av{width:38px;height:38px;border-radius:50%;background:#2a3942;display:grid;place-items:center;font:700 15px/1 var(--f-body);color:#d1d7db}
+.wa-head b{display:block;font-size:16px}
+.wa-head small{color:#8696a0;font-size:13px}
+.wa-body{display:grid;gap:10px;padding:18px 14px 20px;background:#0b141a radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/18px 18px}
+.msg{max-width:88%;padding:8px 10px 6px;border-radius:10px;font-size:15px;line-height:1.4;position:relative}
+.msg time{display:block;text-align:right;font-size:11px;color:rgba(233,237,239,.6);margin-top:3px}
+.msg.out{justify-self:end;background:#005c4b;border-top-right-radius:2px}
+.msg.in{justify-self:start;background:#202c33;border-top-left-radius:2px}
+.msg .lnk{color:#53bdeb;word-break:break-all}
+.preview{display:grid;grid-template-columns:64px 1fr;gap:10px;margin:-2px -4px 8px;padding:8px;border-radius:8px;background:rgba(0,0,0,.25)}
+.preview img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.preview b{font-size:14px;display:block}
+.preview small{color:rgba(233,237,239,.7);font-size:12px}
+.msg.anim{transform-origin:bottom right}
+.in.anim{transform-origin:bottom left}
+.wa.go .msg.anim{animation:msgin .5s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--d)}
+@keyframes msgin{from{transform:translateY(10px) scale(.92)}to{transform:none}}
+.client .phone{width:min(290px,72vw)}
+.stamp{position:absolute;left:50%;bottom:16%;z-index:3;transform:translateX(-50%) rotate(-8deg);padding:10px 18px;border:3px solid var(--ok);border-radius:12px;color:var(--ok);background:rgba(4,30,20,.82);font:900 22px/1 var(--f-display);font-stretch:120%;letter-spacing:.04em;white-space:nowrap}
+.client-txt{display:grid;gap:18px;margin-top:28px;max-width:430px}
+.client-txt li{display:flex;gap:12px;color:var(--muted)}
+.client-txt ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.client-txt li svg{flex:0 0 22px;height:22px;color:var(--ok);margin-top:2px}
+.client-txt li b{color:var(--text)}
+
+/* ---------- calculadora ---------- */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.calc .box{padding:clamp(22px,3.5vw,36px);border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
+.field{display:grid;gap:10px;margin-bottom:26px}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.field output{font:700 18px/1 var(--f-mono);color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--teal) var(--fill,50%),#1d3b40 var(--fill,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--teal) var(--fill,50%),#1d3b40 var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--gold);border:4px solid var(--ink);box-shadow:0 0 0 1px var(--gold)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--gold);border:4px solid var(--ink)}
+.res{display:grid;gap:18px;align-content:start}
+.bars{display:grid;gap:14px}
+.bar{display:grid;gap:8px}
+.bar .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--muted)}
+.bar .row b{font:700 17px/1 var(--f-mono);color:var(--text);font-variant-numeric:tabular-nums}
+.bar .t{height:16px;border-radius:8px;background:#12292e;overflow:hidden}
+.bar .t i{display:block;height:100%;width:var(--w);border-radius:8px;background:#46666a;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar.up .t i{background:linear-gradient(90deg,var(--teal),var(--gold))}
+.bar.up .row b{color:var(--gold)}
+.plus{padding:20px;border-radius:16px;background:rgba(247,196,72,.08);border:1px solid rgba(247,196,72,.35)}
+.plus small{display:block;color:var(--muted);font-size:14px}
+.plus strong{display:block;font:900 clamp(36px,5.4vw,52px)/1.05 var(--f-display);font-stretch:118%;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:6px}
+.fine{font-size:13px;color:var(--muted)}
+
+/* ---------- depoimentos ---------- */
+.star{display:grid;grid-template-columns:auto 1fr;gap:clamp(22px,5vw,64px);align-items:center;padding:clamp(20px,4vw,40px);border-radius:28px;background:linear-gradient(135deg,rgba(247,196,72,.13),rgba(63,214,207,.06) 60%,transparent),var(--panel);border:1.5px solid rgba(247,196,72,.5);box-shadow:0 40px 80px -50px rgba(247,196,72,.45);margin-bottom:28px}
+.star .wshot{border-color:rgba(247,196,72,.55)}
+.star-play{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.55))}
+.star-play span{animation:pulse 1.4s ease-in-out infinite}
+.star-cta{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);white-space:nowrap;font:800 16px/1 var(--f-body);font-style:normal;color:#1b1404;background:var(--gold);padding:12px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.45);animation:blink 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(247,196,72,.7),0 12px 30px rgba(0,0,0,.5)}50%{transform:scale(1.12);box-shadow:0 0 0 22px rgba(247,196,72,0),0 12px 30px rgba(0,0,0,.5)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.55}}
+.star-txt{display:grid;gap:12px;max-width:520px}
+.star-tag{justify-self:start;padding:8px 14px;border-radius:999px;background:var(--gold);color:#1b1404;font:800 13px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase}
+.star-name{font-size:clamp(34px,5vw,52px);font-stretch:120%}
+.star-where{color:var(--teal);font:700 15px/1.3 var(--f-mono);letter-spacing:.03em;text-transform:uppercase}
+.star-q{margin:6px 0 0;font:800 clamp(21px,2.6vw,28px)/1.3 var(--f-body);text-wrap:balance}
+.star-q2{font:800 20px/1.3 var(--f-body);color:var(--gold)}
+.star-note{color:var(--muted);font-size:15px}
+.star-bridge{margin:8px 0 14px;font-size:clamp(18px,2.2vw,21px);color:var(--muted)}
+.star-bridge b{color:var(--text)}
+@media (max-width:760px){.star{grid-template-columns:1fr;justify-items:center;text-align:center}.star-txt{justify-items:center}.star-tag{justify-self:center}}
+.trail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--gut) 18px;scrollbar-width:none;scroll-padding-inline:var(--gut)}
+.trail::-webkit-scrollbar{display:none}
+.wcard{flex:0 0 auto;scroll-snap-align:start;margin:0;display:grid;gap:10px;justify-items:center}
+.wshot{position:relative;height:min(calc(100svh - 190px),640px);aspect-ratio:9/19.5;border-radius:30px;overflow:hidden;background:#000;border:6px solid #1a2f33;box-shadow:0 0 0 1px rgba(160,230,235,.18),0 30px 60px -30px #000}
+.wshot img,.wshot video{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.wplay{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.4));cursor:pointer}
+.wplay span{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1b1404;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.wplay svg{width:28px;height:28px;margin-left:4px}
+.wcard.on .wplay{display:none}
+.wlab{display:flex;align-items:center;gap:8px;font:600 12px/1.2 var(--f-mono);color:var(--ok);letter-spacing:.04em;text-transform:uppercase}
+.wlab svg{width:14px;height:14px}
+.tnav{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--muted);font-size:14px}
+.tnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.tnav button:hover{border-color:var(--teal)}
+.tnav svg{width:20px;height:20px}
+
+
+/* ---------- planos ---------- */
+.toggle{display:inline-flex;padding:5px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin-inline:auto}
+.toggle button{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:var(--muted);font:700 15px/1 var(--f-body);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--text);color:var(--ink)}
+.toggle button em{font-style:normal;color:var(--ok);margin-left:6px}
+.toggle button[aria-pressed=true] em{color:#0a7a45}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,400px));justify-content:center;gap:18px;margin-top:32px}
+.plan{position:relative;display:grid;gap:18px;align-content:start;padding:30px;border-radius:26px;background:var(--panel);border:1px solid var(--line)}
+.plan.hi{background:linear-gradient(180deg,#123137,#0b1f23 60%);border-color:rgba(63,214,207,.55);box-shadow:0 30px 70px -40px rgba(63,214,207,.5)}
+.plan .who{color:var(--muted);font-size:15px}
+.plan h3{font-size:28px}
+.price{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.price .cur{font:700 20px/1 var(--f-display)}
+.price .val{font:900 clamp(48px,7vw,64px)/1 var(--f-display);font-stretch:115%}
+.price .per{color:var(--muted)}
+.price-sub{min-height:22px;font-size:14px;color:var(--ok)}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px}
+.plan li{display:flex;gap:10px}
+.plan li svg{flex:0 0 20px;height:20px;color:var(--teal);margin-top:2px}
+.plan .ribbon{position:absolute;top:-13px;left:30px;padding:7px 12px;border-radius:999px;background:var(--teal);color:#032321;font:700 12px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase}
+.pixlink{justify-self:center;border:0;background:none;color:var(--muted);font:600 14px/1 var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+.pixlink:hover{color:var(--text)}
+.pay{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin-top:24px;color:var(--muted);font-size:14px}
+.pay span{display:inline-flex;gap:8px;align-items:center}
+.pay svg{width:18px;height:18px;color:var(--teal)}
+.math{max-width:760px;margin:36px auto 0;padding:22px 24px;border-radius:18px;border:1px solid var(--line);display:flex;gap:18px;align-items:center}
+.math .big{font:900 34px/1 var(--f-display);font-stretch:118%;color:var(--gold);white-space:nowrap}
+.math p{color:var(--muted)}
+.math b{color:var(--text)}
+
+/* ---------- garantia ---------- */
+.guarantee{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,5vw,56px);align-items:center;padding:clamp(26px,5vw,48px);border-radius:28px;background:linear-gradient(120deg,#13262a,#0b1c20);border:1px solid var(--line)}
+.seal{width:clamp(130px,20vw,180px);aspect-ratio:1}
+@media (prefers-reduced-motion:no-preference){.seal .ring{animation:spin 26s linear infinite;transform-origin:50% 50%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+.faq details{border-radius:18px;background:var(--panel);border:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 22px;font:700 18px/1.3 var(--f-body)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:0 0 14px;height:14px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(45deg) translateY(-4px);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq details p{padding:0 22px 22px;color:var(--muted)}
+
+/* ---------- final ---------- */
+.final{text-align:center;overflow:hidden}
+.final h2{font-size:clamp(38px,8vw,84px);font-stretch:122%}
+.final .lede{margin:20px auto 32px}
+.final::before{content:"";position:absolute;inset:auto 0 -40% 0;height:80%;background:radial-gradient(50% 60% at 50% 100%,rgba(247,196,72,.18),transparent 70%);z-index:-1}
+footer{padding:36px 0 120px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+
+/* barra fixa no celular */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:20px;background:rgba(8,24,28,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 20px 40px -10px #000;transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.dock.show{transform:none}
+.dock small{display:block;color:var(--muted);font-size:12px}
+.dock b{font:800 17px/1.1 var(--f-display);font-stretch:112%}
+.dock .btn{min-height:50px;padding:0 20px;font-size:16px}
+
+.toast{position:fixed;left:50%;top:18px;z-index:30;transform:translate(-50%,-160%);padding:14px 18px;border-radius:14px;background:#14302f;border:1px solid var(--teal);color:var(--text);font-size:15px;max-width:min(92vw,460px);transition:transform .35s,visibility .35s;visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+
+/* ---------- celular ---------- */
+@media (max-width:900px){
+  .hero-grid,.pain,.steps,.client,.calc{grid-template-columns:1fr}
+  .hero{padding-top:92px}
+  .stage{margin-top:12px}
+  .pain .sec-head{position:static}
+  .steps .sticky{display:none}
+  .step{min-height:0;opacity:1;padding:8px 0 28px}
+  .step .num{color:var(--teal);-webkit-text-stroke:0}
+  .step .phone{display:block}
+  .feats{grid-template-columns:1fr}
+  .feat,.feat.wide{grid-column:auto;grid-template-columns:1fr 118px;padding:22px}
+  .client .phone{margin-inline:auto}
+  .plans{grid-template-columns:minmax(0,440px)}
+  .guarantee{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .math{flex-direction:column;text-align:center}
+  .dock{display:flex}
+  .top .mini{display:none}
+}
+@media (max-width:420px){
+  body{font-size:16px}
+  .feat,.feat.wide{grid-template-columns:1fr 96px}
+  .card-pain{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- iPhone: nada passa da largura da tela ---------- */
+html,body{max-width:100%}
+img,video,svg,iframe{max-width:100%}
+.sec-head>*,.hero-grid>*,.pain>*,.stack>*,.steps>*,.step>*,.rail>*,.feats>*,.feat>*,.feat .txt>*,.client>*,.wa-body>*,.preview>*,.client-txt>*,.client-txt ul>*,.star>*,.star-txt>*,.plans>*,.plan>*,.plan ul>*,.guarantee>*,.faq>*{min-width:0}
+.wa{width:100%}
+.wa-body,.plan,.client-txt ul,.plan ul,.faq,.star-txt,.stack{grid-template-columns:minmax(0,1fr)}
+.msg,.client-txt li span,.plan li,.faq *{overflow-wrap:anywhere}
+.pay{flex-wrap:wrap;justify-content:center;row-gap:10px}
+.client-txt li>*,.plan li>*,.price>*{min-width:0}
+.plan .btn{width:100%;max-width:100%;white-space:normal;text-align:center;line-height:1.15}
+@media (max-width:900px){
+  .hero-grid,.pain,.steps,.client,.calc,.feats,.guarantee,.star{grid-template-columns:minmax(0,1fr)}
+  .plans{grid-template-columns:minmax(0,440px)}
+  .feat,.feat.wide{grid-template-columns:minmax(0,1fr) 118px}
+  .wrap{width:auto;margin-inline:var(--gut)}
+  .rail{width:auto;margin-inline:var(--gut);grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  .feat,.feat.wide{grid-template-columns:minmax(0,1fr) 96px}
+  .plan{padding:24px 20px}
+}
+video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls{display:none!important;-webkit-appearance:none;opacity:0}
+.wshot video[controls]::-webkit-media-controls{display:flex!important;opacity:1}
+/* ---------- computador: o celular dos 3 passos fica parado na tela (overflow:hidden no html+body quebrava o sticky) ---------- */
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.steps .sticky .phone{width:min(300px,calc((100vh - 150px) * 480 / 1006))}
+@media (min-width:901px){
+  section{padding:clamp(64px,8vw,104px) 0}
+  .sec-head{margin-bottom:clamp(28px,3.5vw,44px)}
+  .hero{padding:92px 0 60px}
+  .hero h1{font-size:clamp(46px,5.1vw,72px)}
+  .hero .lede{margin-top:18px}
+  .hero .ctas{margin-top:24px}
+  .stage{width:min(310px,calc((100vh - 230px) * 9 / 16))}
+  .step{min-height:56vh}
+  .model .vid{aspect-ratio:3/4}
+  .feat{grid-template-columns:minmax(0,1fr) 122px}
+  .feat.wide{grid-template-columns:minmax(0,1fr) 150px}
+  .feat .phone{margin-bottom:-96px}
+  .feat.wide .phone{margin-bottom:-150px}
+  .client{grid-template-columns:minmax(0,430px) auto;justify-content:center;gap:clamp(48px,9vw,140px)}
+  .wshot{height:min(calc(100svh - 260px),520px)}
+}
+
+/* ---------- escolha do pagamento (cartão ou Pix) ---------- */
+.psheet{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(2,10,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.psheet[hidden]{display:none}
+.ps-box{outline:none;position:relative;width:min(440px,100%);display:grid;gap:12px;padding:26px 22px 20px;border-radius:24px;background:linear-gradient(180deg,#123137,#0b1f23 70%);border:1px solid rgba(63,214,207,.45);box-shadow:0 30px 80px -20px #000;animation:pop .35s cubic-bezier(.2,1.3,.4,1) both}
+.ps-box h3{font-size:24px;margin-bottom:4px}
+.ps-x{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);font:400 24px/1 var(--f-body);cursor:pointer}
+.ps-op{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--text);text-align:left;cursor:pointer;font:inherit;transition:border-color .2s,transform .2s}
+.ps-op:hover{border-color:var(--teal);transform:translateY(-1px)}
+.ps-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(63,214,207,.12);font-size:20px}
+.ps-t b{display:block;white-space:nowrap;font:800 17px/1.2 var(--f-display);font-stretch:110%}
+.ps-t small{display:block;color:var(--muted);font-size:13px;line-height:1.3;margin-top:2px}
+.ps-v{font:900 22px/1 var(--f-display);font-stretch:112%;color:var(--gold);white-space:nowrap;text-align:right}
+.ps-v i{font:600 12px/1 var(--f-body);font-style:normal;color:var(--muted);margin-left:2px}
+.ps-fine{text-align:center;color:var(--muted);font-size:12.5px;margin-top:2px}
+@media (max-width:760px){
+  .psheet{place-items:end center;padding:0}
+  .ps-box{width:100%;border-radius:20px 20px 0 0;padding:20px 12px 18px;gap:8px}
+  .ps-box h3{font-size:19px}
+  .ps-op{grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:11px 12px;border-radius:12px}
+  .ps-ic{width:34px;height:34px;font-size:17px;border-radius:10px}
+  .ps-t b{font-size:14.5px}.ps-t small{font-size:11.5px}
+  .ps-v{font-size:18px}
+  .ps-fine{font-size:11px}
+}
+
+/* ================= CELULAR COMPACTO (até 760px): cara de sistema, mais coisa por tela ================= */
+.mob{display:none}
+@media (max-width:760px){
+  :root{--gut:12px;--r:14px}
+  .dsk{display:none}.mob{display:inline}
+  body{font-size:14px;line-height:1.45}
+  p{font-size:13.5px}
+  .wrap,.rail{width:auto;margin-inline:12px}
+  section{padding:38px 0}
+  section[style*="padding-top:0"]{padding-top:0}
+  h2{font-size:25px;line-height:1.08}
+  h3{font-size:14px}
+  .lede{font-size:13.5px;line-height:1.45}
+  .tag{font-size:10.5px;gap:6px}.tag::before{width:14px}
+  .sec-head{gap:8px;margin-bottom:16px}
+  .btn{min-height:40px;padding:0 16px;font-size:13.5px;gap:6px;box-shadow:0 6px 16px -8px rgba(247,196,72,.55),inset 0 -2px 0 rgba(0,0,0,.18)}
+  .btn svg{width:16px;height:16px}
+  /* celulares (mockup) menores */
+  .phone{border-radius:20px;padding:4px}
+  .phone .scr{border-radius:16px}
+  .phone::before{top:8px;width:30px;height:8px}
+  /* topo */
+  .top{padding:10px 0}
+  .brand{font-size:15px;gap:8px}.brand img{width:28px;height:28px}
+  /* 1. promessa: texto à esquerda, celular à direita (como no computador) */
+  .hero{padding:56px 0 30px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) 112px;gap:6px 12px;align-items:start}
+  .hero-grid>div:first-child{display:contents}
+  .hero .tag{grid-column:1/-1}
+  .hero h1{grid-column:1/-1;font-size:29px;line-height:1;margin-top:6px!important}
+  .hero .lede{grid-column:1;margin-top:6px}
+  .hero .stage{grid-column:2;grid-row:3/span 2;width:112px;padding:0;margin:4px 0 0;justify-self:end}
+  .hero .ctas{grid-column:1/-1;grid-row:5;margin-top:12px;gap:8px;flex-wrap:nowrap}
+  .hero .ctas .btn{flex:1 1 auto;min-width:0;padding:0 10px;white-space:nowrap}
+  .hero .ctas .btn svg{display:none}
+  .proof{grid-column:1;grid-row:4;margin-top:8px;gap:4px 10px;font-size:12px;align-self:start}
+  .proof svg{width:14px;height:14px}
+  .stage .dim{display:none}
+  .badge-float{right:-6px;bottom:14px;gap:5px;padding:5px 7px;border-radius:9px;font-size:9px}
+  .badge-float b{font-size:11px}
+  .badge-float .dot{width:18px;height:18px}.badge-float .dot svg{width:11px;height:11px}
+  /* faixa de modelos */
+  .ticker{padding:8px 0}
+  .ticker .track{font-size:13px;gap:22px}.ticker .track span{gap:22px}
+  .ticker .track span::after{width:6px;height:6px}
+  /* 2. dor: grade de 2 colunas */
+  .pain{gap:0}
+  .stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0}
+  .card-pain{position:relative;top:auto;transform:none;min-height:0;padding:12px;border-radius:12px;box-shadow:none}
+  .card-pain .n{font-size:9.5px}
+  .card-pain h3{margin:6px 0 4px;font-size:14px;padding-right:22px}
+  .card-pain p{font-size:12px;line-height:1.4}
+  .card-pain .x{right:8px;top:8px;width:22px;height:22px}.card-pain .x svg{width:12px;height:12px}
+  /* 3. passos: 3 colunas com o celular em cima */
+  .steps>div:last-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .step{padding:10px;gap:4px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);align-content:start}
+  .step .phone{order:-1;width:100%;max-width:110px;margin:0 auto 6px}
+  .step .num{font-size:22px;line-height:1}
+  .step h3{font-size:14px}
+  .step p{font-size:12px;line-height:1.4}
+  /* 4. modelos 3D: 4 por linha, baixinhos */
+  .rail{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0}
+  .model{border-radius:10px}
+  .model .vid{aspect-ratio:auto;height:150px}
+  .model .cap{padding:6px 6px 8px;gap:2px}
+  .model .cap b{font-size:11px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+  .model .cap span{overflow-wrap:anywhere}
+  .model .cap span{font-size:9px}
+  /* 5. funções: grade de 2 colunas, celular pequeno saindo por baixo */
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .feat,.feat.wide{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;border-radius:12px;align-items:start}
+  .feat.wide{grid-column:span 2;grid-template-columns:minmax(0,1fr) 96px}
+  .feat .txt{gap:4px}
+  .feat .k{font-size:9.5px}
+  .feat h3{font-size:14px}
+  .feat p{font-size:12px;line-height:1.4}
+  .feat .phone{width:96px;justify-self:center;border-radius:16px;padding:3px;margin-bottom:-70px}
+  .feat .phone .scr{border-radius:13px}
+  .feat.wide .phone{margin-bottom:-90px}
+  /* 6. lado do cliente: conversa à esquerda, celular à direita */
+  .client{grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:start}
+  .client .phone{width:110px;margin:0}
+  .wa{border-radius:14px}
+  .wa-head{gap:8px;padding:8px 10px}
+  .wa-head .av{width:26px;height:26px;font-size:11px}
+  .wa-head b{font-size:12.5px}.wa-head small{font-size:10px}
+  .wa-body{gap:6px;padding:8px 8px 10px}
+  .msg{font-size:11.5px;padding:6px 8px 4px;max-width:94%}
+  .msg time{font-size:9px}
+  .preview{grid-template-columns:40px 1fr;gap:6px;padding:5px;margin-bottom:5px}
+  .preview img{width:40px;height:40px}
+  .preview b{font-size:11px}.preview small{font-size:9.5px}
+  .stamp{font-size:11px;padding:4px 7px;border-width:2px;border-radius:7px}
+  .client-txt{margin-top:10px;gap:8px}
+  .client-txt ul{gap:6px}
+  .client-txt li{font-size:12px;line-height:1.4;gap:6px}
+  .client-txt li svg{flex-basis:15px;height:15px}
+  /* 7. depoimentos */
+  .star{grid-template-columns:110px minmax(0,1fr);justify-items:stretch;text-align:left;gap:12px;padding:12px;border-radius:14px;margin-bottom:12px;align-items:start}
+  .star-txt{justify-items:start;gap:5px}
+  .star-tag{justify-self:start;padding:5px 8px;font-size:9.5px}
+  .star-name{font-size:20px}
+  .star-where{font-size:10.5px}
+  .star-q{font-size:13.5px;margin:2px 0 0}
+  .star-q2{font-size:13px}
+  .star-note{font-size:11.5px}
+  .star-bridge{margin:4px 0 10px;font-size:13px}
+  .wshot{height:auto;width:110px;border-radius:14px;border-width:3px}
+  .wplay span{width:38px;height:38px}.wplay svg{width:16px;height:16px;margin-left:2px}
+  .star-cta{font-size:9px;padding:5px 7px;white-space:normal;width:92%;text-align:center;bottom:8%}
+  .wlab{font-size:9.5px;gap:4px}.wlab svg{width:11px;height:11px}
+  .trail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0 12px}
+  .trail .wcard{border-radius:12px;background:var(--panel);border:1px solid var(--line);padding:6px;gap:6px}
+  .trail .wcard:last-child{grid-column:span 2}
+  .trail .wshot{width:100%;height:170px;aspect-ratio:auto;border-width:0;border-radius:8px;box-shadow:none}
+  .trail .wshot img,.trail .wshot video{object-position:center 45%}
+  .tnav{display:none}
+  /* 8. planos lado a lado */
+  .toggle{padding:3px}
+  .toggle button{min-height:32px;padding:0 14px;font-size:12.5px;white-space:nowrap}
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+  .plan{padding:16px 10px 12px;gap:8px;border-radius:14px}
+  .plan h3{font-size:16px}
+  .plan .who{font-size:11px;line-height:1.3}
+  .price{gap:3px}
+  .price .cur{font-size:12px}
+  .price .val{font-size:26px}
+  .price .per{font-size:11px}
+  .price-sub{min-height:0;font-size:10px;line-height:1.3}
+  .plan ul{gap:5px;font-size:11.5px;line-height:1.3}
+  .plan li{gap:5px}
+  .plan li svg{flex-basis:13px;height:13px;margin-top:1px}
+  .plan .btn{min-height:38px;padding:0 8px;font-size:13.5px}
+  .plan .ribbon{position:static;justify-self:start;margin:-4px 0 0;padding:4px 7px;font-size:8.5px;line-height:1.25;white-space:normal}
+  .pixlink{font-size:11px;padding:2px;line-height:1.3;text-align:center}
+  .pay{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;gap:14px;margin-top:12px;font-size:11px;white-space:nowrap;padding-bottom:2px}
+  .pay::-webkit-scrollbar{display:none}
+  .pay svg{width:13px;height:13px}
+  .math{flex-direction:row;text-align:left;gap:10px;margin-top:12px;padding:10px 12px;border-radius:12px}
+  .math .big{font-size:22px}
+  .math p{font-size:12px;line-height:1.4}
+  /* 9. garantia */
+  .guarantee{grid-template-columns:72px minmax(0,1fr);justify-items:stretch;text-align:left;gap:12px;padding:14px;border-radius:14px}
+  .guarantee .seal{width:72px}
+  .guarantee h2{font-size:19px!important}
+  .guarantee .lede{font-size:12.5px}
+  .guarantee>div{gap:6px!important}
+  /* 10. perguntas */
+  .faq{gap:6px}
+  .faq details{border-radius:10px}
+  .faq summary{padding:10px 12px;font-size:14px;gap:10px}
+  .faq summary::after{flex-basis:8px;height:8px}
+  .faq details p{padding:0 12px 10px;font-size:12.5px;line-height:1.45}
+  /* 11. final e rodapé */
+  .final h2{font-size:25px;margin-top:8px!important}
+  .final .lede{margin:8px auto 14px}
+  footer{padding:16px 0 84px;font-size:12px}
+  footer .wrap{gap:6px 14px}
+  .dock{left:8px;right:8px;bottom:8px;padding:6px 6px 6px 12px;border-radius:14px;gap:8px}
+  .dock small{font-size:10.5px}
+  .dock b{font-size:13.5px}
+  .dock .btn{min-height:38px;padding:0 16px;font-size:13.5px}
+  .toast{font-size:13px;padding:10px 14px}
+}
+@media (max-width:380px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) 100px}
+  .hero .stage{width:100px}
+  .rail .model .vid{height:136px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2.8 9.2 9.2-9.2 9.2L2.8 12z"/><path d="M7.5 12h9"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo"><img src="../media/logo.png" alt="" width="38" height="38">Vidraceiro Pro</a>
+    <span class="mini">Proyecto 3D · Presupuesto · Enlace para el cliente</span>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- 1. PROMESSA -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">Para quien trabaja con vidrio y aluminio</span>
+      <h1 style="margin-top:18px">Muestra el proyecto en 3D. <span class="l2">Cierra en el momento.</span></h1>
+      <p class="lede">Pones la medida, eliges el modelo y con Vidraceiro Pro armas el proyecto en 3D con el presupuesto calculado. Mandas el enlace por WhatsApp y tu cliente ve cómo va a quedar antes de que lo instales.</p>
+      <div class="ctas">
+        <a class="btn" href="#planos">Quiero Vidraceiro Pro <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn ghost" href="#como-funciona">Ver cómo funciona</a>
+      </div>
+      <div class="proof">
+        <span><svg><use href="#i-users"/></svg><b>+3 mil vidrieros</b>&nbsp;ya lo usan</span>
+        <span><svg><use href="#i-phone"/></svg>Todo desde el celular</span>
+        <span><svg><use href="#i-shield"/></svg>7 días de garantía</span>
+      </div>
+    </div>
+    <div class="stage" aria-label="Proyecto de mampara de esquina girando en 3D en la app">
+      <div class="dim h"><i class="l"></i><i class="a"></i><i class="b"></i><span>90 cm</span></div>
+      <div class="dim v"><i class="l"></i><i class="a"></i><i class="b"></i><span>190 cm</span></div>
+      <div class="phone"><div class="scr">
+        <video data-auto src="../media/es/hero.mp4" poster="../media/es/hero.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto"></video>
+      </div></div>
+      <div class="badge-float"><span class="dot"><svg><use href="#i-check"/></svg></span><span><b>Aprobado</b>por el enlace, en WhatsApp</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Modelos disponibles">
+  <div class="track">
+    <span>Mampara de baño</span><span>Ventana corrediza</span><span>Puerta pivotante</span><span><em>Carpintería de aluminio</em></span><span>Cerramiento de balcón</span><span>Baranda</span><span>Espejo</span><span>Fachada</span><span>Divisoria</span><span><em>y mucho más</em></span>
+    <span>Mampara de baño</span><span>Ventana corrediza</span><span>Puerta pivotante</span><span><em>Carpintería de aluminio</em></span><span>Cerramiento de balcón</span><span>Baranda</span><span>Espejo</span><span>Fachada</span><span>Divisoria</span><span><em>y mucho más</em></span>
+  </div>
+</div>
+
+<!-- 2. DOR -->
+<section>
+  <div class="wrap pain">
+    <div class="sec-head">
+      <span class="tag">Si eres vidriero</span>
+      <h2>Conoces <span class="gold">esta historia.</span></h2>
+      <p class="lede">Tu trabajo es bueno y tu precio es justo. Aun así, el presupuesto no se cierra. El problema no eres tú: es la forma de mostrarlo.</p>
+    </div>
+    <div class="stack">
+      <article class="card-pain" style="--i:0"><span class="x"><svg><use href="#i-x"/></svg></span><span class="n">01 · DE NOCHE</span><h3>Presupuesto en el cuaderno</h3><p>Medida, dibujo, cuentas de cabeza. Te pasas la noche en eso y el cliente ni entiende el garabato.</p></article>
+      <article class="card-pain" style="--i:1"><span class="x"><svg><use href="#i-x"/></svg></span><span class="n">02 · EN WHATSAPP</span><h3>Lo vio y desapareció</h3><p>Mandas el precio, aparecen los dos tildes azules y nada más. Ni un "lo voy a pensar".</p></article>
+      <article class="card-pain" style="--i:2"><span class="x"><svg><use href="#i-x"/></svg></span><span class="n">03 · CONTRA LA COMPETENCIA</span><h3>Perdiste contra la empresa grande</h3><p>Ellos mandan el proyecto lindo en 3D. Tú mandas un número. ¿Adivina quién se queda con la obra?</p></article>
+      <article class="card-pain" style="--i:3"><span class="x"><svg><use href="#i-x"/></svg></span><span class="n">04 · EN LA OBRA</span><h3>Precio a ojo</h3><p>Te olvidaste un kit, un herraje, el traslado. La ganancia se esfuma en medio de la instalación.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. COMO FUNCIONA -->
+<section id="como-funciona" style="background:linear-gradient(180deg,transparent,var(--panel) 18%,var(--panel) 82%,transparent)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Cómo funciona</span>
+      <h2>Tres pasos. <span class="gold">Pocos minutos.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="sticky" aria-hidden="true">
+        <div class="phone"><div class="scr tall" id="sticky-scr">
+          <img class="poster" src="../media/es/passo1.jpg" alt="">
+          <video class="on" data-step="0" src="../media/es/passo1.mp4" muted loop playsinline preload="metadata"></video>
+          <video data-step="1" src="../media/es/passo2.mp4" muted loop playsinline preload="none"></video>
+          <video data-step="2" src="../media/es/passo3.mp4" muted loop playsinline preload="none"></video>
+        </div></div>
+      </div>
+      <div>
+        <div class="step on" data-step="0">
+          <span class="num">1</span>
+          <h3>Pones la medida</h3>
+          <p>Ancho, alto y cuántas piezas. Mueves la regla o lo escribes. El dibujo técnico sale solo, con cada vidrio medido.</p>
+          <div class="phone"><div class="scr tall"><video data-auto src="../media/es/passo1.mp4" poster="../media/es/passo1.jpg" muted loop playsinline preload="none"></video></div></div>
+        </div>
+        <div class="step" data-step="1">
+          <span class="num">2</span>
+          <h3>Eliges el modelo</h3>
+          <p>Mampara, ventana, puerta, balcón, baranda, espejo. Línea templada o carpintería de aluminio, color del vidrio y del kit, herrajes y mucho más.</p>
+          <div class="phone"><div class="scr tall"><video data-auto src="../media/es/passo2.mp4" poster="../media/es/passo2.jpg" muted loop playsinline preload="none"></video></div></div>
+        </div>
+        <div class="step" data-step="2">
+          <span class="num">3</span>
+          <h3>Mandas el enlace</h3>
+          <p>El presupuesto queda listo con el proyecto en 3D. Copias el mensaje, lo mandas por WhatsApp y tu cliente lo abre en su celular.</p>
+          <div class="phone"><div class="scr tall"><video data-auto src="../media/es/passo3.mp4" poster="../media/es/passo3.jpg" muted loop playsinline preload="none"></video></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MODELOS 3D -->
+<section class="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Modelos en 3D</span>
+      <h2>Todo lo que instalas, <span class="teal">en 3D.</span></h2>
+      <p class="lede">El cliente lo gira, abre la puerta, cambia el color del vidrio y ve el proyecto en su ambiente: baño, cocina, balcón, fachada.</p>
+    </div>
+  </div>
+  <div class="rail" id="rail">
+    <article class="model"><div class="vid"><video data-auto src="../media/es/c_box.mp4" poster="../media/es/c_box.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><b>Mampara de baño</b><span>4 hojas · 180 × 190 cm</span></div></article>
+    <article class="model"><div class="vid"><video data-auto src="../media/es/c_janela.mp4" poster="../media/es/c_janela.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><b>Ventana corrediza</b><span>4 hojas · cada vidrio medido</span></div></article>
+    <article class="model"><div class="vid"><video data-auto src="../media/es/c_porta.mp4" poster="../media/es/c_porta.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><b>Puerta de vidrio</b><span>Corrediza · 80 × 210 cm</span></div></article>
+    <article class="model"><div class="vid"><video data-auto src="../media/es/c_sacada.mp4" poster="../media/es/c_sacada.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><b>Cerramiento de balcón</b><span>360 cm · escenario balcón</span></div></article>
+    <article class="model"><div class="vid"><video data-auto src="../media/es/c_guarda.mp4" poster="../media/es/c_guarda.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><b>Baranda</b><span>Escalera · laminado o templado</span></div></article>
+    <article class="model"><div class="vid"><video data-auto src="../media/es/c_espelho.mp4" poster="../media/es/c_espelho.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><b>Espejo</b><span>Redondo · 70 cm · con LED</span></div></article>
+    <article class="model"><div class="vid"><video data-auto src="../media/es/c_fachada.mp4" poster="../media/es/c_fachada.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><b>Fachada de vidrio</b><span>604 × 440 cm</span></div></article>
+    <article class="model"><div class="vid"><video data-auto src="../media/es/c_canto.mp4" poster="../media/es/c_canto.jpg" muted loop playsinline preload="none"></video></div><div class="cap"><b>Mampara de esquina</b><span>100 × 90 × 190 cm</span></div></article>
+  </div>
+</section>
+
+<!-- 6. FUNÇÕES -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Mucho más que 3D</span>
+      <h2>Toda tu vidriería <span class="gold">en el bolsillo.</span></h2>
+      <p class="lede">Del presupuesto al pedido a la templadora, cada pestaña te resuelve un dolor de cabeza del día a día.</p>
+    </div>
+    <div class="feats">
+      <article class="feat wide">
+        <div class="txt"><span class="k">Presupuesto</span><h3>El precio sale calculado</h3><p>Vidrio, kit, herrajes, traslado, descuento, plazo, validez y forma de pago. Hasta puedes armar opciones distintas para que el cliente elija.</p></div>
+        <div class="phone"><div class="scr tall"><video data-auto src="../media/es/f_orcamento.mp4" poster="../media/es/f_orcamento.jpg" muted loop playsinline preload="none"></video></div></div>
+      </article>
+      <article class="feat">
+        <div class="txt"><span class="k">Ganancia</span><h3>Sabes cuánto ganas</h3><p>Costo del vidrio, kit, insumos, reserva por rotura y tu margen, antes de pasar el precio.</p></div>
+        <div class="phone"><div class="scr tall"><video data-auto src="../media/es/f_lucro.mp4" poster="../media/es/f_lucro.jpg" muted loop playsinline preload="none"></video></div></div>
+      </article>
+      <article class="feat">
+        <div class="txt"><span class="k">Templadora</span><h3>Pedido del vidrio listo</h3><p>La medida de cada vidrio ya calculada para mandar a la templadora, sin rehacer cuentas.</p></div>
+        <div class="phone"><div class="scr tall"><video data-auto src="../media/es/f_temperadora.mp4" poster="../media/es/f_temperadora.jpg" muted loop playsinline preload="none"></video></div></div>
+      </article>
+      <article class="feat">
+        <div class="txt"><span class="k">PDF</span><h3>Propuesta con tu marca</h3><p>Presupuesto en PDF con el logo de tu vidriería, los proyectos y el valor de cada opción.</p></div>
+        <div class="phone"><div class="scr tall"><video data-auto src="../media/es/f_pdf.mp4" poster="../media/es/f_pdf.jpg" muted loop playsinline preload="none"></video></div></div>
+      </article>
+      <article class="feat">
+        <div class="txt"><span class="k">Panel</span><h3>Ningún presupuesto olvidado</h3><p>Cuánto está abierto, quién no respondió y cuánto cerraste en el mes, en una sola pantalla.</p></div>
+        <div class="phone"><div class="scr tall"><video data-auto src="../media/es/f_painel.mp4" poster="../media/es/f_painel.jpg" muted loop playsinline preload="none"></video></div></div>
+      </article>
+      <article class="feat wide">
+        <div class="txt"><span class="k">Obras y servicios</span><h3>De la medición a la instalación</h3><p>Agenda de medición e instalación, checklist de la obra, fotos, pagos y servicios sueltos como película, cambio de ruedas y regulación.</p></div>
+        <div class="phone"><div class="scr tall"><video data-auto src="../media/es/f_obras.mp4" poster="../media/es/f_obras.jpg" muted loop playsinline preload="none"></video></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. COMO O CLIENTE VÊ -->
+<section style="background:linear-gradient(180deg,transparent,var(--panel) 20%,var(--panel) 80%,transparent)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Del lado de tu cliente</span>
+      <h2>Abre el enlace, lo gira <span class="gold">y lo aprueba.</span></h2>
+    </div>
+    <div class="client">
+      <div>
+        <div class="wa" id="wa" aria-label="Ejemplo de conversación en WhatsApp">
+          <div class="wa-head"><span class="av">SC</span><div><b>Don Carlos</b><small>online</small></div></div>
+          <div class="wa-body">
+            <div class="msg out anim" style="--d:.1s">
+              <div class="preview"><img src="../media/es/depois.jpg" alt=""><div><b>Propuesta para Carlos</b><small>Mampara frontal 2 hojas · Vidriería Buena Vista</small></div></div>
+              ¡Hola, don Carlos! Le preparé su presupuesto con el proyecto en 3D. Abra el enlace para girarlo y ver cómo va a quedar:<br><span class="lnk">vidraceiropro.online/proposta</span>
+              <time>14:02</time>
+            </div>
+            <div class="msg in anim" style="--d:.9s">¡Qué bárbaro! ¿Hasta se puede girar? ¿Así va a quedar mi baño?<time>14:06</time></div>
+            <div class="msg in anim" style="--d:1.5s">Hágalo nomás. ¡Trato hecho!<time>14:07</time></div>
+          </div>
+        </div>
+        <div class="client-txt">
+          <ul>
+            <li><svg><use href="#i-check"/></svg><span><b>Sin descargar nada.</b> El cliente lo abre en el navegador del celular.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Opciones lado a lado.</b> Compara las opciones que armaste y elige la suya.</span></li>
+            <li><svg><use href="#i-check"/></svg><span><b>Aprobación con un toque.</b> Elige la opción y la aprueba por el enlace.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="phone" style="position:relative"><div class="scr tall">
+        <video data-auto src="../media/es/cliente.mp4" poster="../media/es/cliente.jpg" muted loop playsinline preload="none"></video>
+      </div><span class="stamp">APROBADO</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. DEPOIMENTOS -->
+<section id="depoimentos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Quienes ya lo usan</span>
+      <h2>Vidrieros hablando <span class="teal">a vidrieros.</span></h2>
+      <p class="lede">Vidraceiro Pro nació en Brasil, donde ya lo usan más de 3 mil vidrieros. Estos son audios y mensajes reales que nos llegaron por WhatsApp, en portugués, tal cual llegaron. Toca para escuchar.</p>
+    </div>
+    </div>
+  <div class="wrap">
+    <article class="star">
+      <figure class="wcard star-phone">
+        <div class="wshot"><video src="../media/wa_g5.mp4" poster="../media/wa_g5.jpg" playsinline muted loop preload="metadata"></video><button type="button" class="wplay star-play" aria-label="Escuchar el testimonio de G5 Vidros con sonido"><span><svg><use href="#i-play"/></svg></span><em class="star-cta">🔊 Toca para escuchar el audio</em></button></div>
+        <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
+      </figure>
+      <div class="star-txt">
+        <span class="star-tag">★ Testimonio destacado</span>
+        <h3 class="star-name">G5 Vidros</h3>
+        <p class="star-where">São Mateus · São Paulo, Brasil</p>
+        <blockquote class="star-q">“A la mayoría de los clientes los ganamos por los ojos. Ve el proyecto, se entusiasma y ya cierra.”</blockquote>
+        <p class="star-q2">“Lo recomiendo muchísimo.”</p>
+        <p class="star-note">Él mismo se presentó en el audio, con el nombre de su vidriería y su barrio (en portugués). Dale play y escúchalo tal cual nos llegó por WhatsApp.</p>
+      </div>
+    </article>
+    <p class="star-bridge">Y no es solo él. <b class="dsk">Desliza hacia el lado</b><b class="mob">Toca cada uno</b> y escucha a otros vidrieros de todo Brasil:</p>
+  </div>
+  </div>
+  <div class="trail" id="trail">
+    <figure class="wcard">
+      <div class="wshot"><video src="../media/wa_dr.mp4" poster="../media/wa_dr.jpg" playsinline preload="none"></video><button type="button" class="wplay" aria-label="Escuchar el testimonio"><span><svg><use href="#i-play"/></svg></span></button></div>
+      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
+    </figure>
+    <figure class="wcard">
+      <div class="wshot"><video src="../media/wa_es.mp4" poster="../media/wa_es.jpg" playsinline preload="none"></video><button type="button" class="wplay" aria-label="Escuchar el testimonio"><span><svg><use href="#i-play"/></svg></span></button></div>
+      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
+    </figure>
+    <figure class="wcard">
+      <div class="wshot"><video src="../media/wa_sc.mp4" poster="../media/wa_sc.jpg" playsinline preload="none"></video><button type="button" class="wplay" aria-label="Escuchar el testimonio"><span><svg><use href="#i-play"/></svg></span></button></div>
+      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
+    </figure>
+    <figure class="wcard">
+      <div class="wshot"><img src="../media/wa_print1.jpg" alt="Conversación de WhatsApp (en portugués): acabo de comprar, me estoy divirtiendo haciendo presupuestos, felicitaciones, está excelente" loading="lazy"></div>
+      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Captura real de WhatsApp</figcaption>
+    </figure>
+    <figure class="wcard">
+      <div class="wshot"><video src="../media/wa_rp.mp4" poster="../media/wa_rp.jpg" playsinline preload="none"></video><button type="button" class="wplay" aria-label="Escuchar el testimonio"><span><svg><use href="#i-play"/></svg></span></button></div>
+      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
+    </figure>
+    <figure class="wcard">
+      <div class="wshot"><img src="../media/wa_print3.jpg" alt="Conversación de WhatsApp (en portugués): hermano, quedó buenísimo. Ustedes son diferentes. Felicitaciones" loading="lazy"></div>
+      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Captura real de WhatsApp</figcaption>
+    </figure>
+    <figure class="wcard">
+      <div class="wshot"><img src="../media/wa_print2.jpg" alt="Conversación de WhatsApp (en portugués): muy buena esta aplicación, felicitaciones" loading="lazy"></div>
+      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Captura real de WhatsApp</figcaption>
+    </figure>
+  </div>
+  <div class="tnav"><button type="button" id="tprev" aria-label="Testimonio anterior"><svg><use href="#i-left"/></svg></button><span>Más testimonios</span><button type="button" id="tnext" aria-label="Próximo testimonio"><svg><use href="#i-right"/></svg></button></div>
+</section>
+
+<!-- 10. PLANOS -->
+<section id="planos" style="background:linear-gradient(180deg,transparent,var(--panel) 15%,var(--panel) 85%,transparent)">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center;justify-items:center">
+      <span class="tag">Planes</span>
+      <h2>Empieza hoy. <span class="gold">Cierra el próximo en 3D.</span></h2>
+      <p class="lede">Los dos planes incluyen todas las funciones. Solo cambia cuántos dispositivos usan la cuenta.</p>
+    </div>
+    <div style="display:flex"><div class="toggle" role="group" aria-label="Forma de cobro">
+      <button type="button" data-cycle="mensal" aria-pressed="true">Mensual</button>
+      <button type="button" data-cycle="anual" aria-pressed="false">Anual <em>ahorra</em></button>
+    </div></div>
+    <div class="plans">
+      <article class="plan">
+        <div><h3>Individual</h3><p class="who">Para quien lleva la vidriería solo</p></div>
+        <div><div class="price"><span class="cur">US$</span><span class="val" data-m="17.90" data-a="10.75">17.90</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 129 al año · ahorras US$ 85.80"></p></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Todos los proyectos en 3D</li>
+          <li><svg><use href="#i-check"/></svg>Presupuesto, ganancia y PDF</li>
+          <li><svg><use href="#i-check"/></svg>Enlace para que el cliente apruebe</li>
+          <li><svg><use href="#i-check"/></svg>Pedido a la templadora</li>
+          <li><svg><use href="#i-check"/></svg>Soporte por WhatsApp</li>
+          <li><svg><use href="#i-check"/></svg>1 celular + 1 computadora</li>
+        </ul>
+        <button type="button" class="btn block" data-pick="individual">Suscribirme al Individual</button>
+      </article>
+      <article class="plan hi">
+        <span class="ribbon">Para vidrierías con equipo</span>
+        <div><h3>Equipo</h3><p class="who">Tú, el medidor y el instalador en la misma cuenta</p></div>
+        <div><div class="price"><span class="cur">US$</span><span class="val" data-m="23.90" data-a="16.42">23.90</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 197 al año · ahorras US$ 89.80"></p></div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Todo lo del Individual</li>
+                    <li><svg><use href="#i-check"/></svg>Celulares y computadoras sin límite</li>
+          <li><svg><use href="#i-check"/></svg>Ideal si tienes medidor e instalador</li>
+        </ul>
+        <button type="button" class="btn block" data-pick="equipe">Suscribirme al Equipo</button>
+      </article>
+    </div>
+    <div class="pay"><span><svg><use href="#i-lock"/></svg>Pago seguro</span><span><svg><use href="#i-card"/></svg>Tarjeta de crédito o débito</span><span><svg><use href="#i-check"/></svg>Acceso en el momento, por correo</span><span><svg><use href="#i-phone"/></svg>Soporte por WhatsApp: lunes a viernes</span></div>
+    <div class="math"><span class="big">1 mampara</span><p>Una mampara de baño le cuesta a tu cliente entre <b>US$ 250 y US$ 450</b>. <b>Una sola mampara más en el año</b> ya paga el plan anual completo.</p></div>
+  </div>
+</section>
+
+<!-- 11. GARANTIA -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="guarantee">
+      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Sello de garantía de 7 días">
+        <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#f7c448" stroke-width="2"/>
+        <g class="ring"><text font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="3.2" fill="#f7c448"><textPath href="#circ">GARANTÍA INCONDICIONAL · RIESGO CERO · </textPath></text></g>
+        <circle cx="100" cy="100" r="60" fill="#f7c448"/>
+        <text x="100" y="104" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="52" fill="#1b1404">7</text>
+        <text x="100" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="14" fill="#1b1404">DÍAS</text>
+      </svg>
+      <div style="display:grid;gap:12px">
+        <h2 style="font-size:clamp(28px,4.6vw,44px)">Úsalo 7 días. <span class="gold">Si no te gusta, te devolvemos todo.</span></h2>
+        <p class="lede">Te suscribes, armas tus proyectos y se los mandas a tus clientes. Si en 7 días sientes que no vale la pena, pides el reembolso y recibes el 100% de vuelta. Sin preguntas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. FAQ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center;justify-items:center"><span class="tag">Dudas</span><h2>Preguntas que todo vidriero hace</h2></div>
+    <div class="faq">
+      <details><summary>¿Tengo que saber usar programas de computadora?</summary><p>No. Si usas WhatsApp, puedes usar Vidraceiro Pro. Es todo en el celular: pones la medida, eliges el modelo y la app calcula el resto. Y adentro tienes una clase en video de cómo usarla.</p></details>
+      <details><summary>¿Sirve para carpintería de aluminio?</summary><p>Sí. En cada proyecto eliges línea templada o carpintería de aluminio, con las líneas más usadas, y puedes crear tu propia línea con el precio de tu proveedor.</p></details>
+      <details><summary>¿Mi cliente tiene que descargar algo?</summary><p>No. Recibe un enlace por WhatsApp, lo abre en el celular, gira el proyecto en 3D y lo aprueba ahí mismo.</p></details>
+      <details><summary>¿Funciona en el celular y en la computadora?</summary><p>Sí, en los dos. El plan Individual vale para 1 celular y 1 computadora. El plan Equipo, para dispositivos sin límite.</p></details>
+      <details><summary>¿Cómo recibo el acceso después de pagar?</summary><p>En el momento. Te llegan al correo los datos para entrar y ya empiezas a usarla.</p></details>
+      <details><summary>¿Y si no me gusta?</summary><p>Tienes 7 días de garantía. Pides el reembolso en ese plazo y te devolvemos todo el dinero.</p></details>
+      <details><summary>¿Tiene soporte?</summary><p>Sí. El soporte es por WhatsApp, de lunes a viernes, directo desde el botón de Soporte de la app. También puedes escribir al correo suportevidraceiropro@gmail.com.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 13. FINAL -->
+<section class="final">
+  <div class="wrap">
+    <span class="tag">Última pregunta</span>
+    <h2 style="margin-top:18px">Tu competencia ya manda en 3D. <span class="gold">¿Y tú?</span></h2>
+    <p class="lede">El próximo presupuesto que mandes puede ser el primero que tu cliente aprueba en el momento.</p>
+    <a class="btn" href="#planos">Quiero Vidraceiro Pro <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#topo"><img src="../media/logo.png" alt="" width="38" height="38">Vidraceiro Pro</a>
+    <span>Soporte: suportevidraceiropro@gmail.com</span>
+    <span>© 2026 Vidraceiro Pro</span>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-hidden="true">
+  <div><small>Vidraceiro Pro</small><b>desde US$ 17.90/mes</b></div>
+  <a class="btn" href="#planos" tabindex="-1">Suscribirme</a>
+</div>
+<div class="psheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="ps-tit" hidden>
+  <div class="ps-box" tabindex="-1">
+    <button type="button" class="ps-x" id="ps-x" aria-label="Cerrar">&times;</button>
+    <span class="tag" id="ps-tag">Plan Individual</span>
+    <h3 id="ps-tit">¿Cómo quieres pagar?</h3>
+    <button type="button" class="ps-op" data-plan="individual" data-metodo="cartao" id="ps-cartao">
+      <span class="ps-ic">💳</span><span class="ps-t"><b>Tarjeta</b></span><span class="ps-v" id="ps-cv">US$ 17.90<i>/mes</i></span>
+    </button>
+    <p class="ps-fine">Pago seguro · acceso en el momento, por correo · 7 días de garantía</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== Pagamento: mesma função da página de planos (Supabase "compra-site" cria o checkout da Stripe do Vidraceiro Pro) ===== */
+/* LATAM (dólar): links de pagamento da Stripe do Vidraceiro Pro por plano e ciclo. Vazio = ainda não configurado. */
+const PAGO_LATAM = {individual:{mensal:'https://buy.stripe.com/14A6oHg2O1L8eZYcE2grS00', anual:'https://buy.stripe.com/14A6oH3g2ahE7xw0VkgrS01'}, equipe:{mensal:'https://buy.stripe.com/aFa4gzdUG75s054gUigrS02', anual:'https://buy.stripe.com/6oU5kD17UexU2dc6fEgrS03'}};
+const FN_LATAM = '';
+const KEY_LATAM_COMENT = 'a mesma chave publica do Supabase', KEY = 'sb_publishable_ufkP6XFtMjHhZoTOtbL-hg_Z9sAQmWT';
+
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cycle = 'mensal';
+
+  /* vídeos tocam sozinhos (sem som, em loop) quando aparecem na tela */
+  const vids = document.querySelectorAll('video[data-auto]'), vis = new Set();
+  const tocar = v => { v.muted = true; v.defaultMuted = true; v.playsInline = true; if (v.paused) { const p = v.play(); if (p) p.catch(()=>{}); } };
+  vids.forEach(v => { v.muted = true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); });
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { vis.add(v); if (v.preload === 'none') v.preload = 'auto'; tocar(v); }
+    else { vis.delete(v); v.pause(); }
+  }), {rootMargin:'120px 0px'});
+  vids.forEach(v => vio.observe(v));
+  /* iPhone em modo de economia de bateria bloqueia o autoplay: qualquer toque ou rolagem liga os vídeos visíveis */
+  const acorda = () => vis.forEach(tocar);
+  ['touchstart','touchend','click','scroll','pointerdown'].forEach(ev => addEventListener(ev, acorda, {passive:true}));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) acorda(); });
+  setInterval(acorda, 1500);
+
+  /* passos com celular fixo (computador) */
+  const steps = document.querySelectorAll('.step'), svids = document.querySelectorAll('#sticky-scr video');
+  const desk = matchMedia('(min-width: 901px)');
+  const setStep = i => {
+    steps.forEach((s,k) => s.classList.toggle('on', k===i));
+    svids.forEach((v,k) => { const on = k===i; v.classList.toggle('on', on);
+      if (on) { v.preload='auto'; v.muted=true; v.play().catch(()=>{}); } else v.pause(); });
+  };
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && desk.matches) setStep(+e.target.dataset.step); }), {rootMargin:'-45% 0px -45% 0px'});
+  steps.forEach(s => sio.observe(s));
+
+  /* conversa do WhatsApp */
+  const wa = document.getElementById('wa');
+  new IntersectionObserver((es,o) => { if (es[0].isIntersecting) { wa.classList.add('go'); o.disconnect(); } }, {threshold:.5}).observe(wa);
+
+  const toast = document.getElementById('toast'); let tt;
+  const say = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 3200); };
+  /* depoimentos: navegação */
+  const trail = document.getElementById('trail');
+  const tgo = d => trail.scrollBy({left: d * (trail.querySelector('.wcard').offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth'});
+  document.getElementById('tprev').onclick = () => tgo(-1);
+  document.getElementById('tnext').onclick = () => tgo(1);
+  /* depoimentos: telas do WhatsApp com áudio */
+  let playing = null;
+  /* destaque: roda sem som quando aparece na tela, pra mostrar que é vídeo; o toque liga o som do começo */
+  const sv = document.querySelector('.star video');
+  if (sv) new IntersectionObserver(es => es.forEach(e => {
+    if (!sv.muted) return;
+    if (e.isIntersecting) sv.play().catch(()=>{}); else sv.pause();
+  }), {threshold: .4}).observe(sv);
+  document.querySelectorAll('.wcard video').forEach(v => {
+    const card = v.closest('.wcard'), btn = card.querySelector('.wplay');
+    btn.addEventListener('click', () => {
+      if (playing && playing !== v) playing.pause();
+      if (v.muted) { v.muted = false; v.loop = false; v.currentTime = 0; }
+      playing = v; v.controls = true; card.classList.add('on');
+      v.play().catch(() => say('No se pudo reproducir aquí. Toca de nuevo.'));
+    });
+    v.addEventListener('pause', () => { if (v.ended) { card.classList.remove('on'); v.controls = false; v.currentTime = 0; } });
+    v.addEventListener('play', () => { if (v.muted) return; if (playing && playing !== v) playing.pause(); playing = v; });
+  });
+
+  /* planos mensal / anual */
+  const tbtn = document.querySelectorAll('.toggle button');
+  const setCycle = cy => { cycle = cy;
+    tbtn.forEach(b => b.setAttribute('aria-pressed', b.dataset.cycle===cy));
+    document.querySelectorAll('[data-m]').forEach(el => el.textContent = cy==='anual' ? el.dataset.a : el.dataset.m);
+  };
+  tbtn.forEach(b => b.onclick = () => setCycle(b.dataset.cycle));
+
+
+  /* assinar: pergunta se paga no cartão ou no Pix */
+  const ps = document.getElementById('psheet');
+  const PRECO = {individual:{nome:'Individual', mensal:{c:'17.90'}, anual:{c:'129'}},
+                 equipe:{nome:'Equipo', mensal:{c:'23.90'}, anual:{c:'197'}}};
+  let psVolta = null;
+  const psFecha = () => { ps.hidden = true; document.body.style.overflow = ''; if (psVolta) psVolta.focus(); };
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+    const pl = b.dataset.pick, P = PRECO[pl], v = P[cycle] || P.mensal, an = cycle === 'anual';
+    document.getElementById('ps-tag').textContent = 'Plan ' + P.nome + (an ? ' · anual' : ' · mensual');
+    document.getElementById('ps-cv').innerHTML = 'US$ ' + v.c + '<i>' + (an ? '/año' : '/mes') + '</i>';
+        ps.querySelectorAll('.ps-op').forEach(o => o.dataset.plan = pl);
+    const cb = document.getElementById('ps-cartao'); cb.dataset.plan = pl; const t0 = b.innerHTML; b.innerHTML = 'Abriendo el pago…'; setTimeout(() => { b.innerHTML = t0; }, 3000); cb.click(); return;
+    psVolta = b; ps.hidden = false; document.body.style.overflow = 'hidden';
+    setTimeout(() => ps.querySelector('.ps-box').focus(), 30);
+  }));
+  document.getElementById('ps-x').onclick = psFecha;
+  ps.addEventListener('click', e => { if (e.target === ps) psFecha(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ps.hidden) psFecha(); });
+  /* botões de compra: abre o checkout da Stripe do Vidraceiro Pro */
+  const qs = new URLSearchParams(location.search);
+  const qf = qs.get('funil'); const FUNIL = /^[a-z0-9_-]{2,20}$/i.test(qf || '') ? qf : 'pagina';
+  document.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.ab) return;
+    const utm = {};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => { const v = qs.get(k); if (v) utm[k] = v; });
+    if (!utm.sck) utm.sck = 'pagina-latam';   /* marca a venda como vinda desta página (a VSL fica sem essa marca) */
+    try { if (window.fbq) fbq('trackSingle', '1586880086287607', 'InitiateCheckout', {currency:'USD', content_name: (b.dataset.plan||'') + ' ' + cycle + ' ' + (b.dataset.metodo||'cartao')}); } catch(e) {}
+    const t = b.innerHTML; b.dataset.ab = '1'; b.innerHTML = 'Abriendo el pago…';
+    const volta = () => { b.innerHTML = t; delete b.dataset.ab; };
+    const LK = (PAGO_LATAM[b.dataset.plan] || {})[cycle];
+    if (LK) { const u = new URL(LK); u.searchParams.set('locale', 'es'); if (utm.utm_campaign) u.searchParams.set('utm_campaign', utm.utm_campaign); if (utm.utm_content) u.searchParams.set('utm_content', utm.utm_content); location.href = u.toString(); setTimeout(volta, 8000); return; }
+    if (!FN_LATAM) { volta(); say('El pago estará disponible muy pronto.'); return; }
+    fetch(FN_LATAM, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
+      body: JSON.stringify({ plano: b.dataset.plan, metodo: 'cartao', periodo: cycle, moeda: 'usd', lang: 'es', utm, funil: FUNIL }) })
+      .then(r => r.json()).then(j => { if (j && j.url) { location.href = j.url; setTimeout(volta, 8000); } else { volta(); say('No se pudo abrir el pago. Inténtalo de nuevo.'); } })
+      .catch(() => { volta(); say('Sin conexión. Inténtalo de nuevo.'); });
+  }));
+
+  /* barra fixa no celular: aparece depois do topo, some nos planos */
+  const dock = document.getElementById('dock');
+  let pastHero = false, onPlans = false;
+  const upd = () => dock.classList.toggle('show', pastHero && !onPlans);
+  new IntersectionObserver(es => { pastHero = !es[0].isIntersecting; upd(); }).observe(document.querySelector('.hero'));
+  new IntersectionObserver(es => { onPlans = es[0].isIntersecting; upd(); }, {threshold:.15}).observe(document.getElementById('planos'));
+})();
+</script>
+</body>
+</html>
