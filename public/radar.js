@@ -4,6 +4,7 @@
    - leva as UTMs nos links para as outras páginas do mesmo domínio e para a Stripe
    - pixel da Meta direto (PageView e InitiateCheckout), nos pixels de data-pixels; o InitiateCheckout vai também pelo servidor (API de Conversões)
    - no clique de comprar, avisa o Radar (navegador, IP, fbp/fbc) para a compra ir certinha pela API de Conversões
+   - guarda o código de conversão do VTurb (src=v3_..., posto pelo botão do vídeo) e manda no clique; o Radar avisa o VTurb quando a venda cai
    Uso: <script src="/radar.js" data-pixels="ID1,ID2"></script> no <head>, ANTES dos outros scripts da página (não usar async). */
 (function () {
   var S = document.currentScript, PX = ((S && S.getAttribute('data-pixels')) || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
@@ -24,6 +25,12 @@
   var sid = gc('rd_sid');
   if (!sid) { sid = ''; var L = 'abcdefghijklmnopqrstuvwxyz'; for (var i = 0; i < 14; i++) sid += L[Math.floor(Math.random() * 26)]; }
   sc('rd_sid', sid, 90);
+  window.radarSid = sid;
+  // código de conversão do VTurb: chega como ?src=v3_... pelo botão do vídeo; vale 3 dias (o último clique no vídeo ganha)
+  var vt = (q.get('src') || '').trim();
+  if (/^v3_[A-Za-z0-9_.-]{10,300}$/.test(vt)) { sc('rd_vt', vt, 3); try { localStorage.setItem('rd_vt', vt); } catch (e) {} }
+  else { vt = gc('rd_vt'); if (!/^v3_/.test(vt)) vt = ''; }
+  window.radarVt = vt;
   // fbc (clique do anúncio) para a Meta reconhecer quem comprou
   if (novo.fbclid && !gc('_fbc')) sc('_fbc', 'fb.1.' + Date.now() + '.' + novo.fbclid, 90);
   // utm_content leva o clique e a visita até a Stripe: "anúncio|ID::fbclid::rd_visita"
@@ -43,11 +50,20 @@
     var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a) return;
     try {
       var u = new URL(a.href, location.href);
-      if (!(u.hostname === ROOT || u.hostname.slice(-ROOT.length - 1) === '.' + ROOT || /stripe\.com$/.test(u.hostname))) return;
+      var hot = /(^|\.)hotmart\.com$/.test(u.hostname);
+      if (!(hot || u.hostname === ROOT || u.hostname.slice(-ROOT.length - 1) === '.' + ROOT || /stripe\.com$/.test(u.hostname))) return;
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (s[k] && !u.searchParams.get(k)) u.searchParams.set(k, s[k]); });
+      // Hotmart devolve no webhook só src/sck/xcod: sck leva "anúncio|ID::rd_visita::fbclid" (liga a venda ao anúncio e à visita)
+      if (hot) { if (s.utm_content) u.searchParams.set('sck', s.utm_content); else u.searchParams.set('sck', 'rd_' + sid); if (s.utm_source) u.searchParams.set('src', s.utm_source); if (s.utm_term) u.searchParams.set('xcod', s.utm_term); checkout(); }
       a.href = u.toString();
     } catch (x) {}
   }, true);
+  // botões que abrem o checkout da Hotmart por script (window.open / location): também passam pelo radarHotmart(url)
+  window.radarHotmart = function (url) { try { var u = new URL(url); if (s.utm_content) u.searchParams.set('sck', s.utm_content); else u.searchParams.set('sck', 'rd_' + sid); if (s.utm_source) u.searchParams.set('src', s.utm_source); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (s[k]) u.searchParams.set(k, s[k]); }); checkout(); return u.toString(); } catch (e) { return url; } };
+  // 12/12: conta a visita da página no Radar (aba Funis): só o endereço e se veio de anúncio
+  // não conta quando a página abre dentro de outra (ex.: prévia na aba Funis do Radar)
+  var noTopo = true; try { noTopo = window.top === window; } catch (e) { noTopo = false; }
+  if (noTopo) try { var pvb = JSON.stringify({ u: location.origin + location.pathname, ad: novo.utm_source || novo.fbclid ? 1 : 0 }); if (!(navigator.sendBeacon && navigator.sendBeacon(R + '/pv', new Blob([pvb], { type: 'text/plain' })))) fetch(R + '/pv', { method: 'POST', body: pvb, mode: 'no-cors', keepalive: true }); } catch (e) {}
   // pixel da Meta
   if (PX.length) {
     !function (f, b, e, v, n, t, x) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; x = b.getElementsByTagName(e)[0]; x.parentNode.insertBefore(t, x); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
@@ -56,12 +72,14 @@
   }
   // clique em comprar (a página chama a função compra-site): InitiateCheckout + avisa o Radar
   var avisado = 0;
+  // data-sem-ic: o checkout (ex.: pixel da própria Hotmart) já manda o InitiateCheckout para a Meta; o Radar só grava a visita
+  var SEMIC = !!(S && S.hasAttribute('data-sem-ic'));
   function checkout() {
     if (Date.now() - avisado < 3000) return; avisado = Date.now();
-    var eid = 'ic_' + sid + '_' + Date.now(); // o mesmo id vai pelo navegador e pelo servidor (a Meta junta e não conta em dobro)
-    PX.forEach(function (id) { try { fbq('trackSingle', id, 'InitiateCheckout', { currency: 'BRL' }, { eventID: eid }); } catch (e) {} });
+    var eid = SEMIC ? undefined : 'ic_' + sid + '_' + Date.now(); // o mesmo id vai pelo navegador e pelo servidor (a Meta junta e não conta em dobro)
+    if (!SEMIC) PX.forEach(function (id) { try { fbq('trackSingle', id, 'InitiateCheckout', { currency: 'BRL' }, { eventID: eid }); } catch (e) {} });
     try {
-      var body = JSON.stringify({ sid: sid, fbp: gc('_fbp'), fbc: gc('_fbc'), url: location.href.split('?')[0], utm: s, eid: eid, px: PX });
+      var body = JSON.stringify({ sid: sid, fbp: gc('_fbp'), fbc: gc('_fbc'), url: location.href.split('?')[0], utm: s, eid: eid, px: PX, vt: vt || undefined });
       if (!(navigator.sendBeacon && navigator.sendBeacon(R + '/c', new Blob([body], { type: 'text/plain' })))) fetch(R + '/c', { method: 'POST', body: body, mode: 'no-cors', keepalive: true });
     } catch (e) {}
   }
