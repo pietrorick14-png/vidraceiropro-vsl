@@ -99,7 +99,7 @@ T=[
 ('aria-pressed="true">Mensal</button>','aria-pressed="true">Mensual</button>'),
 ('aria-pressed="false">Anual <em>economize</em></button>','aria-pressed="false">Anual <em>ahorra</em></button>'),
 ('<p class="who">Pra quem toca a vidraçaria sozinho</p>','<p class="who">Para quien lleva la vidriería solo</p>'),
-('<span class="cur">R$</span><span class="val" data-m="89,90" data-a="54,75">89,90</span><span class="per">/mês</span></div><p class="price-sub" data-m="" data-a="R$ 657 por ano · economia de R$ 421,80"></p>','<span class="cur">US$</span><span class="val" data-m="17.90" data-a="10.75">17.90</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 129 al año · ahorras US$ 85.80"></p>'),
+('<span class="cur">R$</span><span class="val" data-m="89,90" data-a="54,75">89,90</span><span class="per">/mês</span></div><p class="price-sub" data-m="" data-a="R$ 657 por ano · economia de R$ 421,80"></p>','<span class="cur">US$</span><span class="val" data-m="14.99" data-a="10.75">14.99</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 129 al año · ahorras US$ 50.88"></p>'),
 ('<li><svg><use href="#i-check"/></svg>Todos os projetos em 3D</li>','<li><svg><use href="#i-check"/></svg>Todos los proyectos en 3D</li>'),
 ('<li><svg><use href="#i-check"/></svg>Orçamento, lucro e PDF</li>','<li><svg><use href="#i-check"/></svg>Presupuesto, ganancia y PDF</li>'),
 ('<li><svg><use href="#i-check"/></svg>Link pro cliente aprovar</li>','<li><svg><use href="#i-check"/></svg>Enlace para que el cliente apruebe</li>'),
@@ -109,7 +109,7 @@ T=[
 ('data-pick="individual">Assinar o Individual</button>','data-pick="individual">Suscribirme al Individual</button>'),
 ('<span class="ribbon">Pra vidraçaria com equipe</span>','<span class="ribbon">Para vidrierías con equipo</span>'),
 ('<p class="who">Você, o medidor e o instalador na mesma conta</p>','<p class="who">Tú, el medidor y el instalador en la misma cuenta</p>'),
-('<span class="cur">R$</span><span class="val" data-m="119,90" data-a="83,08">119,90</span><span class="per">/mês</span></div><p class="price-sub" data-m="" data-a="R$ 997 por ano · economia de R$ 441,80"></p>','<span class="cur">US$</span><span class="val" data-m="23.90" data-a="16.42">23.90</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 197 al año · ahorras US$ 89.80"></p>'),
+('<span class="cur">R$</span><span class="val" data-m="119,90" data-a="83,08">119,90</span><span class="per">/mês</span></div><p class="price-sub" data-m="" data-a="R$ 997 por ano · economia de R$ 441,80"></p>','<span class="cur">US$</span><span class="val" data-m="19.99" data-a="16.42">19.99</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 197 al año · ahorras US$ 42.88"></p>'),
 ('<li><svg><use href="#i-check"/></svg>Tudo do Individual</li>','<li><svg><use href="#i-check"/></svg>Todo lo del Individual</li>'),
 ('<li><svg><use href="#i-check"/></svg>Celulares e computadores sem limite</li>','<li><svg><use href="#i-check"/></svg>Celulares y computadoras sin límite</li>'),
 ('<li><svg><use href="#i-check"/></svg>Ideal pra quem tem medidor e instalador</li>','<li><svg><use href="#i-check"/></svg>Ideal si tienes medidor e instalador</li>'),
@@ -135,12 +135,12 @@ T=[
 ('Seu concorrente já manda em 3D. <span class="gold">E você?</span>','Tu competencia ya manda en 3D. <span class="gold">¿Y tú?</span>'),
 ('O próximo orçamento que você mandar pode ser o primeiro que o cliente aprova na hora.','El próximo presupuesto que mandes puede ser el primero que tu cliente aprueba en el momento.'),
 ('<span>Suporte: suportevidraceiropro@gmail.com</span>','<span>Soporte: suportevidraceiropro@gmail.com</span>'),
-('<b>a partir de R$ 89,90/mês</b>','<b>desde US$ 17.90/mes</b>'),
+('<b>a partir de R$ 89,90/mês</b>','<b>desde US$ 14.99/mes</b>'),
 ('href="#planos" tabindex="-1">Assinar</a>','href="#planos" tabindex="-1">Suscribirme</a>'),
 ('aria-label="Fechar">&times;</button>','aria-label="Cerrar">&times;</button>'),
 ('<span class="tag" id="ps-tag">Plano Individual</span>','<span class="tag" id="ps-tag">Plan Individual</span>'),
 ('<h3 id="ps-tit">Como você quer pagar?</h3>','<h3 id="ps-tit">¿Cómo quieres pagar?</h3>'),
-('<b>Cartão de crédito</b></span><span class="ps-v" id="ps-cv">R$ 89,90<i>/mês</i></span>','<b>Tarjeta</b></span><span class="ps-v" id="ps-cv">US$ 17.90<i>/mes</i></span>'),
+('<b>Cartão de crédito</b></span><span class="ps-v" id="ps-cv">R$ 89,90<i>/mês</i></span>','<b>Tarjeta</b></span><span class="ps-v" id="ps-cv">US$ 14.99<i>/mes</i></span>'),
 ('<p class="ps-fine">Pagamento seguro · acesso na hora, por e-mail · 7 dias de garantia</p>','<p class="ps-fine">Pago seguro · acceso en el momento, por correo · 7 días de garantía</p>'),
 ("say('Não deu pra abrir o pagamento. Tente de novo.')","say('No se pudo abrir el pago. Inténtalo de nuevo.')"),
 ("say('Sem conexão. Tente de novo.')","say('Sin conexión. Inténtalo de nuevo.')"),
@@ -158,8 +158,8 @@ for a,b in T: rep(a,b)
 s=re.sub(r'\s*<button type="button" class="ps-op" data-plan="individual" data-metodo="pix" id="ps-pix">.*?</button>','',s,flags=re.S)
 # preços em dólar no código
 rep("""const PRECO = {individual:{nome:'Individual', mensal:{c:'89,90', p:'99,90'}, anual:{c:'657', p:'657'}},
-                 equipe:{nome:'Equipe', mensal:{c:'119,90', p:'129,90'}, anual:{c:'997', p:'997'}}};""","""const PRECO = {individual:{nome:'Individual', mensal:{c:'17.90'}, anual:{c:'129'}},
-                 equipe:{nome:'Equipo', mensal:{c:'23.90'}, anual:{c:'197'}}};""")
+                 equipe:{nome:'Equipe', mensal:{c:'119,90', p:'129,90'}, anual:{c:'997', p:'997'}}};""","""const PRECO = {individual:{nome:'Individual', mensal:{c:'14.99'}, anual:{c:'129'}},
+                 equipe:{nome:'Equipo', mensal:{c:'19.99'}, anual:{c:'197'}}};""")
 rep("document.getElementById('ps-tag').textContent = 'Plano ' + P.nome + (an ? ' · anual' : ' · mensal');","document.getElementById('ps-tag').textContent = 'Plan ' + P.nome + (an ? ' · anual' : ' · mensual');")
 rep("document.getElementById('ps-cv').innerHTML = 'R$ ' + v.c + '<i>' + (an ? '/ano' : '/mês') + '</i>';","document.getElementById('ps-cv').innerHTML = 'US$ ' + v.c + '<i>' + (an ? '/año' : '/mes') + '</i>';")
 rep("document.getElementById('ps-pv').innerHTML = 'R$ ' + v.p + '<i>' + (an ? '/ano' : '/mês') + '</i>';\n","")
@@ -172,8 +172,8 @@ rep("    fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/jso
     fetch(FN_LATAM, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },""")
 rep("body: JSON.stringify({ plano: b.dataset.plan, metodo: b.dataset.metodo || 'cartao', periodo: cycle, utm, funil: FUNIL }) })","body: JSON.stringify({ plano: b.dataset.plan, metodo: 'cartao', periodo: cycle, moeda: 'usd', lang: 'es', utm, funil: FUNIL }) })")
 rep("const FN = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-site', KEY =","""/* LATAM (dólar): links de pagamento da Stripe do Vidraceiro Pro por plano e ciclo. Vazio = ainda não configurado. */
-const PAGO_LATAM = {individual:{mensal:'https://buy.stripe.com/14A6oHg2O1L8eZYcE2grS00', anual:'https://buy.stripe.com/14A6oH3g2ahE7xw0VkgrS01'}, equipe:{mensal:'https://buy.stripe.com/aFa4gzdUG75s054gUigrS02', anual:'https://buy.stripe.com/6oU5kD17UexU2dc6fEgrS03'}};
-const FN_LATAM = '';
+const PAGO_LATAM = {};  /* 13/12: pagamento pela função compra-latam (preço novo); os links antigos US$ 17,90/23,90 não são mais usados */
+const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-latam';
 const KEY_LATAM_COMENT = 'a mesma chave publica do Supabase', KEY =""")
 # 13/12/2026 (Pietro): na página em espanhol sai a seção de depoimentos (os áudios e prints são em português)
 s=re.sub(r'\n?<section id="depoimentos".*?</section>\n?','\n',s,count=1,flags=re.S)

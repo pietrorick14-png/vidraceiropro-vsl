@@ -853,7 +853,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
     <div class="plans">
       <article class="plan">
         <div><h3>Individual</h3><p class="who">Para quien lleva la vidriería solo</p></div>
-        <div><div class="price"><span class="cur">US$</span><span class="val" data-m="17.90" data-a="10.75">17.90</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 129 al año · ahorras US$ 85.80"></p></div>
+        <div><div class="price"><span class="cur">US$</span><span class="val" data-m="14.99" data-a="10.75">14.99</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 129 al año · ahorras US$ 50.88"></p></div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Todos los proyectos en 3D</li>
           <li><svg><use href="#i-check"/></svg>Presupuesto, ganancia y PDF</li>
@@ -867,7 +867,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
       <article class="plan hi">
         <span class="ribbon">Para vidrierías con equipo</span>
         <div><h3>Equipo</h3><p class="who">Tú, el medidor y el instalador en la misma cuenta</p></div>
-        <div><div class="price"><span class="cur">US$</span><span class="val" data-m="23.90" data-a="16.42">23.90</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 197 al año · ahorras US$ 89.80"></p></div>
+        <div><div class="price"><span class="cur">US$</span><span class="val" data-m="19.99" data-a="16.42">19.99</span><span class="per">/mes</span></div><p class="price-sub" data-m="" data-a="US$ 197 al año · ahorras US$ 42.88"></p></div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Todo lo del Individual</li>
                     <li><svg><use href="#i-check"/></svg>Celulares y computadoras sin límite</li>
@@ -938,7 +938,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 </footer>
 
 <div class="dock" id="dock" aria-hidden="true">
-  <div><small>Vidraceiro Pro</small><b>desde US$ 17.90/mes</b></div>
+  <div><small>Vidraceiro Pro</small><b>desde US$ 14.99/mes</b></div>
   <a class="btn" href="#planos" tabindex="-1">Suscribirme</a>
 </div>
 <div class="psheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="ps-tit" hidden>
@@ -947,7 +947,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
     <span class="tag" id="ps-tag">Plan Individual</span>
     <h3 id="ps-tit">¿Cómo quieres pagar?</h3>
     <button type="button" class="ps-op" data-plan="individual" data-metodo="cartao" id="ps-cartao">
-      <span class="ps-ic">💳</span><span class="ps-t"><b>Tarjeta</b></span><span class="ps-v" id="ps-cv">US$ 17.90<i>/mes</i></span>
+      <span class="ps-ic">💳</span><span class="ps-t"><b>Tarjeta</b></span><span class="ps-v" id="ps-cv">US$ 14.99<i>/mes</i></span>
     </button>
     <p class="ps-fine">Pago seguro · acceso en el momento, por correo · 7 días de garantía</p>
   </div>
@@ -957,8 +957,8 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 <script>
 /* ===== Pagamento: mesma função da página de planos (Supabase "compra-site" cria o checkout da Stripe do Vidraceiro Pro) ===== */
 /* LATAM (dólar): links de pagamento da Stripe do Vidraceiro Pro por plano e ciclo. Vazio = ainda não configurado. */
-const PAGO_LATAM = {individual:{mensal:'https://buy.stripe.com/14A6oHg2O1L8eZYcE2grS00', anual:'https://buy.stripe.com/14A6oH3g2ahE7xw0VkgrS01'}, equipe:{mensal:'https://buy.stripe.com/aFa4gzdUG75s054gUigrS02', anual:'https://buy.stripe.com/6oU5kD17UexU2dc6fEgrS03'}};
-const FN_LATAM = '';
+const PAGO_LATAM = {};  /* 13/12: pagamento pela função compra-latam (preço novo); os links antigos US$ 17,90/23,90 não são mais usados */
+const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-latam';
 const KEY_LATAM_COMENT = 'a mesma chave publica do Supabase', KEY = 'sb_publishable_ufkP6XFtMjHhZoTOtbL-hg_Z9sAQmWT';
 
 (function(){
@@ -1034,8 +1034,8 @@ const KEY_LATAM_COMENT = 'a mesma chave publica do Supabase', KEY = 'sb_publisha
 
   /* assinar: pergunta se paga no cartão ou no Pix */
   const ps = document.getElementById('psheet');
-  const PRECO = {individual:{nome:'Individual', mensal:{c:'17.90'}, anual:{c:'129'}},
-                 equipe:{nome:'Equipo', mensal:{c:'23.90'}, anual:{c:'197'}}};
+  const PRECO = {individual:{nome:'Individual', mensal:{c:'14.99'}, anual:{c:'129'}},
+                 equipe:{nome:'Equipo', mensal:{c:'19.99'}, anual:{c:'197'}}};
   let psVolta = null;
   const psFecha = () => { ps.hidden = true; document.body.style.overflow = ''; if (psVolta) psVolta.focus(); };
   document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
