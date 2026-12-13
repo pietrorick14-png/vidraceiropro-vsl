@@ -837,64 +837,6 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 </section>
 
 <!-- 9. DEPOIMENTOS -->
-<section id="depoimentos" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag">Quienes ya lo usan</span>
-      <h2>Vidrieros hablando <span class="teal">a vidrieros.</span></h2>
-      <p class="lede">Vidraceiro Pro nació en Brasil, donde ya lo usan más de 3 mil vidrieros. Estos son audios y mensajes reales que nos llegaron por WhatsApp, en portugués, tal cual llegaron. Toca para escuchar.</p>
-    </div>
-    </div>
-  <div class="wrap">
-    <article class="star">
-      <figure class="wcard star-phone">
-        <div class="wshot"><video src="../media/wa_g5.mp4" poster="../media/wa_g5.jpg" playsinline muted loop preload="metadata"></video><button type="button" class="wplay star-play" aria-label="Escuchar el testimonio de G5 Vidros con sonido"><span><svg><use href="#i-play"/></svg></span><em class="star-cta">🔊 Toca para escuchar el audio</em></button></div>
-        <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
-      </figure>
-      <div class="star-txt">
-        <span class="star-tag">★ Testimonio destacado</span>
-        <h3 class="star-name">G5 Vidros</h3>
-        <p class="star-where">São Mateus · São Paulo, Brasil</p>
-        <blockquote class="star-q">“A la mayoría de los clientes los ganamos por los ojos. Ve el proyecto, se entusiasma y ya cierra.”</blockquote>
-        <p class="star-q2">“Lo recomiendo muchísimo.”</p>
-        <p class="star-note">Él mismo se presentó en el audio, con el nombre de su vidriería y su barrio (en portugués). Dale play y escúchalo tal cual nos llegó por WhatsApp.</p>
-      </div>
-    </article>
-    <p class="star-bridge">Y no es solo él. <b class="dsk">Desliza hacia el lado</b><b class="mob">Toca cada uno</b> y escucha a otros vidrieros de todo Brasil:</p>
-  </div>
-  </div>
-  <div class="trail" id="trail">
-    <figure class="wcard">
-      <div class="wshot"><video src="../media/wa_dr.mp4" poster="../media/wa_dr.jpg" playsinline preload="none"></video><button type="button" class="wplay" aria-label="Escuchar el testimonio"><span><svg><use href="#i-play"/></svg></span></button></div>
-      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
-    </figure>
-    <figure class="wcard">
-      <div class="wshot"><video src="../media/wa_es.mp4" poster="../media/wa_es.jpg" playsinline preload="none"></video><button type="button" class="wplay" aria-label="Escuchar el testimonio"><span><svg><use href="#i-play"/></svg></span></button></div>
-      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
-    </figure>
-    <figure class="wcard">
-      <div class="wshot"><video src="../media/wa_sc.mp4" poster="../media/wa_sc.jpg" playsinline preload="none"></video><button type="button" class="wplay" aria-label="Escuchar el testimonio"><span><svg><use href="#i-play"/></svg></span></button></div>
-      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
-    </figure>
-    <figure class="wcard">
-      <div class="wshot"><img src="../media/wa_print1.jpg" alt="Conversación de WhatsApp (en portugués): acabo de comprar, me estoy divirtiendo haciendo presupuestos, felicitaciones, está excelente" loading="lazy"></div>
-      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Captura real de WhatsApp</figcaption>
-    </figure>
-    <figure class="wcard">
-      <div class="wshot"><video src="../media/wa_rp.mp4" poster="../media/wa_rp.jpg" playsinline preload="none"></video><button type="button" class="wplay" aria-label="Escuchar el testimonio"><span><svg><use href="#i-play"/></svg></span></button></div>
-      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Audio real de WhatsApp</figcaption>
-    </figure>
-    <figure class="wcard">
-      <div class="wshot"><img src="../media/wa_print3.jpg" alt="Conversación de WhatsApp (en portugués): hermano, quedó buenísimo. Ustedes son diferentes. Felicitaciones" loading="lazy"></div>
-      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Captura real de WhatsApp</figcaption>
-    </figure>
-    <figure class="wcard">
-      <div class="wshot"><img src="../media/wa_print2.jpg" alt="Conversación de WhatsApp (en portugués): muy buena esta aplicación, felicitaciones" loading="lazy"></div>
-      <figcaption class="wlab"><svg><use href="#i-check"/></svg>Captura real de WhatsApp</figcaption>
-    </figure>
-  </div>
-  <div class="tnav"><button type="button" id="tprev" aria-label="Testimonio anterior"><svg><use href="#i-left"/></svg></button><span>Más testimonios</span><button type="button" id="tnext" aria-label="Próximo testimonio"><svg><use href="#i-right"/></svg></button></div>
-</section>
 
 <!-- 10. PLANOS -->
 <section id="planos" style="background:linear-gradient(180deg,transparent,var(--panel) 15%,var(--panel) 85%,transparent)">
@@ -1059,8 +1001,8 @@ const KEY_LATAM_COMENT = 'a mesma chave publica do Supabase', KEY = 'sb_publisha
   /* depoimentos: navegação */
   const trail = document.getElementById('trail');
   const tgo = d => trail.scrollBy({left: d * (trail.querySelector('.wcard').offsetWidth + 16), behavior: reduce ? 'auto' : 'smooth'});
-  document.getElementById('tprev').onclick = () => tgo(-1);
-  document.getElementById('tnext').onclick = () => tgo(1);
+  if (trail) document.getElementById('tprev').onclick = () => tgo(-1);
+  if (trail) document.getElementById('tnext').onclick = () => tgo(1);
   /* depoimentos: telas do WhatsApp com áudio */
   let playing = null;
   /* destaque: roda sem som quando aparece na tela, pra mostrar que é vídeo; o toque liga o som do começo */

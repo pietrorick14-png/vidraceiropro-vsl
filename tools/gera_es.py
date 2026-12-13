@@ -175,6 +175,10 @@ rep("const FN = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-si
 const PAGO_LATAM = {individual:{mensal:'https://buy.stripe.com/14A6oHg2O1L8eZYcE2grS00', anual:'https://buy.stripe.com/14A6oH3g2ahE7xw0VkgrS01'}, equipe:{mensal:'https://buy.stripe.com/aFa4gzdUG75s054gUigrS02', anual:'https://buy.stripe.com/6oU5kD17UexU2dc6fEgrS03'}};
 const FN_LATAM = '';
 const KEY_LATAM_COMENT = 'a mesma chave publica do Supabase', KEY =""")
+# 13/12/2026 (Pietro): na página em espanhol sai a seção de depoimentos (os áudios e prints são em português)
+s=re.sub(r'\n?<section id="depoimentos".*?</section>\n?','\n',s,count=1,flags=re.S)
+s=s.replace("document.getElementById('tprev').onclick = () => tgo(-1);","if (trail) document.getElementById('tprev').onclick = () => tgo(-1);",1)
+s=s.replace("document.getElementById('tnext').onclick = () => tgo(1);","if (trail) document.getElementById('tnext').onclick = () => tgo(1);",1)
 open(R+'/public/es/index.html','w',encoding='utf-8').write(s)
 # avisa se sobrou português visível
 import html
