@@ -87,7 +87,7 @@
   }
   if (window.fetch) {
     var of = window.fetch;
-    window.fetch = function (u) { try { if (/compra-(site|latam)/.test(String(u && u.url || u))) checkout(); } catch (e) {} return of.apply(this, arguments); };
+    window.fetch = function (u) { try { if (/compra-(site|latam)|checkout-en/.test(String(u && u.url || u))) checkout(); } catch (e) {} return of.apply(this, arguments); };
   }
   window.radarCheckout = checkout;
 })();
