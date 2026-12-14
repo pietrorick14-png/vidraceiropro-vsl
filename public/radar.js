@@ -74,10 +74,12 @@
   var avisado = 0;
   // data-sem-ic: o checkout (ex.: pixel da própria Hotmart) já manda o InitiateCheckout para a Meta; o Radar só grava a visita
   var SEMIC = !!(S && S.hasAttribute('data-sem-ic'));
+  // 13/12: data-moeda (ex.: USD nas páginas de fora); sem ela, BRL
+  var MOEDA = (S && /^[A-Z]{3}$/.test(S.getAttribute('data-moeda') || '')) ? S.getAttribute('data-moeda') : 'BRL';
   function checkout() {
     if (Date.now() - avisado < 3000) return; avisado = Date.now();
     var eid = SEMIC ? undefined : 'ic_' + sid + '_' + Date.now(); // o mesmo id vai pelo navegador e pelo servidor (a Meta junta e não conta em dobro)
-    if (!SEMIC) PX.forEach(function (id) { try { fbq('trackSingle', id, 'InitiateCheckout', { currency: 'BRL' }, { eventID: eid }); } catch (e) {} });
+    if (!SEMIC) PX.forEach(function (id) { try { fbq('trackSingle', id, 'InitiateCheckout', { currency: MOEDA }, { eventID: eid }); } catch (e) {} });
     try {
       var body = JSON.stringify({ sid: sid, fbp: gc('_fbp'), fbc: gc('_fbc'), url: location.href.split('?')[0], utm: s, eid: eid, px: PX, vt: vt || undefined });
       if (!(navigator.sendBeacon && navigator.sendBeacon(R + '/c', new Blob([body], { type: 'text/plain' })))) fetch(R + '/c', { method: 'POST', body: body, mode: 'no-cors', keepalive: true });
@@ -85,7 +87,7 @@
   }
   if (window.fetch) {
     var of = window.fetch;
-    window.fetch = function (u) { try { if (String(u && u.url || u).indexOf('compra-site') >= 0) checkout(); } catch (e) {} return of.apply(this, arguments); };
+    window.fetch = function (u) { try { if (/compra-(site|latam)/.test(String(u && u.url || u))) checkout(); } catch (e) {} return of.apply(this, arguments); };
   }
   window.radarCheckout = checkout;
 })();

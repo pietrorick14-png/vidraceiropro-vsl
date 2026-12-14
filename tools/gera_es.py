@@ -179,6 +179,12 @@ const KEY_LATAM_COMENT = 'a mesma chave publica do Supabase', KEY =""")
 s=re.sub(r'\n?<section id="depoimentos".*?</section>\n?','\n',s,count=1,flags=re.S)
 s=s.replace("document.getElementById('tprev').onclick = () => tgo(-1);","if (trail) document.getElementById('tprev').onclick = () => tgo(-1);",1)
 s=s.replace("document.getElementById('tnext').onclick = () => tgo(1);","if (trail) document.getElementById('tnext').onclick = () => tgo(1);",1)
+# 13/12/2026 (Pietro): página em espanhol com o pixel PRÓPRIO do Latam (Vidraceiro Pro ES), não os do Brasil.
+# radar.js manda PageView, InitiateCheckout (USD) e a visita; o pixel antigo e o IC da própria página saem (senão conta em dobro).
+rep('<script src="/radar.js" data-pixels="1447247143568249"></script>','<script src="/radar.js" data-pixels="1743506230522709" data-moeda="USD"></script>')
+s=re.sub(r'<!-- Utmify: pixel de conversão do Vidraceiro Pro -->\n<!-- Meta: pixel antigo.*?</noscript>\n','',s,count=1,flags=re.S)
+s=re.sub(r"\n[ \t]*try \{ if \(window\.fbq\) fbq\('trackSingle', '1586880086287607', 'InitiateCheckout'.*?catch\(e\) \{\}",'',s,count=1)
+assert '1586880086287607' not in s and '1447247143568249' not in s, 'sobrou pixel do Brasil'
 open(R+'/public/es/index.html','w',encoding='utf-8').write(s)
 # avisa se sobrou português visível
 import html

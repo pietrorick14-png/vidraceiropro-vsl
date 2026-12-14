@@ -217,6 +217,9 @@ rep("No se pudo abrir el pago. Inténtalo de nuevo.", "Couldn’t open the check
 rep("Sin conexión. Inténtalo de nuevo.", "No connection. Please try again.")
 rep("'pagina-latam'", "'pagina-en'", 0)
 
+# 13/12/2026: pixel próprio do inglês (Vidraceiro Pro EN)
+rep('data-pixels="1743506230522709"', 'data-pixels="1518957250123816"')
+
 os.makedirs(R + '/public/en', exist_ok=True)
 open(R + '/public/en/index.html', 'w', encoding='utf-8').write(s)
 # avisa se sobrou espanhol visível
