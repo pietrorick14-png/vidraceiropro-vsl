@@ -617,6 +617,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
   .hero .stage{width:100px}
   .rail .model .vid{height:136px}
 }
+.plans{grid-template-columns:minmax(0,440px)!important}
 </style>
 </head>
 <body>
@@ -840,36 +841,26 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
     <div class="sec-head" style="text-align:center;justify-items:center">
       <span class="tag">Plans</span>
       <h2>Start today. <span class="gold">Close the next one in 3D.</span></h2>
-      <p class="lede">Both plans include every feature. The only difference is how many devices use the account.</p>
+      <p class="lede">One plan, everything included: unlimited phones and computers, for you and your whole team.</p>
     </div>
     <div style="display:flex"><div class="toggle" role="group" aria-label="Billing">
       <button type="button" data-cycle="mensal" aria-pressed="true">Monthly</button>
       <button type="button" data-cycle="anual" aria-pressed="false">Yearly <em>save</em></button>
     </div></div>
     <div class="plans">
-      <article class="plan">
-        <div><h3>Individual</h3><p class="who">For the one-person glass shop</p></div>
-        <div><div class="price"><span class="cur">US$</span><span class="val" data-m="14.99" data-a="10.75">14.99</span><span class="per">/mo</span></div><p class="price-sub" data-m="" data-a="US$ 129 a year · you save US$ 50.88"></p></div>
+      <article class="plan hi">
+        <span class="ribbon">Everything included</span>
+        <div><h3>Pro</h3><p class="who">For you and your whole team, no device limit</p></div>
+        <div><div class="price"><span class="cur">US$</span><span class="val" data-m="19.99" data-a="16.42">19.99</span><span class="per">/mo</span></div><p class="price-sub" data-m="" data-a="US$ 197 a year · you save US$ 42.88"></p></div>
         <ul>
           <li><svg><use href="#i-check"/></svg>All 3D projects</li>
           <li><svg><use href="#i-check"/></svg>Quote, profit and PDF</li>
           <li><svg><use href="#i-check"/></svg>Link for the client to approve</li>
           <li><svg><use href="#i-check"/></svg>Order for the glass supplier</li>
           <li><svg><use href="#i-check"/></svg>WhatsApp support</li>
-          <li><svg><use href="#i-check"/></svg>1 phone + 1 computer</li>
+          <li><svg><use href="#i-check"/></svg>Unlimited phones and computers</li>
         </ul>
-        <button type="button" class="btn block" data-pick="individual">Get Individual</button>
-      </article>
-      <article class="plan hi">
-        <span class="ribbon">For shops with a team</span>
-        <div><h3>Team</h3><p class="who">You, your measurer and your installer on one account</p></div>
-        <div><div class="price"><span class="cur">US$</span><span class="val" data-m="19.99" data-a="16.42">19.99</span><span class="per">/mo</span></div><p class="price-sub" data-m="" data-a="US$ 197 a year · you save US$ 42.88"></p></div>
-        <ul>
-          <li><svg><use href="#i-check"/></svg>Everything in Individual</li>
-                    <li><svg><use href="#i-check"/></svg>Unlimited phones and computers</li>
-          <li><svg><use href="#i-check"/></svg>Ideal if you have a measurer and installer</li>
-        </ul>
-        <button type="button" class="btn block" data-pick="equipe">Get Team</button>
+        <button type="button" class="btn block" data-pick="equipe">Get Pro</button>
       </article>
     </div>
     <div class="pay"><span><svg><use href="#i-lock"/></svg>Secure payment</span><span><svg><use href="#i-card"/></svg>Credit or debit card</span><span><svg><use href="#i-check"/></svg>Instant access, by email</span><span><svg><use href="#i-phone"/></svg>WhatsApp support: Monday to Friday</span></div>
@@ -905,7 +896,7 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
       <details><summary>Do I need to know computer software?</summary><p>No. If you use WhatsApp, you can use Vidraceiro Pro. It's all on your phone: enter the size, pick the model and the app calculates the rest. And inside there's a video lesson on how to use it.</p></details>
       <details><summary>Does it work for aluminum frames?</summary><p>Yes. In every project you choose tempered glass or aluminum frames, with the most used profile lines, and you can create your own line with your supplier's prices.</p></details>
       <details><summary>Does my client have to download anything?</summary><p>No. They get a link by WhatsApp, open it on their phone, rotate the 3D project and approve it right there.</p></details>
-      <details><summary>Does it work on phone and computer?</summary><p>Yes, both. The Individual plan covers 1 phone and 1 computer. The Team plan, unlimited devices.</p></details>
+      <details><summary>Does it work on phone and computer?</summary><p>Yes, both, and on as many phones and computers as you want: the plan has no device limit.</p></details>
       <details><summary>How do I get access after paying?</summary><p>Instantly. Your login details arrive by email and you can start right away.</p></details>
       <details><summary>What if I don't like it?</summary><p>You have a 7-day guarantee. Ask for a refund within that time and we give all your money back.</p></details>
       <details><summary>Is there support?</summary><p>Yes. Support is by WhatsApp, Monday to Friday, straight from the Support button in the app. You can also email suportevidraceiropro@gmail.com.</p></details>
@@ -934,16 +925,16 @@ video::-webkit-media-controls-start-playback-button,video::-webkit-media-control
 </footer>
 
 <div class="dock" id="dock" aria-hidden="true">
-  <div><small>Vidraceiro Pro</small><b>from US$ 14.99/mo</b></div>
+  <div><small>Vidraceiro Pro</small><b>US$ 19.99/mo</b></div>
   <a class="btn" href="#planos" tabindex="-1">Subscribe</a>
 </div>
 <div class="psheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="ps-tit" hidden>
   <div class="ps-box" tabindex="-1">
     <button type="button" class="ps-x" id="ps-x" aria-label="Close">&times;</button>
-    <span class="tag" id="ps-tag">Individual plan</span>
+    <span class="tag" id="ps-tag">Pro plan</span>
     <h3 id="ps-tit">How do you want to pay?</h3>
-    <button type="button" class="ps-op" data-plan="individual" data-metodo="cartao" id="ps-cartao">
-      <span class="ps-ic">💳</span><span class="ps-t"><b>Card</b></span><span class="ps-v" id="ps-cv">US$ 14.99<i>/mo</i></span>
+    <button type="button" class="ps-op" data-plan="equipe" data-metodo="cartao" id="ps-cartao">
+      <span class="ps-ic">💳</span><span class="ps-t"><b>Card</b></span><span class="ps-v" id="ps-cv">US$ 19.99<i>/mo</i></span>
     </button>
     <p class="ps-fine">Secure payment · instant access by email · 7-day guarantee</p>
   </div>
@@ -1031,7 +1022,7 @@ const KEY_LATAM_COMENT = 'a mesma chave publica do Supabase', KEY = 'sb_publisha
   /* assinar: pergunta se paga no cartão ou no Pix */
   const ps = document.getElementById('psheet');
   const PRECO = {individual:{nome:'Individual', mensal:{c:'14.99'}, anual:{c:'129'}},
-                 equipe:{nome:'Team', mensal:{c:'19.99'}, anual:{c:'197'}}};
+                 equipe:{nome:'Pro', mensal:{c:'19.99'}, anual:{c:'197'}}};
   let psVolta = null;
   const psFecha = () => { ps.hidden = true; document.body.style.overflow = ''; if (psVolta) psVolta.focus(); };
   document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
@@ -1054,13 +1045,13 @@ const KEY_LATAM_COMENT = 'a mesma chave publica do Supabase', KEY = 'sb_publisha
     const utm = {};
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => { const v = qs.get(k); if (v) utm[k] = v; });
     if (!utm.sck) utm.sck = 'pagina-en';   /* marca a venda como vinda desta página (a VSL fica sem essa marca) */
-    const t = b.innerHTML; b.dataset.ab = '1'; b.innerHTML = 'Abriendo el pago…';
+    const t = b.innerHTML; b.dataset.ab = '1'; b.innerHTML = 'Opening checkout…';
     const volta = () => { b.innerHTML = t; delete b.dataset.ab; };
     const LK = (PAGO_LATAM[b.dataset.plan] || {})[cycle];
     if (LK) { const u = new URL(LK); u.searchParams.set('locale', 'es'); if (utm.utm_campaign) u.searchParams.set('utm_campaign', utm.utm_campaign); if (utm.utm_content) u.searchParams.set('utm_content', utm.utm_content); location.href = u.toString(); setTimeout(volta, 8000); return; }
     if (!FN_LATAM) { volta(); say('Payment will be available very soon.'); return; }
     fetch(FN_LATAM, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
-      body: JSON.stringify({ plano: b.dataset.plan, metodo: 'cartao', periodo: cycle, moeda: 'usd', lang: 'en', utm, funil: FUNIL }) })
+      body: JSON.stringify({ plano: 'equipe', metodo: 'cartao', periodo: cycle, moeda: 'usd', lang: 'en', utm, funil: FUNIL }) })
       .then(r => r.json()).then(j => { if (j && j.url) { location.href = j.url; setTimeout(volta, 8000); } else { volta(); say('Couldn’t open the checkout. Please try again.'); } })
       .catch(() => { volta(); say('No connection. Please try again.'); });
   }));

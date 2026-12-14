@@ -227,3 +227,7 @@ vis = re.sub(r'<script.*?</script>|<style.*?</style>', '', s, flags=re.S)
 vis = re.sub(r'<[^>]+>', '\n', vis)
 sus = sorted(set(l.strip() for l in vis.split('\n') if re.search(r'[áéíóúñ¿¡]|\b(el|la|los|las|del|para|por|con|tu|que|presupuesto|vidrier)\b', l.strip(), re.I)))
 print('ok', len(s), 'sobrou espanhol?', sus[:20])
+
+# 14/12: páginas de fora com plano único (Equipo/Team)
+import subprocess,sys
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'plano_unico.py')],check=True)
