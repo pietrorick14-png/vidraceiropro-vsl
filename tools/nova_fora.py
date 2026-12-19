@@ -40,7 +40,7 @@ T = {
       ('gc-piscina','Pool fences'),('sac-cortina','Balcony enclosures'),('fachada','Facades'),('cobertura','Glass roofs'),
       ('pergolado','Pergolas'),('esp-led-front','LED mirrors'),('arm-vidro-giro','Glass cabinets'),('div','Office partitions'),
       ('escada-vidro','Stair railings'),('churr-2lat','BBQ glass')],
- gal_more='And much more',
+ gal_more='more models',
  feat_tag='Inside the app', feat_h='Your whole glass shop <span class="g">in your pocket.</span>',
  feats=[('f_orcamento','Quote in 2 minutes','Glass, hardware and labor calculated for you.'),
         ('f_lucro','Profit on every job','See your margin before you send the price.'),
@@ -112,7 +112,7 @@ T = {
       ('gc-piscina','Cercos de piscina'),('sac-cortina','Cierres de balcón'),('fachada','Fachadas'),('cobertura','Techos de vidrio'),
       ('pergolado','Pérgolas'),('esp-led-front','Espejos con LED'),('arm-vidro-giro','Muebles de vidrio'),('div','Divisiones de oficina'),
       ('escada-vidro','Barandas de escalera'),('churr-2lat','Parrillas con vidrio')],
- gal_more='Y mucho más',
+ gal_more='modelos más',
  feat_tag='Dentro de la app', feat_h='Toda tu vidriería <span class="g">en el bolsillo.</span>',
  feats=[('f_orcamento','Presupuesto en 2 minutos','Vidrio, herrajes y mano de obra calculados.'),
         ('f_lucro','Ganancia en cada trabajo','Ves tu margen antes de mandar el precio.'),
@@ -219,7 +219,9 @@ font:800 16px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e
 .gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--p1)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gal figure:hover img{transform:scale(1.05)}
 .gal figcaption{position:absolute;inset:auto 0 0;padding:16px 8px 6px;font:700 12px/1.2 var(--fb);background:linear-gradient(transparent,rgba(0,0,0,.78))}
-.gal .more{display:grid;place-items:center;text-align:center;font:800 15px/1.2 var(--fd);color:var(--go);border:1px dashed rgba(247,196,72,.4);background:rgba(247,196,72,.05)}
+.gal .more{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}.gal .more img{width:100%;height:100%;object-fit:cover}
+.gal .more figcaption{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;background:rgba(6,19,22,.62);font:800 13px/1.2 var(--fd);color:#fff}
+.gal .more figcaption b{font:900 26px/1 var(--fd);color:var(--go);margin-bottom:3px}
 /* recursos */
 .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .feat{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:10px}
@@ -309,7 +311,7 @@ def page(t, oficial):
     pain = ''.join(f'<div class="card rv"><div class="ic">{a}</div><b>{b}</b><p>{c}</p></div>' for a, b, c in t['pain'])
     SV = ['galeria', 'passo1', 'passo3']   # 1 escolher o modelo (galeria) · 2 pôr as medidas · 3 mandar o link
     steps = ''.join(f'<div class="step rv"><div class="v">{vid(SV[k])}</div><div class="tx"><span class="n">{k+1}</span><h3>{a}</h3><p>{b}</p></div></div>' for k, (a, b) in enumerate(t['steps']))
-    gal = ''.join(f'<figure class="rv"><img src="{M}p/{i}.webp" alt="{e(n)}" loading="lazy"><figcaption>{n}</figcaption></figure>' for i, n in t['gal'][:17]) + f'<figure class="more rv">{t["gal_more"]} →</figure>'
+    gal = ''.join(f'<figure class="rv"><img src="{M}p/{i}.webp" alt="{e(n)}" loading="lazy"><figcaption>{n}</figcaption></figure>' for i, n in t['gal'][:17]) + '<figure class="more rv">' + ''.join(f'<img src="{M}p/{i}.webp" alt="" loading="lazy">' for i in ['sac-gourmet','porta-camarao','gc-escada','esp-camarim']) + f'<figcaption><b>+150</b>{t["gal_more"]}</figcaption></figure>'
     feats = ''.join(f'<div class="feat rv"><div class="v">{vid(v)}</div><div><b>{a}</b><p>{b}</p></div></div>' for v, a, b in t['feats'])
     ck = ''.join(f'<li>{x}</li>' for x in t['cli_list'])
     vs = f'<div class="r hd"><div>{t["vs_a"]}</div><div>{t["vs_b"]}</div></div>' + ''.join(f'<div class="r"><div>{a}</div><div>{b}</div></div>' for a, b in t['vs'])
