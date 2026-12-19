@@ -155,6 +155,49 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
  .who{gap:8px}.who li{font-size:12.5px;padding-left:18px}.who h3{font-size:15px}
  .faq summary{font-size:14px}
 }
+/* Brasil: planos, depoimentos, Pix */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:0 auto}
+.plan{max-width:none;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}.plan:not(.hi){border-color:var(--line);box-shadow:none}
+.plan h3{font-size:22px}.plan .mu,.mu{color:var(--mu);font-size:13px;margin:0}.plan .btn{margin-top:auto}
+.math{display:flex;gap:14px;align-items:center;max-width:760px;margin:18px auto 0;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.math>b{font:900 28px/1 var(--fd);color:var(--go);white-space:nowrap}.math p{margin:0;font-size:14px;color:#c6dadb}
+.star{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.star h3{font-size:24px;margin:8px 0 2px}.star blockquote{margin:12px 0 6px;font:700 18px/1.35 var(--fd);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.wcard{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16}
+.wcard video,.wcard img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wplay{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);border:0;border-radius:99px;padding:8px 14px;font:800 13px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e8,#2fc7bf);cursor:pointer;white-space:nowrap}
+.wcard.on .wplay{display:none}
+.psheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:end center}.psheet[hidden]{display:none}
+.ps-box{width:min(460px,100%);background:#0f2a2f;border-radius:22px 22px 0 0;padding:20px 18px 26px;position:relative;display:grid;gap:10px}
+.ps-box h3{font-size:20px}.ps-x{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--mu);font-size:28px;cursor:pointer}
+.ps-op{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--p1);color:var(--tx);font:600 15px/1 var(--fb);cursor:pointer}
+.ps-op:hover{border-color:var(--te)}
+@media (max-width:900px){.plans{grid-template-columns:1fr 1fr;gap:8px}.plan{padding:12px}.plan h3{font-size:17px}.plan .mu{font-size:11px}.plan .big{font-size:27px}.plan .big small{font-size:12px}.plan .big .c{font-size:14px}.plan .note{font-size:11px}.plan .inc{grid-template-columns:1fr}.plan .inc li{font-size:11.5px}.plan .btn{font-size:13px;min-height:44px;padding:0 8px}.plan .rib{font-size:9.5px;padding:5px 8px;white-space:normal;text-align:center;width:max-content;max-width:92%}
+ .star{grid-template-columns:120px 1fr;gap:12px;padding:10px}.star h3{font-size:18px}.star blockquote{font-size:14px}.wgrid{grid-template-columns:repeat(3,1fr);gap:6px}.wplay{font-size:11px;padding:6px 10px}.math>b{font-size:22px}.math p{font-size:12.5px}}
+@media (min-width:901px){.psheet{place-items:center}.ps-box{border-radius:22px}}
+
+/* Brasil: planos, depoimentos, Pix */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:0 auto}
+.plan{max-width:none;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}.plan:not(.hi){border-color:var(--line);box-shadow:none}
+.plan h3{font-size:22px}.plan .mu,.mu{color:var(--mu);font-size:13px;margin:0}.plan .btn{margin-top:auto}
+.math{display:flex;gap:14px;align-items:center;max-width:760px;margin:18px auto 0;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.math>b{font:900 28px/1 var(--fd);color:var(--go);white-space:nowrap}.math p{margin:0;font-size:14px;color:#c6dadb}
+.star{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.star h3{font-size:24px;margin:8px 0 2px}.star blockquote{margin:12px 0 6px;font:700 18px/1.35 var(--fd);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.wcard{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16}
+.wcard video,.wcard img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wplay{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);border:0;border-radius:99px;padding:8px 14px;font:800 13px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e8,#2fc7bf);cursor:pointer;white-space:nowrap}
+.wcard.on .wplay{display:none}
+.psheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:end center}.psheet[hidden]{display:none}
+.ps-box{width:min(460px,100%);background:#0f2a2f;border-radius:22px 22px 0 0;padding:20px 18px 26px;position:relative;display:grid;gap:10px}
+.ps-box h3{font-size:20px}.ps-x{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--mu);font-size:28px;cursor:pointer}
+.ps-op{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--p1);color:var(--tx);font:600 15px/1 var(--fb);cursor:pointer}
+.ps-op:hover{border-color:var(--te)}
+@media (max-width:900px){.plans{grid-template-columns:1fr 1fr;gap:8px}.plan{padding:12px}.plan h3{font-size:17px}.plan .mu{font-size:11px}.plan .big{font-size:27px}.plan .big small{font-size:12px}.plan .big .c{font-size:14px}.plan .note{font-size:11px}.plan .inc{grid-template-columns:1fr}.plan .inc li{font-size:11.5px}.plan .btn{font-size:13px;min-height:44px;padding:0 8px}.plan .rib{font-size:9.5px;padding:5px 8px;white-space:normal;text-align:center;width:max-content;max-width:92%}
+ .star{grid-template-columns:120px 1fr;gap:12px;padding:10px}.star h3{font-size:18px}.star blockquote{font-size:14px}.wgrid{grid-template-columns:repeat(3,1fr);gap:6px}.wplay{font-size:11px;padding:6px 10px}.math>b{font-size:22px}.math p{font-size:12.5px}}
+@media (min-width:901px){.psheet{place-items:center}.ps-box{border-radius:22px}}
 </style>
 </head>
 <body id="topo">
@@ -169,7 +212,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
   <a class="btn gold" href="#oferta">Quiero cerrar más trabajos →</a>
   <ul class="trust"><li>Acceso inmediato por email</li><li>Garantía de 7 días</li><li>Cancela cuando quieras</li></ul>
  </div>
- <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="../media/es/hero.jpg"><source src="../media/es/hero.mp4" type="video/mp4"></video></div>
+ <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="../media/es/hero.jpg?v=3"><source src="../media/es/hero.mp4?v=3" type="video/mp4"></video></div>
  <div class="stats"><div><b>+150</b><span>modelos en 3D</span></div><div><b>2 min</b><span>para mandar un presupuesto</span></div><div><b>1 enlace</b><span>que el cliente aprueba</span></div></div>
 </div></section>
 
@@ -187,7 +230,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
 
 <section style="background:linear-gradient(180deg,transparent,var(--p1) 15%,var(--p1) 85%,transparent)"><div class="w">
  <div class="head c"><span class="tag">Cómo funciona</span><h2>Tres pasos. <span class="g">Pocos minutos.</span></h2></div>
- <div class="steps"><div class="step rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/galeria.jpg"><source src="../media/es/galeria.mp4" type="video/mp4"></video></div><div class="tx"><span class="n">1</span><h3>Elige el modelo</h3><p>Más de 150 modelos: mamparas, ventanas, puertas, barandas, fachadas y mucho más.</p></div></div><div class="step rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/passo1.jpg"><source src="../media/es/passo1.mp4" type="video/mp4"></video></div><div class="tx"><span class="n">2</span><h3>Pon las medidas</h3><p>La app calcula cada vidrio, los herrajes, el costo y tu ganancia.</p></div></div><div class="step rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/passo3.jpg"><source src="../media/es/passo3.mp4" type="video/mp4"></video></div><div class="tx"><span class="n">3</span><h3>Manda el enlace</h3><p>El cliente lo abre en el celular, lo ve en 3D, lo gira y lo aprueba.</p></div></div></div>
+ <div class="steps"><div class="step rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/galeria.jpg?v=3"><source src="../media/es/galeria.mp4?v=3" type="video/mp4"></video></div><div class="tx"><span class="n">1</span><h3>Elige el modelo</h3><p>Más de 150 modelos: mamparas, ventanas, puertas, barandas, fachadas y mucho más.</p></div></div><div class="step rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/passo1.jpg?v=3"><source src="../media/es/passo1.mp4?v=3" type="video/mp4"></video></div><div class="tx"><span class="n">2</span><h3>Pon las medidas</h3><p>La app calcula cada vidrio, los herrajes, el costo y tu ganancia.</p></div></div><div class="step rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/passo3.jpg?v=3"><source src="../media/es/passo3.mp4?v=3" type="video/mp4"></video></div><div class="tx"><span class="n">3</span><h3>Manda el enlace</h3><p>El cliente lo abre en el celular, lo ve en 3D, lo gira y lo aprueba.</p></div></div></div>
  <p style="text-align:center;margin:22px 0 0"><a class="btn" href="#oferta">Quiero cerrar más trabajos →</a></p>
 </div></section>
 
@@ -198,11 +241,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
 
 <section style="background:linear-gradient(180deg,transparent,var(--p1) 15%,var(--p1) 85%,transparent)"><div class="w">
  <div class="head c"><span class="tag">Dentro de la app</span><h2>Toda tu vidriería <span class="g">en el bolsillo.</span></h2></div>
- <div class="feats"><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_orcamento.jpg"><source src="../media/es/f_orcamento.mp4" type="video/mp4"></video></div><div><b>Presupuesto en 2 minutos</b><p>Vidrio, herrajes y mano de obra calculados.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_lucro.jpg"><source src="../media/es/f_lucro.mp4" type="video/mp4"></video></div><div><b>Ganancia en cada trabajo</b><p>Ves tu margen antes de mandar el precio.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_pdf.jpg"><source src="../media/es/f_pdf.mp4" type="video/mp4"></video></div><div><b>PDF profesional</b><p>Con tu logo, listo para mandar.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_temperadora.jpg"><source src="../media/es/f_temperadora.mp4" type="video/mp4"></video></div><div><b>Pedido para la templadora</b><p>Cada vidrio con medida y recortes.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_obras.jpg"><source src="../media/es/f_obras.mp4" type="video/mp4"></video></div><div><b>Obras organizadas</b><p>Agenda, estado y cliente en un solo lugar.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_painel.jpg"><source src="../media/es/f_painel.mp4" type="video/mp4"></video></div><div><b>Tus números</b><p>Cuánto presupuestaste, cerraste y ganaste.</p></div></div></div>
+ <div class="feats"><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_orcamento.jpg?v=3"><source src="../media/es/f_orcamento.mp4?v=3" type="video/mp4"></video></div><div><b>Presupuesto en 2 minutos</b><p>Vidrio, herrajes y mano de obra calculados.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_lucro.jpg?v=3"><source src="../media/es/f_lucro.mp4?v=3" type="video/mp4"></video></div><div><b>Ganancia en cada trabajo</b><p>Ves tu margen antes de mandar el precio.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_pdf.jpg?v=3"><source src="../media/es/f_pdf.mp4?v=3" type="video/mp4"></video></div><div><b>PDF profesional</b><p>Con tu logo, listo para mandar.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_temperadora.jpg?v=3"><source src="../media/es/f_temperadora.mp4?v=3" type="video/mp4"></video></div><div><b>Pedido para la templadora</b><p>Cada vidrio con medida y recortes.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_obras.jpg?v=3"><source src="../media/es/f_obras.mp4?v=3" type="video/mp4"></video></div><div><b>Obras organizadas</b><p>Agenda, estado y cliente en un solo lugar.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../media/es/f_painel.jpg?v=3"><source src="../media/es/f_painel.mp4?v=3" type="video/mp4"></video></div><div><b>Tus números</b><p>Cuánto presupuestaste, cerraste y ganaste.</p></div></div></div>
 </div></section>
 
 <section><div class="w cli">
- <div class="phone rv"><video data-auto muted playsinline loop preload="none" poster="../media/es/cliente.jpg"><source src="../media/es/cliente.mp4" type="video/mp4"></video></div>
+ <div class="phone rv"><video data-auto muted playsinline loop preload="none" poster="../media/es/cliente.jpg?v=3"><source src="../media/es/cliente.mp4?v=3" type="video/mp4"></video></div>
  <div><span class="tag">Lo que ve tu cliente</span><h2>El cliente abre el enlace, lo gira <span class="g">y lo aprueba.</span></h2><p class="lede">Sin instalar nada. Tu cliente ve el trabajo en 3D con las medidas, el precio y un botón para aprobar. Pareces la vidriería más grande de la ciudad.</p><ul class="ck"><li>Proyecto en 3D con medidas</li><li>Tu logo y tu contacto</li><li>Precio y forma de pago</li><li>Botón para aprobar</li></ul></div>
 </div></section>
 
@@ -248,7 +291,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const L = {"fim": "2026-12-25T02:59:59Z", "lang": "es", "sck": "pagina-latam", "opening": "Abriendo el pago…", "err": "No se pudo abrir el pago. Inténtalo de nuevo.", "net": "Sin conexión. Inténtalo de nuevo.", "d": "d", "h": "h", "m": "m", "s": "s", "full": "39.99", "promo": "19.99", "yr": "297", "per": "/mes", "per_yr": "/año", "first": "el primer mes", "first_s": "1er mes", "then": "después US$ 39.99/mes", "yr_eq": "= US$ 24.75/mes", "mo_short": "/mes"};
+const L = {"br": false, "fim": "2026-12-25T02:59:59Z", "lang": "es", "sck": "pagina-latam", "opening": "Abriendo el pago…", "err": "No se pudo abrir el pago. Inténtalo de nuevo.", "net": "Sin conexión. Inténtalo de nuevo.", "d": "d", "h": "h", "m": "m", "s": "s", "full": "39.99", "promo": "19.99", "yr": "297", "per": "/mes", "per_yr": "/año", "first": "el primer mes", "first_s": "1er mes", "then": "después US$ 39.99/mes", "yr_eq": "= US$ 24.75/mes", "mo_short": "/mes"};
 const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-latam', KEY = 'sb_publishable_ufkP6XFtMjHhZoTOtbL-hg_Z9sAQmWT';
 (function(){
  const fim = new Date(L.fim).getTime(), qs = new URLSearchParams(location.search);
@@ -257,6 +300,7 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
  /* preço */
  const pr = document.getElementById('pr'), dockP = document.getElementById('dock-p');
  const pinta = () => {
+  if (L.br) { document.querySelectorAll('[data-m]').forEach(el => el.textContent = cy === 'anual' ? el.dataset.a : el.dataset.m); dockP.innerHTML = 'a partir de R$ 89,90/mês'; return; }
   const p = promo();
   document.querySelectorAll('[data-promo]').forEach(el => el.hidden = !p);
   document.getElementById('pbar').hidden = !p;
@@ -274,7 +318,7 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
   const d = Math.floor(r / 864e5), h = Math.floor(r / 36e5) % 24, m = Math.floor(r / 6e4) % 60, s = Math.floor(r / 1e3) % 60, z = n => String(n).padStart(2, '0');
   cds.forEach(c => { c.querySelector('[data-k=d]').textContent = d + L.d; c.querySelector('[data-k=h]').textContent = z(h) + L.h; c.querySelector('[data-k=m]').textContent = z(m) + L.m; c.querySelector('[data-k=s]').textContent = z(s) + L.s; });
  };
- tick(); setInterval(tick, 1000);
+ if (!L.br) { tick(); setInterval(tick, 1000); }
  /* vídeos tocam sozinhos quando aparecem */
  const vis = new Set(), toca = v => { v.muted = true; if (v.paused) { const p = v.play(); if (p) p.catch(()=>{}); } };
  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { vis.add(v); v.preload = 'auto'; toca(v); } else { vis.delete(v); v.pause(); } }), {rootMargin:'150px 0px'});
@@ -297,6 +341,36 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
    .then(r => r.json()).then(j => { if (j && j.url) { location.href = j.url; setTimeout(volta, 8000); } else { volta(); say(L.err); } })
    .catch(() => { volta(); say(L.net); });
  }));
+ /* Brasil: escolhe cartão ou Pix e abre o pagamento pela compra-site */
+ if (L.br) {
+  const FN = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-site';
+  const ps = document.getElementById('psheet');
+  const PRECO = {individual:{nome:'Individual', mensal:{c:'89,90', p:'99,90'}, anual:{c:'657', p:'657'}}, equipe:{nome:'Equipe', mensal:{c:'119,90', p:'129,90'}, anual:{c:'997', p:'997'}}};
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+   const pl = b.dataset.pick, P = PRECO[pl], v = P[cy] || P.mensal, an = cy === 'anual', per = an ? '/ano' : '/mês';
+   document.getElementById('ps-tag').textContent = 'Plano ' + P.nome + (an ? ' · anual' : ' · mensal');
+   document.getElementById('ps-cv').textContent = 'R$ ' + v.c + per; document.getElementById('ps-pv').textContent = 'R$ ' + v.p + per;
+   ps.querySelectorAll('.ps-op').forEach(o => o.dataset.plan = pl); ps.hidden = false; document.body.style.overflow = 'hidden';
+  }));
+  const fecha = () => { ps.hidden = true; document.body.style.overflow = ''; };
+  document.getElementById('ps-x').onclick = fecha; ps.addEventListener('click', e => { if (e.target === ps) fecha(); });
+  ps.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
+   if (b.dataset.ab) return;
+   const utm = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => { const v = qs.get(k); if (v) utm[k] = v; });
+   if (!utm.sck) utm.sck = L.sck;
+   try { if (window.fbq) fbq('trackSingle', '1586880086287607', 'InitiateCheckout', {currency:'BRL', content_name: b.dataset.plan + ' ' + cy + ' ' + b.dataset.metodo}); } catch(e) {}
+   const t0 = b.innerHTML; b.dataset.ab = '1'; b.innerHTML = L.opening; const volta = () => { b.innerHTML = t0; delete b.dataset.ab; };
+   fetch(FN, { method:'POST', headers:{'Content-Type':'application/json', apikey: KEY}, body: JSON.stringify({ plano: b.dataset.plan, metodo: b.dataset.metodo, periodo: cy, utm, funil: FUNIL }) })
+    .then(r => r.json()).then(j => { if (j && j.url) { location.href = j.url; setTimeout(volta, 8000); } else { volta(); say(L.err); } })
+    .catch(() => { volta(); say(L.net); });
+  }));
+  /* depoimentos: toque liga o som */
+  let tocando = null;
+  document.querySelectorAll('.wcard').forEach(c => { const v = c.querySelector('video'), b = c.querySelector('.wplay'); if (!v || !b) return;
+   b.addEventListener('click', () => { if (tocando && tocando !== v) { tocando.pause(); tocando.closest('.wcard').classList.remove('on'); } v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; c.classList.add('on'); tocando = v; v.play().catch(() => {}); });
+   v.addEventListener('ended', () => { c.classList.remove('on'); v.controls = false; }); });
+  const g5 = document.querySelector('.star video'); if (g5) new IntersectionObserver(es => es.forEach(e => { if (!g5.muted) return; if (e.isIntersecting) g5.play().catch(()=>{}); else g5.pause(); }), {threshold:.4}).observe(g5);
+ }
  /* barra fixa */
  const dock = document.getElementById('dock'); let passou = false, naOferta = false; const up = () => dock.classList.toggle('show', passou && !naOferta);
  new IntersectionObserver(es => { passou = !es[0].isIntersecting; up(); }).observe(document.querySelector('.hero'));

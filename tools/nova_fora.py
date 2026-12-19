@@ -461,8 +461,9 @@ def page(t, oficial):
     BR = t.get('br', False)
     M = ('media/' if oficial else '../media/') if BR else ('../media/' if oficial else '../../media/')
     LG = t.get('lg', t['lang'])
-    VD = (lambda n: M + ('pt/' if n in ('galeria', 'passo1') else '') + n) if BR else (lambda n: f'{M}{LG}/{n}')
-    vid = lambda n, poster=True: f'<video data-auto muted playsinline loop preload="none" poster="{VD(n)}.jpg"><source src="{VD(n)}.mp4" type="video/mp4"></video>'
+    VD = (lambda n: M + ('pt/' if n in ('galeria', 'passo1', 'hero') else '') + n) if BR else (lambda n: f'{M}{LG}/{n}')
+    VV = '?v=3'   # troca quando regravar vídeo com o mesmo nome (cache)
+    vid = lambda n, poster=True: f'<video data-auto muted playsinline loop preload="none" poster="{VD(n)}.jpg{VV}"><source src="{VD(n)}.mp4{VV}" type="video/mp4"></video>'
     imgs = [g[0] for g in t['gal']]
     rail = ''.join(f'<img src="{M}p/{i}.webp" alt="" loading="lazy" width="190" height="142">' for i in imgs + imgs)
     pain = ''.join(f'<div class="card rv"><div class="ic">{a}</div><b>{b}</b><p>{c}</p></div>' for a, b, c in t['pain'])
@@ -519,7 +520,7 @@ def page(t, oficial):
   <a class="btn gold" href="#oferta">{t['cta']} →</a>
   <ul class="trust">{trust}</ul>
  </div>
- <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="{VD('hero')}.jpg"><source src="{VD('hero')}.mp4" type="video/mp4"></video></div>
+ <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="{VD('hero')}.jpg{VV}"><source src="{VD('hero')}.mp4{VV}" type="video/mp4"></video></div>
  <div class="stats">{stats}</div>
 </div></section>
 
