@@ -58,7 +58,7 @@ T = {
  off_tag='Christmas offer', off_h='Start today and pay <span class="g">half in the first month.</span>',
  off_p='Everything included, unlimited phones and computers, for you and your whole team.',
  mo='Monthly', yr='Yearly', save='save 38%',
- reg='US$ 39.99', promo_price='19.99', per='/mo', first='first month', then='then US$ 39.99/mo',
+ reg='US$ 39.99', promo_price='19.99', per='/mo', first='first month', first_s='first month', then='then US$ 39.99/mo',
  full_price='39.99', yr_price='297', per_yr='/yr', yr_eq='= US$ 24.75/mo',
  ends='Offer ends Dec 24 at midnight', ended='',
  inc=['All 3D projects (over 150 models)','Quote, profit and PDF','Link for the client to approve','Order for the glass supplier','Jobs, schedule and clients','Unlimited phones and computers','WhatsApp support'],
@@ -130,7 +130,7 @@ T = {
  off_tag='Oferta de Navidad', off_h='Empieza hoy y paga <span class="g">la mitad el primer mes.</span>',
  off_p='Todo incluido, celulares y computadoras sin límite, para ti y todo tu equipo.',
  mo='Mensual', yr='Anual', save='ahorra 38%',
- reg='US$ 39.99', promo_price='19.99', per='/mes', first='el primer mes', then='después US$ 39.99/mes',
+ reg='US$ 39.99', promo_price='19.99', per='/mes', first='el primer mes', first_s='1er mes', then='después US$ 39.99/mes',
  full_price='39.99', yr_price='297', per_yr='/año', yr_eq='= US$ 24.75/mes',
  ends='La oferta termina el 24 de diciembre a medianoche', ended='',
  inc=['Todos los proyectos en 3D (más de 150 modelos)','Presupuesto, ganancia y PDF','Enlace para que el cliente apruebe','Pedido para la templadora','Obras, agenda y clientes','Celulares y computadoras sin límite','Soporte por WhatsApp'],
@@ -302,7 +302,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
 def page(t, oficial):
     e = html.escape
     M = '../media/' if oficial else '../../media/'
-    vid = lambda n, poster=True: f'<video data-auto muted playsinline loop preload="none" poster="{M}es/{n}.jpg"><source src="{M}es/{n}.mp4" type="video/mp4"></video>'
+    LG = t['lang']
+    vid = lambda n, poster=True: f'<video data-auto muted playsinline loop preload="none" poster="{M}{LG}/{n}.jpg"><source src="{M}{LG}/{n}.mp4" type="video/mp4"></video>'
     imgs = [g[0] for g in t['gal']]
     rail = ''.join(f'<img src="{M}p/{i}.webp" alt="" loading="lazy" width="190" height="142">' for i in imgs + imgs)
     pain = ''.join(f'<div class="card rv"><div class="ic">{a}</div><b>{b}</b><p>{c}</p></div>' for a, b, c in t['pain'])
@@ -318,7 +319,7 @@ def page(t, oficial):
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
     cd = f'<span class="cd" data-cd><span data-k="d">0{t["d"]}</span><span data-k="h">00{t["h"]}</span><span data-k="m">00{t["m"]}</span><span data-k="s">00{t["s"]}</span></span>'
     L = json.dumps(dict(fim=FIM, lang=t['lang'], sck=t['sck'], opening=t['opening'], err=t['toast_err'], net=t['toast_net'], d=t['d'], h=t['h'], m=t['m'], s=t['s'],
-                        full=t['full_price'], promo=t['promo_price'], yr=t['yr_price'], per=t['per'], per_yr=t['per_yr'], first=t['first'], then=t['then'], yr_eq=t['yr_eq'], mo_short=t['mo_short']), ensure_ascii=False)
+                        full=t['full_price'], promo=t['promo_price'], yr=t['yr_price'], per=t['per'], per_yr=t['per_yr'], first=t['first'], first_s=t['first_s'], then=t['then'], yr_eq=t['yr_eq'], mo_short=t['mo_short']), ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
@@ -344,7 +345,7 @@ def page(t, oficial):
   <a class="btn gold" href="#oferta">{t['cta']} →</a>
   <ul class="trust">{trust}</ul>
  </div>
- <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="{M}es/hero.jpg"><source src="{M}es/hero.mp4" type="video/mp4"></video></div>
+ <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="{M}{LG}/hero.jpg"><source src="{M}{LG}/hero.mp4" type="video/mp4"></video></div>
  <div class="stats">{stats}</div>
 </div></section>
 
@@ -356,7 +357,7 @@ def page(t, oficial):
  <div class="pain">{pain}</div>
  <div class="ba">
   <figure class="bad rv"><img src="{M}{t['old_img']}" alt="" loading="lazy"><figcaption>✕ {t['old_cap']}</figcaption></figure>
-  <figure class="good rv"><img src="{M}es/depois.jpg" alt="" loading="lazy"><figcaption>✓ {t['new_cap']}</figcaption></figure>
+  <figure class="good rv"><img src="{M}depois_{LG}.jpg" alt="" loading="lazy"><figcaption>✓ {t['new_cap']}</figcaption></figure>
  </div>
 </div></section>
 
@@ -438,7 +439,7 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
   if (cy === 'anual') pr.innerHTML = '<div class="big"><span class="c">US$</span>' + L.yr + '<small>' + L.per_yr + '</small></div><div class="note">' + L.yr_eq + '</div>';
   else if (p) pr.innerHTML = '<div class="old">US$ ' + L.full + L.per + '</div><div class="big"><span class="c">US$</span>' + L.promo + '</div><div class="note"><b>' + L.first + '</b> · ' + L.then + '</div>';
   else pr.innerHTML = '<div class="big"><span class="c">US$</span>' + L.full + '<small>' + L.per + '</small></div>';
-  dockP.innerHTML = p ? '<s>US$ ' + L.full + '</s>US$ ' + L.promo + ' <small style="display:inline;font-size:11px">' + L.first + '</small>' : 'US$ ' + L.full + L.mo_short;
+  dockP.innerHTML = p ? '<s>US$ ' + L.full + '</s>US$ ' + L.promo + ' <small style="display:inline;font-size:11px">' + L.first_s + '</small>' : 'US$ ' + L.full + L.mo_short;
  }};
  document.querySelectorAll('.tog button').forEach(b => b.onclick = () => {{ cy = b.dataset.cy; document.querySelectorAll('.tog button').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(); }});
  pinta();

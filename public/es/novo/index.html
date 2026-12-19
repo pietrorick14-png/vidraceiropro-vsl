@@ -179,7 +179,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
  <div class="pain"><div class="card rv"><div class="ic">😶</div><b>“Lo voy a pensar”</b><p>El cliente no ve el trabajo, entonces no confía en el precio.</p></div><div class="card rv"><div class="ic">🧮</div><b>Horas haciendo cuentas</b><p>Medidas del vidrio, herrajes, ganancia… cada presupuesto te roba la noche.</p></div><div class="card rv"><div class="ic">📉</div><b>Pelea por precio</b><p>Sin nada para mostrar, lo único que se compara es el número.</p></div><div class="card rv"><div class="ic">📏</div><b>Errores de medida</b><p>Un descuento mal hecho en el vidrio y la ganancia se va.</p></div></div>
  <div class="ba">
   <figure class="bad rv"><img src="../../media/antes_es.jpg" alt="" loading="lazy"><figcaption>✕ Antes: un dibujo y un precio</figcaption></figure>
-  <figure class="good rv"><img src="../../media/es/depois.jpg" alt="" loading="lazy"><figcaption>✓ Ahora: el proyecto en 3D, con las medidas</figcaption></figure>
+  <figure class="good rv"><img src="../../media/depois_es.jpg" alt="" loading="lazy"><figcaption>✓ Ahora: el proyecto en 3D, con las medidas</figcaption></figure>
  </div>
 </div></section>
 
@@ -246,7 +246,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const L = {"fim": "2026-12-25T02:59:59Z", "lang": "es", "sck": "pagina-latam", "opening": "Abriendo el pago…", "err": "No se pudo abrir el pago. Inténtalo de nuevo.", "net": "Sin conexión. Inténtalo de nuevo.", "d": "d", "h": "h", "m": "m", "s": "s", "full": "39.99", "promo": "19.99", "yr": "297", "per": "/mes", "per_yr": "/año", "first": "el primer mes", "then": "después US$ 39.99/mes", "yr_eq": "= US$ 24.75/mes", "mo_short": "/mes"};
+const L = {"fim": "2026-12-25T02:59:59Z", "lang": "es", "sck": "pagina-latam", "opening": "Abriendo el pago…", "err": "No se pudo abrir el pago. Inténtalo de nuevo.", "net": "Sin conexión. Inténtalo de nuevo.", "d": "d", "h": "h", "m": "m", "s": "s", "full": "39.99", "promo": "19.99", "yr": "297", "per": "/mes", "per_yr": "/año", "first": "el primer mes", "first_s": "1er mes", "then": "después US$ 39.99/mes", "yr_eq": "= US$ 24.75/mes", "mo_short": "/mes"};
 const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-latam', KEY = 'sb_publishable_ufkP6XFtMjHhZoTOtbL-hg_Z9sAQmWT';
 (function(){
  const fim = new Date(L.fim).getTime(), qs = new URLSearchParams(location.search);
@@ -261,7 +261,7 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
   if (cy === 'anual') pr.innerHTML = '<div class="big"><span class="c">US$</span>' + L.yr + '<small>' + L.per_yr + '</small></div><div class="note">' + L.yr_eq + '</div>';
   else if (p) pr.innerHTML = '<div class="old">US$ ' + L.full + L.per + '</div><div class="big"><span class="c">US$</span>' + L.promo + '</div><div class="note"><b>' + L.first + '</b> · ' + L.then + '</div>';
   else pr.innerHTML = '<div class="big"><span class="c">US$</span>' + L.full + '<small>' + L.per + '</small></div>';
-  dockP.innerHTML = p ? '<s>US$ ' + L.full + '</s>US$ ' + L.promo + ' <small style="display:inline;font-size:11px">' + L.first + '</small>' : 'US$ ' + L.full + L.mo_short;
+  dockP.innerHTML = p ? '<s>US$ ' + L.full + '</s>US$ ' + L.promo + ' <small style="display:inline;font-size:11px">' + L.first_s + '</small>' : 'US$ ' + L.full + L.mo_short;
  };
  document.querySelectorAll('.tog button').forEach(b => b.onclick = () => { cy = b.dataset.cy; document.querySelectorAll('.tog button').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(); });
  pinta();
