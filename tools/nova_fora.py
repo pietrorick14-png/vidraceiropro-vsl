@@ -151,6 +151,72 @@ T = {
  dock_l='Vidraceiro Pro', support='Soporte', toast_err='No se pudo abrir el pago. Inténtalo de nuevo.', toast_net='Sin conexión. Inténtalo de nuevo.',
  d='d', h='h', m='m', s='s', mo_short='/mes',
 ),
+'pt': dict(
+ lang='pt-BR', lg='pt', br=True, pixel='1447247143568249', sck='pagina-vendas',
+ title='Vidraceiro Pro: projeto em 3D e orçamento para vidraçaria e esquadria',
+ desc='Projeto em 3D e orçamento pronto no celular para vidraceiros e serralheiros de esquadria. Mande o link no WhatsApp e feche mais orçamentos.',
+ promo_bar='', nav_cta='Começar agora',
+ eyebrow='Para vidraçaria e esquadria de alumínio',
+ h1='Seu cliente vê o serviço <span class="g">pronto em 3D</span> antes de você cortar o vidro.',
+ sub='Mede, escolhe o modelo e manda um orçamento profissional com projeto em 3D por link, direto do celular. O cliente abre, gira e aprova. Você fecha mais serviço, mais rápido.',
+ cta='Quero fechar mais serviços',
+ trust=['Acesso na hora, por e-mail','7 dias de garantia','Cancela quando quiser'],
+ stats=[('+150','modelos em 3D'),('2 min','pra mandar o orçamento'),('1 link','que o cliente aprova')],
+ strip='Box, janelas, portas, guarda-corpos, fachadas, espelhos e muito mais',
+ pain_tag='Do jeito de sempre',
+ pain_h='O serviço se perde <span class="g">no orçamento.</span>',
+ pain_p='Um desenho no papel, um preço no WhatsApp e depois o silêncio. O cliente não consegue imaginar o serviço, compara você com o mais barato e some.',
+ pain=[('😶','“Vou pensar”','O cliente não enxerga o serviço, então não confia no preço.'),
+       ('🧮','Horas fazendo conta','Medida do vidro, kit, lucro… cada orçamento rouba a sua noite.'),
+       ('📉','Briga por preço','Sem nada pra mostrar, a única coisa que sobra pra comparar é o número.'),
+       ('📏','Erro de medida','Um desconto errado no vidro e o lucro do serviço vai embora.')],
+ old_cap='Antes: um desenho e um preço', new_cap='Agora: o projeto em 3D, com as medidas',
+ old_img='antes.jpg',
+ how_tag='Como funciona', how_h='Três passos. <span class="g">Poucos minutos.</span>',
+ steps=[('Escolha o modelo','Mais de 150 modelos: box, janelas, portas, guarda-corpos, fachadas e muito mais.'),
+        ('Ponha as medidas','O app calcula cada vidro, o kit, o custo e o seu lucro.'),
+        ('Mande o link','O cliente abre no celular, vê em 3D, gira e aprova.')],
+ gal_tag='O que você instala', gal_h='Tudo o que você instala, <span class="g">pronto em 3D.</span>',
+ gal_p='Vidro e esquadria de alumínio: escolhe o modelo, põe a medida e pronto.',
+ gal=[('box-abrir','Box de abrir'),('box-2f','Box de correr'),('box-walkin','Box walk-in'),('jan-4f','Janelas de correr'),
+      ('jan-abrir','Janelas de abrir'),('porta-piv','Portas pivotantes'),('porta-alu-correr','Portas de alumínio'),('gc-frameless','Guarda-corpos de vidro'),
+      ('gc-piscina','Cercas de piscina'),('sac-cortina','Fechamento de sacada'),('fachada','Fachadas'),('cobertura','Coberturas de vidro'),
+      ('pergolado','Pergolados'),('esp-led-front','Espelhos com LED'),('arm-vidro-giro','Armários de vidro'),('div','Divisórias'),
+      ('escada-vidro','Guarda-corpo de escada'),('churr-2lat','Churrasqueiras')],
+ gal_more='modelos a mais',
+ feat_tag='Dentro do app', feat_h='A vidraçaria inteira <span class="g">no seu bolso.</span>',
+ feats=[('f_orcamento','Orçamento em 2 minutos','Vidro, kit e mão de obra calculados.'),
+        ('f_lucro','Lucro em cada serviço','Você vê a sua margem antes de mandar o preço.'),
+        ('f_pdf','PDF profissional','Com a sua logo, pronto pra mandar.'),
+        ('f_temperadora','Pedido pra temperadora','Cada vidro com medida e furos.'),
+        ('f_obras','Obras organizadas','Agenda, etapa e cliente num lugar só.'),
+        ('f_painel','Os seus números','Quanto orçou, fechou e ganhou.')],
+ cli_tag='O que o seu cliente vê', cli_h='Ele abre o link, gira <span class="g">e aprova.</span>',
+ cli_p='Sem instalar nada. O seu cliente vê o serviço em 3D com as medidas, o preço e um botão pra aprovar. Você parece a maior vidraçaria da cidade.',
+ cli_list=['Projeto em 3D com medidas','A sua logo e o seu contato','Preço e forma de pagamento','Botão pra aprovar'],
+ vs_h='No papel × <span class="g">com o Vidraceiro Pro</span>',
+ vs=[('Desenho no papel','Projeto em 3D com medidas'),('Preço no WhatsApp','Link de orçamento profissional'),('Conta de madrugada','Calculado em 2 minutos'),
+     ('“Vou pensar”','O cliente aprova no link'),('Lucro no chute','Lucro em cada serviço')],
+ vs_a='Papel', vs_b='Vidraceiro Pro',
+ off_tag='Planos', off_h='Comece hoje. <span class="g">Feche o próximo em 3D.</span>',
+ off_p='Os dois planos liberam todas as funções. Muda só quantos aparelhos usam a conta.',
+ mo='Mensal', yr='Anual', save='economize',
+ inc=[], buy='', opening='Abrindo o pagamento…', secure='Pagamento seguro · Cartão de crédito ou Pix · Acesso na hora, por e-mail',
+ gar_h='Use 7 dias. <span class="g">Se não gostar, devolvemos todo o seu dinheiro.</span>',
+ gar_p='Sem pergunta e sem enrolação. Manda um e-mail e a gente devolve tudo.',
+ who_h='Pra quem é', who=['Vidraceiro e serralheiro de esquadria que orça pelo WhatsApp','Vidraçaria que quer parecer maior e mais profissional','Quem cansou de perder serviço pro mais barato'],
+ not_h='Não é pra você se', nots=['Não quer usar o celular pra trabalhar','Já fecha todos os orçamentos que manda'],
+ faq_h='Perguntas que todo vidraceiro faz',
+ faq=[('Funciona no meu celular?','Sim. iPhone, Android e computador. Sem instalação complicada: abre o link e põe na tela inicial.'),
+      ('Serve pra esquadria de alumínio?','Sim. Tem janelas, portas e fachadas de alumínio, além de box, guarda-corpo, espelho e muito mais.'),
+      ('O meu cliente precisa instalar alguma coisa?','Não. Ele só abre o link que você manda, em qualquer celular.'),
+      ('Qual a diferença entre o Individual e o Equipe?','Os dois liberam tudo. O Individual vale para 1 celular e 1 computador; o Equipe, para quantos aparelhos você quiser.'),
+      ('Posso cancelar?','Sim, quando quiser, sem multa. E você tem 7 dias pra pedir todo o dinheiro de volta.')],
+ fin_h='O seu concorrente já manda em 3D. <span class="g">E você?</span>',
+ fin_p='Mande o seu próximo orçamento em 3D hoje mesmo.',
+ dock_l='Vidraceiro Pro', support='Suporte', toast_err='Não deu pra abrir o pagamento. Tente de novo.', toast_net='Sem conexão. Tente de novo.',
+ d='d', h='h', m='m', s='s', mo_short='/mês', reg='', promo_price='', per='/mês', first='', first_s='', then='', full_price='', yr_price='', per_yr='/ano', yr_eq='', ends='', ended='',
+),
 }
 
 CSS = r'''
@@ -299,13 +365,104 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
  .who{gap:8px}.who li{font-size:12.5px;padding-left:18px}.who h3{font-size:15px}
  .faq summary{font-size:14px}
 }
+/* Brasil: planos, depoimentos, Pix */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:0 auto}
+.plan{max-width:none;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}.plan:not(.hi){border-color:var(--line);box-shadow:none}
+.plan h3{font-size:22px}.plan .mu,.mu{color:var(--mu);font-size:13px;margin:0}.plan .btn{margin-top:auto}
+.math{display:flex;gap:14px;align-items:center;max-width:760px;margin:18px auto 0;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.math>b{font:900 28px/1 var(--fd);color:var(--go);white-space:nowrap}.math p{margin:0;font-size:14px;color:#c6dadb}
+.star{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.star h3{font-size:24px;margin:8px 0 2px}.star blockquote{margin:12px 0 6px;font:700 18px/1.35 var(--fd);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.wcard{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16}
+.wcard video,.wcard img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wplay{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);border:0;border-radius:99px;padding:8px 14px;font:800 13px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e8,#2fc7bf);cursor:pointer;white-space:nowrap}
+.wcard.on .wplay{display:none}
+.psheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:end center}.psheet[hidden]{display:none}
+.ps-box{width:min(460px,100%);background:#0f2a2f;border-radius:22px 22px 0 0;padding:20px 18px 26px;position:relative;display:grid;gap:10px}
+.ps-box h3{font-size:20px}.ps-x{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--mu);font-size:28px;cursor:pointer}
+.ps-op{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--p1);color:var(--tx);font:600 15px/1 var(--fb);cursor:pointer}
+.ps-op:hover{border-color:var(--te)}
+@media (max-width:900px){.plans{grid-template-columns:1fr 1fr;gap:8px}.plan{padding:12px}.plan h3{font-size:17px}.plan .mu{font-size:11px}.plan .big{font-size:27px}.plan .big small{font-size:12px}.plan .big .c{font-size:14px}.plan .note{font-size:11px}.plan .inc{grid-template-columns:1fr}.plan .inc li{font-size:11.5px}.plan .btn{font-size:13px;min-height:44px;padding:0 8px}.plan .rib{font-size:9.5px;padding:5px 8px;white-space:normal;text-align:center;width:max-content;max-width:92%}
+ .star{grid-template-columns:120px 1fr;gap:12px;padding:10px}.star h3{font-size:18px}.star blockquote{font-size:14px}.wgrid{grid-template-columns:repeat(3,1fr);gap:6px}.wplay{font-size:11px;padding:6px 10px}.math>b{font-size:22px}.math p{font-size:12.5px}}
+@media (min-width:901px){.psheet{place-items:center}.ps-box{border-radius:22px}}
+
+/* Brasil: planos, depoimentos, Pix */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:0 auto}
+.plan{max-width:none;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}.plan:not(.hi){border-color:var(--line);box-shadow:none}
+.plan h3{font-size:22px}.plan .mu,.mu{color:var(--mu);font-size:13px;margin:0}.plan .btn{margin-top:auto}
+.math{display:flex;gap:14px;align-items:center;max-width:760px;margin:18px auto 0;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.math>b{font:900 28px/1 var(--fd);color:var(--go);white-space:nowrap}.math p{margin:0;font-size:14px;color:#c6dadb}
+.star{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.star h3{font-size:24px;margin:8px 0 2px}.star blockquote{margin:12px 0 6px;font:700 18px/1.35 var(--fd);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.wcard{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16}
+.wcard video,.wcard img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wplay{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);border:0;border-radius:99px;padding:8px 14px;font:800 13px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e8,#2fc7bf);cursor:pointer;white-space:nowrap}
+.wcard.on .wplay{display:none}
+.psheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:end center}.psheet[hidden]{display:none}
+.ps-box{width:min(460px,100%);background:#0f2a2f;border-radius:22px 22px 0 0;padding:20px 18px 26px;position:relative;display:grid;gap:10px}
+.ps-box h3{font-size:20px}.ps-x{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--mu);font-size:28px;cursor:pointer}
+.ps-op{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--p1);color:var(--tx);font:600 15px/1 var(--fb);cursor:pointer}
+.ps-op:hover{border-color:var(--te)}
+@media (max-width:900px){.plans{grid-template-columns:1fr 1fr;gap:8px}.plan{padding:12px}.plan h3{font-size:17px}.plan .mu{font-size:11px}.plan .big{font-size:27px}.plan .big small{font-size:12px}.plan .big .c{font-size:14px}.plan .note{font-size:11px}.plan .inc{grid-template-columns:1fr}.plan .inc li{font-size:11.5px}.plan .btn{font-size:13px;min-height:44px;padding:0 8px}.plan .rib{font-size:9.5px;padding:5px 8px;white-space:normal;text-align:center;width:max-content;max-width:92%}
+ .star{grid-template-columns:120px 1fr;gap:12px;padding:10px}.star h3{font-size:18px}.star blockquote{font-size:14px}.wgrid{grid-template-columns:repeat(3,1fr);gap:6px}.wplay{font-size:11px;padding:6px 10px}.math>b{font-size:22px}.math p{font-size:12.5px}}
+@media (min-width:901px){.psheet{place-items:center}.ps-box{border-radius:22px}}
 '''
+
+def OFFER_BR(t, M):
+    chk = lambda xs: ''.join(f'<li>{x}</li>' for x in xs)
+    return f"""<section id="depoimentos"><div class="w">
+ <div class="head"><span class="tag">Quem já usa</span><h2>Vidraceiro falando <span class="t">pra vidraceiro.</span></h2><p class="lede">Áudios e mensagens que chegaram no nosso WhatsApp, do jeito que chegaram. Toque pra ouvir.</p></div>
+ <div class="star rv"><div class="wcard"><video src="{M}wa_g5.mp4" poster="{M}wa_g5.jpg" playsinline muted loop preload="metadata"></video><button type="button" class="wplay" aria-label="Ouvir com som">🔊 Toque pra ouvir</button></div>
+  <div class="star-t"><span class="tag">★ Depoimento em destaque</span><h3>G5 Vidros</h3><p class="mu">São Mateus · Zona Leste de São Paulo</p>
+   <blockquote>“A maioria dos clientes a gente ganha com os olhos. Ele vê o projeto, já se empolga e já fecha.”</blockquote><p><b>“Eu super indico.”</b></p></div></div>
+ <div class="wgrid">
+  <div class="wcard rv"><video src="{M}wa_dr.mp4" poster="{M}wa_dr.jpg" playsinline preload="none"></video><button type="button" class="wplay">▶ Ouvir</button></div>
+  <div class="wcard rv"><video src="{M}wa_es.mp4" poster="{M}wa_es.jpg" playsinline preload="none"></video><button type="button" class="wplay">▶ Ouvir</button></div>
+  <div class="wcard rv"><video src="{M}wa_sc.mp4" poster="{M}wa_sc.jpg" playsinline preload="none"></video><button type="button" class="wplay">▶ Ouvir</button></div>
+  <div class="wcard rv"><video src="{M}wa_rp.mp4" poster="{M}wa_rp.jpg" playsinline preload="none"></video><button type="button" class="wplay">▶ Ouvir</button></div>
+  <div class="wcard rv"><img src="{M}wa_print1.jpg" alt="Print real do WhatsApp" loading="lazy"></div>
+  <div class="wcard rv"><img src="{M}wa_print3.jpg" alt="Print real do WhatsApp" loading="lazy"></div>
+ </div>
+</div></section>
+
+<section class="offer" id="oferta"><div class="w">
+ <div class="head c"><span class="tag">{t['off_tag']}</span><h2>{t['off_h']}</h2><p class="lede">{t['off_p']}</p></div>
+ <div class="tog" style="max-width:360px;margin:0 auto 16px"><button type="button" data-cy="mensal" aria-pressed="true">{t['mo']}</button><button type="button" data-cy="anual" aria-pressed="false">{t['yr']}<i>{t['save']}</i></button></div>
+ <div class="plans">
+  <div class="ocard plan">
+   <h3>Individual</h3><p class="mu">Pra quem toca a vidraçaria sozinho</p>
+   <div class="pr"><div class="big"><span class="c">R$</span><span data-m="89,90" data-a="54,75">89,90</span><small>/mês</small></div><div class="note" data-m="ou R$ 99,90/mês no Pix" data-a="R$ 657 por ano · economia de R$ 421,80">ou R$ 99,90/mês no Pix</div></div>
+   <ul class="inc">{chk(['Todos os projetos em 3D','Orçamento, lucro e PDF','Link pro cliente aprovar','Pedido pra temperadora','Suporte pelo WhatsApp','1 celular + 1 computador'])}</ul>
+   <button type="button" class="btn full" data-pick="individual">Assinar o Individual →</button>
+  </div>
+  <div class="ocard plan hi">
+   <span class="rib">Pra vidraçaria com equipe</span>
+   <h3>Equipe</h3><p class="mu">Você, o medidor e o instalador na mesma conta</p>
+   <div class="pr"><div class="big"><span class="c">R$</span><span data-m="119,90" data-a="83,08">119,90</span><small>/mês</small></div><div class="note" data-m="ou R$ 129,90/mês no Pix" data-a="R$ 997 por ano · economia de R$ 441,80">ou R$ 129,90/mês no Pix</div></div>
+   <ul class="inc">{chk(['Tudo do Individual','Celulares e computadores sem limite','Ideal pra quem tem medidor e instalador'])}</ul>
+   <button type="button" class="btn gold full" data-pick="equipe">Assinar o Equipe →</button>
+  </div>
+ </div>
+ <p class="secure">🔒 {t['secure']}</p>
+ <div class="math rv"><b>1 box</b><p>Um box de banheiro custa pro seu cliente entre <b>R$ 1.200 e R$ 2.300</b>. Um único box a mais no ano já paga o plano anual inteiro.</p></div>
+</div></section>
+<div class="psheet" id="psheet" hidden><div class="ps-box">
+ <button type="button" class="ps-x" id="ps-x" aria-label="Fechar">&times;</button>
+ <span class="tag" id="ps-tag">Plano Individual</span><h3>Como você quer pagar?</h3>
+ <button type="button" class="ps-op" data-plan="individual" data-metodo="cartao" id="ps-cartao"><span>💳 <b>Cartão de crédito</b></span><span id="ps-cv">R$ 89,90/mês</span></button>
+ <button type="button" class="ps-op" data-plan="individual" data-metodo="pix" id="ps-pix"><span>⚡ <b>Pix</b></span><span id="ps-pv">R$ 99,90/mês</span></button>
+ <p class="secure">Pagamento seguro · acesso na hora, por e-mail · 7 dias de garantia</p>
+</div></div>"""
 
 def page(t, oficial):
     e = html.escape
-    M = '../media/' if oficial else '../../media/'
-    LG = t['lang']
-    vid = lambda n, poster=True: f'<video data-auto muted playsinline loop preload="none" poster="{M}{LG}/{n}.jpg"><source src="{M}{LG}/{n}.mp4" type="video/mp4"></video>'
+    BR = t.get('br', False)
+    M = ('media/' if oficial else '../media/') if BR else ('../media/' if oficial else '../../media/')
+    LG = t.get('lg', t['lang'])
+    VD = (lambda n: M + ('pt/' if n in ('galeria', 'passo1') else '') + n) if BR else (lambda n: f'{M}{LG}/{n}')
+    vid = lambda n, poster=True: f'<video data-auto muted playsinline loop preload="none" poster="{VD(n)}.jpg"><source src="{VD(n)}.mp4" type="video/mp4"></video>'
     imgs = [g[0] for g in t['gal']]
     rail = ''.join(f'<img src="{M}p/{i}.webp" alt="" loading="lazy" width="190" height="142">' for i in imgs + imgs)
     pain = ''.join(f'<div class="card rv"><div class="ic">{a}</div><b>{b}</b><p>{c}</p></div>' for a, b, c in t['pain'])
@@ -321,7 +478,21 @@ def page(t, oficial):
     who = ''.join(f'<li>{x}</li>' for x in t['who']); nots = ''.join(f'<li>{x}</li>' for x in t['nots'])
     faq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in t['faq'])
     cd = f'<span class="cd" data-cd><span data-k="d">0{t["d"]}</span><span data-k="h">00{t["h"]}</span><span data-k="m">00{t["m"]}</span><span data-k="s">00{t["s"]}</span></span>'
-    L = json.dumps(dict(fim=FIM, lang=t['lang'], sck=t['sck'], opening=t['opening'], err=t['toast_err'], net=t['toast_net'], d=t['d'], h=t['h'], m=t['m'], s=t['s'],
+    OFFER_FX = '''<section class="offer" id="oferta"><div class="w">
+ <div class="head c"><span class="tag" data-promo>{t[off_tag]}</span><h2 data-promo>{t[off_h]}</h2><p class="lede">{t[off_p]}</p></div>
+ <div class="ocard">
+  <span class="rib" data-promo>🎄 {t[off_tag]} · −50%</span>
+  <div class="tog"><button type="button" data-cy="mensal" aria-pressed="true">{t[mo]}</button><button type="button" data-cy="anual" aria-pressed="false">{t[yr]}<i>{t[save]}</i></button></div>
+  <div class="pr" id="pr"></div>
+  <ul class="inc">{inc}</ul>
+  <button type="button" class="btn gold full" data-buy>{t[buy]} →</button>
+  <p class="secure">🔒 {t[secure]}</p>
+  <p class="ends" data-promo>⏰ {t[ends]} · {cd}</p>
+ </div>
+</div></section>'''
+    OFFER = OFFER_BR(t, M) if BR else OFFER_FX.format(t=t, cd=cd, inc=inc)
+    HEAD = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'head_br.html'), encoding='utf-8').read() if BR else f'<script src="/radar.js" data-pixels="{t["pixel"]}" data-moeda="USD"></script>'
+    L = json.dumps(dict(br=BR, fim=FIM, lang=t['lang'], sck=t['sck'], opening=t['opening'], err=t['toast_err'], net=t['toast_net'], d=t['d'], h=t['h'], m=t['m'], s=t['s'],
                         full=t['full_price'], promo=t['promo_price'], yr=t['yr_price'], per=t['per'], per_yr=t['per_yr'], first=t['first'], first_s=t['first_s'], then=t['then'], yr_eq=t['yr_eq'], mo_short=t['mo_short']), ensure_ascii=False)
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
@@ -331,13 +502,13 @@ def page(t, oficial):
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <meta name="theme-color" content="#061316">
-<script src="/radar.js" data-pixels="{t['pixel']}" data-moeda="USD"></script>
+{HEAD}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body id="topo">
-<div class="pbar" id="pbar">{t['promo_bar']} {cd}</div>
+{'' if BR else f'<div class="pbar" id="pbar">{t["promo_bar"]} {cd}</div>'}
 <header class="w nav"><a class="brand" href="#topo"><img src="{M}logo.png" alt="">Vidraceiro Pro</a><a class="btn" href="#oferta">{t['nav_cta']}</a></header>
 
 <section class="hero"><div class="w hgrid">
@@ -348,7 +519,7 @@ def page(t, oficial):
   <a class="btn gold" href="#oferta">{t['cta']} →</a>
   <ul class="trust">{trust}</ul>
  </div>
- <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="{M}{LG}/hero.jpg"><source src="{M}{LG}/hero.mp4" type="video/mp4"></video></div>
+ <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="{VD('hero')}.jpg"><source src="{VD('hero')}.mp4" type="video/mp4"></video></div>
  <div class="stats">{stats}</div>
 </div></section>
 
@@ -360,7 +531,7 @@ def page(t, oficial):
  <div class="pain">{pain}</div>
  <div class="ba">
   <figure class="bad rv"><img src="{M}{t['old_img']}" alt="" loading="lazy"><figcaption>✕ {t['old_cap']}</figcaption></figure>
-  <figure class="good rv"><img src="{M}depois_{LG}.jpg" alt="" loading="lazy"><figcaption>✓ {t['new_cap']}</figcaption></figure>
+  <figure class="good rv"><img src="{M}depois_{"pt" if BR else LG}.jpg" alt="" loading="lazy"><figcaption>✓ {t['new_cap']}</figcaption></figure>
  </div>
 </div></section>
 
@@ -390,18 +561,7 @@ def page(t, oficial):
  <div class="vs rv">{vs}</div>
 </div></section>
 
-<section class="offer" id="oferta"><div class="w">
- <div class="head c"><span class="tag" data-promo>{t['off_tag']}</span><h2 data-promo>{t['off_h']}</h2><p class="lede">{t['off_p']}</p></div>
- <div class="ocard">
-  <span class="rib" data-promo>🎄 {t['off_tag']} · −50%</span>
-  <div class="tog"><button type="button" data-cy="mensal" aria-pressed="true">{t['mo']}</button><button type="button" data-cy="anual" aria-pressed="false">{t['yr']}<i>{t['save']}</i></button></div>
-  <div class="pr" id="pr"></div>
-  <ul class="inc">{inc}</ul>
-  <button type="button" class="btn gold full" data-buy>{t['buy']} →</button>
-  <p class="secure">🔒 {t['secure']}</p>
-  <p class="ends" data-promo>⏰ {t['ends']} · {cd}</p>
- </div>
-</div></section>
+{OFFER}
 
 <section style="padding-top:6px"><div class="w">
  <div class="gar rv"><div class="seal">7<small>DAYS</small></div><div><h2>{t['gar_h']}</h2><p>{t['gar_p']}</p></div></div>
@@ -436,6 +596,7 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
  /* preço */
  const pr = document.getElementById('pr'), dockP = document.getElementById('dock-p');
  const pinta = () => {{
+  if (L.br) {{ document.querySelectorAll('[data-m]').forEach(el => el.textContent = cy === 'anual' ? el.dataset.a : el.dataset.m); dockP.innerHTML = 'a partir de R$ 89,90/mês'; return; }}
   const p = promo();
   document.querySelectorAll('[data-promo]').forEach(el => el.hidden = !p);
   document.getElementById('pbar').hidden = !p;
@@ -453,7 +614,7 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
   const d = Math.floor(r / 864e5), h = Math.floor(r / 36e5) % 24, m = Math.floor(r / 6e4) % 60, s = Math.floor(r / 1e3) % 60, z = n => String(n).padStart(2, '0');
   cds.forEach(c => {{ c.querySelector('[data-k=d]').textContent = d + L.d; c.querySelector('[data-k=h]').textContent = z(h) + L.h; c.querySelector('[data-k=m]').textContent = z(m) + L.m; c.querySelector('[data-k=s]').textContent = z(s) + L.s; }});
  }};
- tick(); setInterval(tick, 1000);
+ if (!L.br) {{ tick(); setInterval(tick, 1000); }}
  /* vídeos tocam sozinhos quando aparecem */
  const vis = new Set(), toca = v => {{ v.muted = true; if (v.paused) {{ const p = v.play(); if (p) p.catch(()=>{{}}); }} }};
  const vio = new IntersectionObserver(es => es.forEach(e => {{ const v = e.target; if (e.isIntersecting) {{ vis.add(v); v.preload = 'auto'; toca(v); }} else {{ vis.delete(v); v.pause(); }} }}), {{rootMargin:'150px 0px'}});
@@ -476,6 +637,36 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
    .then(r => r.json()).then(j => {{ if (j && j.url) {{ location.href = j.url; setTimeout(volta, 8000); }} else {{ volta(); say(L.err); }} }})
    .catch(() => {{ volta(); say(L.net); }});
  }}));
+ /* Brasil: escolhe cartão ou Pix e abre o pagamento pela compra-site */
+ if (L.br) {{
+  const FN = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-site';
+  const ps = document.getElementById('psheet');
+  const PRECO = {{individual:{{nome:'Individual', mensal:{{c:'89,90', p:'99,90'}}, anual:{{c:'657', p:'657'}}}}, equipe:{{nome:'Equipe', mensal:{{c:'119,90', p:'129,90'}}, anual:{{c:'997', p:'997'}}}}}};
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {{
+   const pl = b.dataset.pick, P = PRECO[pl], v = P[cy] || P.mensal, an = cy === 'anual', per = an ? '/ano' : '/mês';
+   document.getElementById('ps-tag').textContent = 'Plano ' + P.nome + (an ? ' · anual' : ' · mensal');
+   document.getElementById('ps-cv').textContent = 'R$ ' + v.c + per; document.getElementById('ps-pv').textContent = 'R$ ' + v.p + per;
+   ps.querySelectorAll('.ps-op').forEach(o => o.dataset.plan = pl); ps.hidden = false; document.body.style.overflow = 'hidden';
+  }}));
+  const fecha = () => {{ ps.hidden = true; document.body.style.overflow = ''; }};
+  document.getElementById('ps-x').onclick = fecha; ps.addEventListener('click', e => {{ if (e.target === ps) fecha(); }});
+  ps.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {{
+   if (b.dataset.ab) return;
+   const utm = {{}}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => {{ const v = qs.get(k); if (v) utm[k] = v; }});
+   if (!utm.sck) utm.sck = L.sck;
+   try {{ if (window.fbq) fbq('trackSingle', '1586880086287607', 'InitiateCheckout', {{currency:'BRL', content_name: b.dataset.plan + ' ' + cy + ' ' + b.dataset.metodo}}); }} catch(e) {{}}
+   const t0 = b.innerHTML; b.dataset.ab = '1'; b.innerHTML = L.opening; const volta = () => {{ b.innerHTML = t0; delete b.dataset.ab; }};
+   fetch(FN, {{ method:'POST', headers:{{'Content-Type':'application/json', apikey: KEY}}, body: JSON.stringify({{ plano: b.dataset.plan, metodo: b.dataset.metodo, periodo: cy, utm, funil: FUNIL }}) }})
+    .then(r => r.json()).then(j => {{ if (j && j.url) {{ location.href = j.url; setTimeout(volta, 8000); }} else {{ volta(); say(L.err); }} }})
+    .catch(() => {{ volta(); say(L.net); }});
+  }}));
+  /* depoimentos: toque liga o som */
+  let tocando = null;
+  document.querySelectorAll('.wcard').forEach(c => {{ const v = c.querySelector('video'), b = c.querySelector('.wplay'); if (!v || !b) return;
+   b.addEventListener('click', () => {{ if (tocando && tocando !== v) {{ tocando.pause(); tocando.closest('.wcard').classList.remove('on'); }} v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; c.classList.add('on'); tocando = v; v.play().catch(() => {{}}); }});
+   v.addEventListener('ended', () => {{ c.classList.remove('on'); v.controls = false; }}); }});
+  const g5 = document.querySelector('.star video'); if (g5) new IntersectionObserver(es => es.forEach(e => {{ if (!g5.muted) return; if (e.isIntersecting) g5.play().catch(()=>{{}}); else g5.pause(); }}), {{threshold:.4}}).observe(g5);
+ }}
  /* barra fixa */
  const dock = document.getElementById('dock'); let passou = false, naOferta = false; const up = () => dock.classList.toggle('show', passou && !naOferta);
  new IntersectionObserver(es => {{ passou = !es[0].isIntersecting; up(); }}).observe(document.querySelector('.hero'));
@@ -488,9 +679,13 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
 
 oficial = '--oficial' in sys.argv
 for lg, t in T.items():
-    d = os.path.join(B, lg) if oficial else os.path.join(B, lg, 'novo')
+    if '--so' in sys.argv and lg not in sys.argv: continue
+    base = B if t.get('br') else os.path.join(B, lg)
+    d = base if oficial else os.path.join(base, 'novo')
+    if t.get('br') and oficial and '--br' not in sys.argv: continue   # a do Brasil só vai pro oficial com --br
     os.makedirs(d, exist_ok=True)
     s = page(t, oficial)
     if lg == 'es': s = s.replace('<small>DAYS</small>', '<small>DÍAS</small>')
+    if lg == 'pt': s = s.replace('<small>DAYS</small>', '<small>DIAS</small>')
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(s)
     print(lg, d, len(s))
