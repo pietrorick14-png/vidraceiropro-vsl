@@ -427,7 +427,7 @@ def OFFER_BR(t, M):
  </div>
 </div></section>
 
-<section class="offer" id="oferta"><div class="w">
+<section class="offer" id="oferta"><span id="planos"></span><div class="w">
  <div class="head c"><span class="tag">{t['off_tag']}</span><h2>{t['off_h']}</h2><p class="lede">{t['off_p']}</p></div>
  <div class="tog" style="max-width:360px;margin:0 auto 16px"><button type="button" data-cy="mensal" aria-pressed="true">{t['mo']}</button><button type="button" data-cy="anual" aria-pressed="false">{t['yr']}<i>{t['save']}</i></button></div>
  <div class="plans">
@@ -539,7 +539,6 @@ def page(t, oficial):
 <section style="background:linear-gradient(180deg,transparent,var(--p1) 15%,var(--p1) 85%,transparent)"><div class="w">
  <div class="head c"><span class="tag">{t['how_tag']}</span><h2>{t['how_h']}</h2></div>
  <div class="steps">{steps}</div>
- <p style="text-align:center;margin:22px 0 0"><a class="btn" href="#oferta">{t['cta']} →</a></p>
 </div></section>
 
 <section><div class="w">
