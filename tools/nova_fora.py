@@ -307,7 +307,8 @@ def page(t, oficial):
     imgs = [g[0] for g in t['gal']]
     rail = ''.join(f'<img src="{M}p/{i}.webp" alt="" loading="lazy" width="190" height="142">' for i in imgs + imgs)
     pain = ''.join(f'<div class="card rv"><div class="ic">{a}</div><b>{b}</b><p>{c}</p></div>' for a, b, c in t['pain'])
-    steps = ''.join(f'<div class="step rv"><div class="v">{vid("passo"+str(k+1))}</div><div class="tx"><span class="n">{k+1}</span><h3>{a}</h3><p>{b}</p></div></div>' for k, (a, b) in enumerate(t['steps']))
+    SV = ['galeria', 'passo1', 'passo3']   # 1 escolher o modelo (galeria) · 2 pôr as medidas · 3 mandar o link
+    steps = ''.join(f'<div class="step rv"><div class="v">{vid(SV[k])}</div><div class="tx"><span class="n">{k+1}</span><h3>{a}</h3><p>{b}</p></div></div>' for k, (a, b) in enumerate(t['steps']))
     gal = ''.join(f'<figure class="rv"><img src="{M}p/{i}.webp" alt="{e(n)}" loading="lazy"><figcaption>{n}</figcaption></figure>' for i, n in t['gal'][:17]) + f'<figure class="more rv">{t["gal_more"]} →</figure>'
     feats = ''.join(f'<div class="feat rv"><div class="v">{vid(v)}</div><div><b>{a}</b><p>{b}</p></div></div>' for v, a, b in t['feats'])
     ck = ''.join(f'<li>{x}</li>' for x in t['cli_list'])
