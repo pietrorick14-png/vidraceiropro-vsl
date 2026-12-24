@@ -108,6 +108,7 @@ font:800 16px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e
 .inc{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
 .inc li{font-size:13px;padding-left:20px;position:relative}.inc li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
 .secure{text-align:center;font-size:12px;color:var(--mu);margin:10px 0 0}
+[data-promo][hidden],[data-normal][hidden],.cd [hidden]{display:none!important}.oflin{margin:12px 0 0;font-weight:600;font-size:14.5px;color:#ffe08a}
 .ends{text-align:center;font-size:12.5px;color:#ffb3a9;margin:10px 0 0;font-weight:700}
 /* garantia */
 .gar{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;max-width:820px;margin:0 auto;background:var(--p1);border:1px solid var(--line);border-radius:24px;padding:20px}
@@ -201,7 +202,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
 </style>
 </head>
 <body id="topo">
-<div class="pbar" id="pbar">🎄 Christmas offer: first month for <b>US$ 19.99</b> (regular US$ 39.99) · ends in <span class="cd" data-cd><span data-k="d">0d</span><span data-k="h">00h</span><span data-k="m">00m</span><span data-k="s">00s</span></span></div>
+<div class="pbar" id="pbar">🎄 <b>LAST DAY</b> · Christmas offer, 50% off: pay <b>US$ 19.99</b> today, US$ 39.99 only next month · ends in <span class="cd" data-cd><span data-k="d">0d</span><span data-k="h">00h</span><span data-k="m">00m</span><span data-k="s">00s</span></span></div>
 <header class="w nav"><a class="brand" href="#topo"><img src="../media/logo.png" alt="">Vidraceiro Pro</a><a class="btn" href="#oferta">Start now</a></header>
 
 <section class="hero"><div class="w hgrid">
@@ -210,6 +211,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
   <h1>Your client sees the job <span class="g">finished in 3D</span> before you even cut the glass.</h1>
   <p class="sub">Measure, pick the model and send a professional quote with a 3D project by link, right from your phone. The client opens it, rotates it, and approves it. You close more jobs, faster.</p>
   <a class="btn gold" href="#oferta">I want to close more jobs →</a>
+  <p class="oflin" data-promo>🎄 Last day: US$ 19.99 today, US$ 39.99 only from next month.</p>
   <ul class="trust"><li>Instant access by email</li><li>7-day money-back guarantee</li><li>Cancel anytime</li></ul>
  </div>
  <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="../media/en/hero.jpg?v=3"><source src="../media/en/hero.mp4?v=3" type="video/mp4"></video></div>
@@ -254,15 +256,15 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
 </div></section>
 
 <section class="offer" id="oferta"><div class="w">
- <div class="head c"><span class="tag" data-promo>Christmas offer</span><h2 data-promo>Start today and pay <span class="g">half in the first month.</span></h2><p class="lede">Everything included, unlimited phones and computers, for you and your whole team.</p></div>
+ <div class="head c"><span class="tag" data-promo>Last day of the Christmas offer</span><h2 data-promo>Pay half today. <span class="g">Full price only next month.</span></h2><h2 data-normal hidden>One plan. <span class="g">Everything included.</span></h2><p class="lede">Everything included, unlimited phones and computers, for you and your whole team.</p></div>
  <div class="ocard">
-  <span class="rib" data-promo>🎄 Christmas offer · −50%</span>
+  <span class="rib" data-promo>🎄 Last day · −50%</span>
   <div class="tog"><button type="button" data-cy="mensal" aria-pressed="true">Monthly</button><button type="button" data-cy="anual" aria-pressed="false">Yearly<i>save 38%</i></button></div>
   <div class="pr" id="pr"></div>
   <ul class="inc"><li>All 3D projects (over 150 models)</li><li>Quote, profit and PDF</li><li>Link for the client to approve</li><li>Order for the glass supplier</li><li>Jobs, schedule and clients</li><li>Unlimited phones and computers</li><li>WhatsApp support</li></ul>
   <button type="button" class="btn gold full" data-buy>Get Vidraceiro Pro →</button>
   <p class="secure">🔒 Secure payment by card · Instant access by email</p>
-  <p class="ends" data-promo>⏰ Offer ends Dec 24 at midnight · <span class="cd" data-cd><span data-k="d">0d</span><span data-k="h">00h</span><span data-k="m">00m</span><span data-k="s">00s</span></span></p>
+  <p class="ends" data-promo>⏰ Last day · ends in <span class="cd" data-cd><span data-k="d">0d</span><span data-k="h">00h</span><span data-k="m">00m</span><span data-k="s">00s</span></span></p>
  </div>
 </div></section>
 
@@ -277,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
 
 <section><div class="w">
  <div class="head c"><span class="tag">FAQ</span><h2>Questions every glazier asks</h2></div>
- <div class="faq"><details><summary>Does it work on my phone?</summary><p>Yes. iPhone, Android and computer. No complicated install: open the link and add it to your home screen.</p></details><details><summary>Does it use inches?</summary><p>Yes. You choose inches or centimeters and the currency of your country.</p></details><details><summary>Does my client need to install anything?</summary><p>No. They just open the link you send, on any phone.</p></details><details><summary>How does the Christmas offer work?</summary><p>Subscribe until December 24 and your first month costs US$ 19.99. After that it’s US$ 39.99/mo. Cancel anytime.</p></details><details><summary>Can I cancel?</summary><p>Yes, anytime, with no fees. And you have 7 days to get all your money back.</p></details></div>
+ <div class="faq"><details><summary>Does it work on my phone?</summary><p>Yes. iPhone, Android and computer. No complicated install: open the link and add it to your home screen.</p></details><details><summary>Does it use inches?</summary><p>Yes. You choose inches or centimeters and the currency of your country.</p></details><details><summary>Does my client need to install anything?</summary><p>No. They just open the link you send, on any phone.</p></details><details data-promo><summary>How does the Christmas offer work?</summary><p>Today is the last day. Subscribe now on the monthly plan and you pay US$ 19.99 (50% off). The full price, US$ 39.99/mo, only starts next month. Cancel anytime.</p></details><details><summary>Can I cancel?</summary><p>Yes, anytime, with no fees. And you have 7 days to get all your money back.</p></details></div>
 </div></section>
 
 <section class="final"><div class="w">
@@ -290,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const L = {"br": false, "fim": "2026-12-25T02:59:59Z", "lang": "en", "sck": "pagina-en", "opening": "Opening checkout…", "err": "Couldn’t open the checkout. Please try again.", "net": "No connection. Please try again.", "d": "d", "h": "h", "m": "m", "s": "s", "full": "39.99", "promo": "19.99", "yr": "297", "per": "/mo", "per_yr": "/yr", "first": "first month", "first_s": "first month", "then": "then US$ 39.99/mo", "yr_eq": "= US$ 24.75/mo", "mo_short": "/mo"};
+const L = {"br": false, "fim": "2026-12-25T02:59:59Z", "lang": "en", "sck": "pagina-en", "opening": "Opening checkout…", "err": "Couldn’t open the checkout. Please try again.", "net": "No connection. Please try again.", "d": "d", "h": "h", "m": "m", "s": "s", "full": "39.99", "promo": "19.99", "yr": "297", "per": "/mo", "per_yr": "/yr", "first": "first month", "first_s": "first month", "then": "US$ 39.99/mo only from next month", "yr_eq": "= US$ 24.75/mo", "mo_short": "/mo"};
 const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-latam', KEY = 'sb_publishable_ufkP6XFtMjHhZoTOtbL-hg_Z9sAQmWT';
 (function(){
  const fim = new Date(L.fim).getTime(), qs = new URLSearchParams(location.search);
@@ -301,7 +303,7 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
  const pinta = () => {
   if (L.br) { document.querySelectorAll('[data-m]').forEach(el => el.textContent = cy === 'anual' ? el.dataset.a : el.dataset.m); dockP.innerHTML = 'a partir de R$ 89,90/mês'; return; }
   const p = promo();
-  document.querySelectorAll('[data-promo]').forEach(el => el.hidden = !p);
+  document.querySelectorAll('[data-promo]').forEach(el => el.hidden = !p); document.querySelectorAll('[data-normal]').forEach(el => el.hidden = p);
   document.getElementById('pbar').hidden = !p;
   if (cy === 'anual') pr.innerHTML = '<div class="big"><span class="c">US$</span>' + L.yr + '<small>' + L.per_yr + '</small></div><div class="note">' + L.yr_eq + '</div>';
   else if (p) pr.innerHTML = '<div class="old">US$ ' + L.full + L.per + '</div><div class="big"><span class="c">US$</span>' + L.promo + '</div><div class="note"><b>' + L.first + '</b> · ' + L.then + '</div>';
@@ -315,7 +317,7 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
  const tick = () => {
   let r = Math.max(0, fim - Date.now()); if (r <= 0 && promo() && qs.get('promo') !== '1') { pinta(); return; } if (r <= 0) { pinta(); return; }
   const d = Math.floor(r / 864e5), h = Math.floor(r / 36e5) % 24, m = Math.floor(r / 6e4) % 60, s = Math.floor(r / 1e3) % 60, z = n => String(n).padStart(2, '0');
-  cds.forEach(c => { c.querySelector('[data-k=d]').textContent = d + L.d; c.querySelector('[data-k=h]').textContent = z(h) + L.h; c.querySelector('[data-k=m]').textContent = z(m) + L.m; c.querySelector('[data-k=s]').textContent = z(s) + L.s; });
+  cds.forEach(c => { c.querySelector('[data-k=d]').textContent = d + L.d; c.querySelector('[data-k=d]').hidden = !d; c.querySelector('[data-k=h]').textContent = z(h) + L.h; c.querySelector('[data-k=m]').textContent = z(m) + L.m; c.querySelector('[data-k=s]').textContent = z(s) + L.s; });
  };
  if (!L.br) { tick(); setInterval(tick, 1000); }
  /* vídeos tocam sozinhos quando aparecem */

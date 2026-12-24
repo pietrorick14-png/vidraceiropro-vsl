@@ -318,6 +318,7 @@ font:800 16px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e
 .inc{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
 .inc li{font-size:13px;padding-left:20px;position:relative}.inc li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
 .secure{text-align:center;font-size:12px;color:var(--mu);margin:10px 0 0}
+[data-promo][hidden]{display:none!important}
 .ends{text-align:center;font-size:12.5px;color:#ffb3a9;margin:10px 0 0;font-weight:700}
 /* garantia */
 .gar{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;max-width:820px;margin:0 auto;background:var(--p1);border:1px solid var(--line);border-radius:24px;padding:20px}
