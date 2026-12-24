@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidraceiro Pro: proyectos en 3D y presupuestos para vidrieros y aluminieros</title>
+<meta name="description" content="Muestra al cliente el proyecto en 3D en tu celular, manda el presupuesto por enlace y cierra más trabajos. Para vidrieros y aluminieros.">
+<meta name="theme-color" content="#061316">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#061316;--p1:#0b1f23;--p2:#0f2a2f;--line:rgba(140,220,228,.14);--tx:#eaf5f4;--mu:#9bb5b6;--te:#3fd6cf;--go:#f7c448;--re:#ff7a6b;--ok:#3ee08f;
+--fd:"Archivo","Arial Narrow",system-ui,sans-serif;--fb:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--r:18px;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--ink);color:var(--tx);font:400 15px/1.5 var(--fb);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:var(--fd);font-stretch:112%;line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.g{color:var(--go)}.t{color:var(--te)}
+.w{width:min(1120px,100% - 28px);margin:0 auto}
+section{padding:46px 0}
+.tag{display:inline-block;font:700 11px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--te);background:rgba(63,214,207,.1);border:1px solid rgba(63,214,207,.25);padding:6px 10px;border-radius:99px}
+h2{font-size:clamp(25px,4.6vw,44px);font-weight:850;margin-top:12px}
+.lede{color:var(--mu);font-size:15px;max-width:640px;margin:10px 0 0}
+.head{margin-bottom:22px}.head.c{text-align:center}.head.c .lede{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;border:0;cursor:pointer;
+font:800 16px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e8,#2fc7bf);box-shadow:0 10px 30px -10px rgba(63,214,207,.7),inset 0 1px 0 rgba(255,255,255,.5);text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.gold{color:#2a1c00;background:linear-gradient(180deg,#ffd76a,#f0b52e);box-shadow:0 10px 30px -10px rgba(247,196,72,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.full{width:100%}
+/* barra da oferta */
+.pbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#7a1020,#b3172b,#7a1020);color:#fff;font-size:13px;text-align:center;padding:8px 10px;line-height:1.3}
+.pbar b{color:#ffe08a}.cd{display:inline-flex;gap:4px;margin-left:6px;font:700 13px/1 ui-monospace,Menlo,monospace;vertical-align:middle}
+.cd span{background:rgba(0,0,0,.28);border-radius:6px;padding:4px 5px}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;align-items:center;gap:9px;font:800 16px/1 var(--fd);text-decoration:none}.brand img{width:32px;height:32px;border-radius:9px}
+.nav .btn{min-height:38px;padding:0 14px;font-size:13px;border-radius:11px}
+/* hero */
+.hero{padding:14px 0 30px;position:relative}
+.hero:before{content:"";position:absolute;inset:-80px 0 auto;height:620px;background:radial-gradient(60% 55% at 70% 30%,rgba(63,214,207,.16),transparent 70%),radial-gradient(40% 40% at 10% 10%,rgba(247,196,72,.08),transparent 70%);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--te);letter-spacing:.06em;text-transform:uppercase}
+.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(62,224,143,.18)}
+.hero h1{font-size:clamp(30px,5.6vw,58px);font-weight:900;margin:12px 0}
+.hero .sub{color:#c6dadb;font-size:16px;max-width:560px;margin:0 0 20px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;padding:0;list-style:none;color:var(--mu);font-size:13px}
+.trust li:before{content:"✓ ";color:var(--ok);font-weight:800}
+.phone{position:relative;width:min(300px,100%);margin:0 auto;aspect-ratio:9/19.2;border-radius:38px;padding:9px;background:linear-gradient(160deg,#2a3c40,#0c1517);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),0 0 90px -20px rgba(63,214,207,.35)}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:30px;background:#000}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;max-width:560px}
+.stats div{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.stats b{display:block;font:900 22px/1 var(--fd);color:var(--go)}.stats span{font-size:11.5px;color:var(--mu)}
+/* faixa de fotos */
+.strip{overflow:hidden;padding:6px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip .rail{display:flex;gap:10px;width:max-content;animation:rail 60s linear infinite}
+.strip img{width:190px;height:142px;object-fit:cover;border-radius:12px}
+@keyframes rail{to{transform:translateX(-50%)}}
+.strip-cap{text-align:center;color:var(--mu);font-size:13px;margin:4px 0 0}
+/* dor */
+.pain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card .ic{font-size:22px}.card b{display:block;font:800 15px/1.2 var(--fd);margin:8px 0 4px}.card p{margin:0;color:var(--mu);font-size:13px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.ba figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;background:#000}
+.ba img,.ba video{width:100%;height:100%;object-fit:cover}
+.ba figcaption{position:absolute;left:8px;right:8px;bottom:8px;font:700 12.5px/1.25 var(--fb);padding:8px 10px;border-radius:10px;background:rgba(6,19,22,.82);backdrop-filter:blur(6px)}
+.ba .bad figcaption{color:#ffb3a9}.ba .good figcaption{color:#9ff3ee}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.step .v{aspect-ratio:9/12;background:#000;overflow:hidden}.step video{width:100%;height:100%;object-fit:cover;object-position:top}
+.step .tx{padding:12px 14px 14px}.step .n{font:900 12px/1 var(--fd);color:var(--ink);background:var(--go);border-radius:99px;padding:5px 9px;display:inline-block}
+.step h3{font-size:17px;margin:8px 0 4px}.step p{margin:0;color:var(--mu);font-size:13px}
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--p1)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;inset:auto 0 0;padding:16px 8px 6px;font:700 12px/1.2 var(--fb);background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.gal .more{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}.gal .more img{width:100%;height:100%;object-fit:cover}
+.gal .more figcaption{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;background:rgba(6,19,22,.62);font:800 13px/1.2 var(--fd);color:#fff}
+.gal .more figcaption b{font:900 26px/1 var(--fd);color:var(--go);margin-bottom:3px}
+/* recursos */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.feat{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.feat .v{aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000}.feat video{width:100%;height:100%;object-fit:cover;object-position:top}
+.feat b{display:block;font:800 15px/1.2 var(--fd);margin-bottom:4px}.feat p{margin:0;color:var(--mu);font-size:13px}
+/* cliente */
+.cli{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+.ck{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ck li{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.ck li:before{content:"✓ ";color:var(--ok);font-weight:900}
+/* comparação */
+.vs{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;max-width:760px;margin:0 auto}
+.vs .r{display:grid;grid-template-columns:1fr 1fr}.vs .r>div{padding:11px 14px;font-size:14px;border-top:1px solid var(--line)}
+.vs .r>div:first-child{color:var(--mu);text-decoration:line-through;text-decoration-color:rgba(255,122,107,.6)}
+.vs .r>div:last-child{background:rgba(63,214,207,.07);font-weight:700}.vs .r>div:last-child:before{content:"✓ ";color:var(--ok)}
+.vs .hd>div{font:800 13px/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;border-top:0!important;text-decoration:none!important;color:var(--tx)!important}
+.vs .hd>div:last-child:before{content:""}
+/* oferta */
+.offer{background:radial-gradient(70% 60% at 50% 0,rgba(247,196,72,.12),transparent 70%)}
+.ocard{max-width:520px;margin:0 auto;background:linear-gradient(180deg,#132f34,#0b1f23);border:1px solid rgba(247,196,72,.4);border-radius:24px;padding:20px;position:relative;box-shadow:0 30px 80px -40px rgba(247,196,72,.45)}
+.rib{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(90deg,#b3172b,#e0364a);color:#fff;font:800 12px/1 var(--fb);padding:8px 14px;border-radius:99px;letter-spacing:.04em}
+.tog{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:rgba(0,0,0,.3);border-radius:12px;padding:4px;margin:8px 0 16px}
+.tog button{min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mu);font:700 14px/1 var(--fb);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--p2);color:var(--tx);box-shadow:0 0 0 1px var(--line)}.tog i{font-style:normal;color:var(--ok);font-size:11px;margin-left:4px}
+.pr{text-align:center}.pr .old{color:var(--mu);font-size:15px;text-decoration:line-through}
+.pr .big{font:900 54px/1 var(--fd);margin:4px 0}.pr .big small{font-size:20px;font-weight:700;color:var(--mu)}.pr .big .c{font-size:22px;vertical-align:top;margin-right:3px}
+.pr .note{font-size:13.5px;color:#c6dadb}.pr .note b{color:var(--go)}
+.inc{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.inc li{font-size:13px;padding-left:20px;position:relative}.inc li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}
+.secure{text-align:center;font-size:12px;color:var(--mu);margin:10px 0 0}
+[data-promo][hidden],[data-normal][hidden],.cd [hidden]{display:none!important}.oflin{margin:12px 0 0;font-weight:600;font-size:14.5px;color:#ffe08a}
+.ends{text-align:center;font-size:12.5px;color:#ffb3a9;margin:10px 0 0;font-weight:700}
+/* garantia */
+.gar{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;max-width:820px;margin:0 auto;background:var(--p1);border:1px solid var(--line);border-radius:24px;padding:20px}
+.seal{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(from 0deg,#f7c448,#ffe39a,#f0b52e,#ffe39a,#f7c448);color:#3a2700;font:900 34px/0.9 var(--fd);box-shadow:inset 0 0 0 6px rgba(0,0,0,.12)}
+.seal small{display:block;font-size:11px;letter-spacing:.08em}
+.gar h2{font-size:clamp(20px,3.2vw,30px);margin:0}.gar p{color:var(--mu);margin:8px 0 0;font-size:14px}
+/* para quem */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:0 auto}
+.who ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}.who li{font-size:14px;padding-left:24px;position:relative}
+.who .y li:before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:900}.who .n li:before{content:"✕";position:absolute;left:0;color:var(--re);font-weight:900}
+.who h3{font-size:18px}
+/* faq */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:8px}
+.faq details{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.faq summary{cursor:pointer;list-style:none;padding:14px 26px 14px 0;font:700 15px/1.3 var(--fb);position:relative}.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:0;top:12px;font-size:20px;color:var(--te)}.faq details[open] summary:after{content:"–"}
+.faq p{margin:0 0 14px;color:var(--mu);font-size:14px}
+.final{text-align:center;padding:56px 0 110px}.final h2{font-size:clamp(28px,5vw,48px)}.final p{color:var(--mu);margin:10px 0 20px}
+footer{border-top:1px solid var(--line);padding:18px 0 90px;color:var(--mu);font-size:12px}footer .w{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
+.dock{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:rgba(11,31,35,.94);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 20px 40px -10px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .3s}
+.dock.show{transform:none}.dock small{display:block;color:var(--mu);font-size:11px}.dock b{font:800 15px/1.1 var(--fd)}.dock b s{color:var(--mu);font-weight:600;font-size:12px;margin-right:4px}.dock .btn{min-height:44px;font-size:14px;padding:0 16px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,30px);opacity:0;background:#1d3a3f;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;transition:.3s;z-index:60;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.strip .rail{animation:none}}
+@media (min-width:901px){.dock{left:auto;right:20px;width:380px}}
+/* celular: compacto, cara de computador, 2 colunas */
+@media (max-width:900px){
+ body{font-size:14px}section{padding:32px 0}
+ .hgrid{grid-template-columns:1.25fr .75fr;gap:12px;align-items:start}
+ .hero h1{font-size:24px;margin:8px 0}.hero .sub{font-size:13px;margin-bottom:12px}
+ .phone{border-radius:24px;padding:5px}.phone video,.phone img{border-radius:20px}
+ .hero .btn{min-height:44px;font-size:14px;padding:0 14px;width:100%}
+ .trust{font-size:11.5px;gap:3px 10px}
+ .stats{grid-column:1/-1;margin-top:10px}.stats b{font-size:18px}.stats span{font-size:10.5px}
+ h2{font-size:23px}.lede{font-size:13.5px}.head{margin-bottom:14px}
+ .strip img{width:130px;height:98px}
+ .pain{grid-template-columns:1fr 1fr;gap:8px}.card{padding:11px}.card b{font-size:13.5px}.card p{font-size:12px}
+ .steps{gap:6px}.step .tx{padding:8px}.step h3{font-size:13px}.step p{font-size:11px}.step .n{font-size:10px;padding:4px 7px}
+ .gal{grid-template-columns:repeat(3,1fr);gap:6px}.gal figcaption{font-size:10.5px;padding:12px 6px 5px}
+ .feats{grid-template-columns:1fr 1fr;gap:8px}.feat{grid-template-columns:1fr;padding:8px;gap:8px}.feat .v{aspect-ratio:4/5}.feat b{font-size:13px}.feat p{font-size:11.5px}
+ .cli{grid-template-columns:.75fr 1.25fr;gap:14px}.ck{grid-template-columns:1fr;gap:6px}.ck li{font-size:12px;padding:8px 10px}
+ .vs .r>div{font-size:12.5px;padding:9px 10px}
+ .pr .big{font-size:46px}.inc li{font-size:12px}
+ .gar{grid-template-columns:84px 1fr;padding:14px;gap:14px}.seal{width:84px;height:84px;font-size:24px}.seal small{font-size:9px}.gar p{font-size:12.5px}
+ .who{gap:8px}.who li{font-size:12.5px;padding-left:18px}.who h3{font-size:15px}
+ .faq summary{font-size:14px}
+}
+/* Brasil: planos, depoimentos, Pix */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:0 auto}
+.plan{max-width:none;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}.plan:not(.hi){border-color:var(--line);box-shadow:none}
+.plan h3{font-size:22px}.plan .mu,.mu{color:var(--mu);font-size:13px;margin:0}.plan .btn{margin-top:auto}
+.math{display:flex;gap:14px;align-items:center;max-width:760px;margin:18px auto 0;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.math>b{font:900 28px/1 var(--fd);color:var(--go);white-space:nowrap}.math p{margin:0;font-size:14px;color:#c6dadb}
+.star{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.star h3{font-size:24px;margin:8px 0 2px}.star blockquote{margin:12px 0 6px;font:700 18px/1.35 var(--fd);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.wcard{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16}
+.wcard video,.wcard img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wplay{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);border:0;border-radius:99px;padding:8px 14px;font:800 13px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e8,#2fc7bf);cursor:pointer;white-space:nowrap}
+.wcard.on .wplay{display:none}
+.psheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:end center}.psheet[hidden]{display:none}
+.ps-box{width:min(460px,100%);background:#0f2a2f;border-radius:22px 22px 0 0;padding:20px 18px 26px;position:relative;display:grid;gap:10px}
+.ps-box h3{font-size:20px}.ps-x{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--mu);font-size:28px;cursor:pointer}
+.ps-op{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--p1);color:var(--tx);font:600 15px/1 var(--fb);cursor:pointer}
+.ps-op:hover{border-color:var(--te)}
+@media (max-width:900px){.plans{grid-template-columns:1fr 1fr;gap:8px}.plan{padding:12px}.plan h3{font-size:17px}.plan .mu{font-size:11px}.plan .big{font-size:27px}.plan .big small{font-size:12px}.plan .big .c{font-size:14px}.plan .note{font-size:11px}.plan .inc{grid-template-columns:1fr}.plan .inc li{font-size:11.5px}.plan .btn{font-size:13px;min-height:44px;padding:0 8px}.plan .rib{font-size:9.5px;padding:5px 8px;white-space:normal;text-align:center;width:max-content;max-width:92%}
+ .star{grid-template-columns:120px 1fr;gap:12px;padding:10px}.star h3{font-size:18px}.star blockquote{font-size:14px}.wgrid{grid-template-columns:repeat(3,1fr);gap:6px}.wplay{font-size:11px;padding:6px 10px}.math>b{font-size:22px}.math p{font-size:12.5px}}
+@media (min-width:901px){.psheet{place-items:center}.ps-box{border-radius:22px}}
+
+/* Brasil: planos, depoimentos, Pix */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:860px;margin:0 auto}
+.plan{max-width:none;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}.plan:not(.hi){border-color:var(--line);box-shadow:none}
+.plan h3{font-size:22px}.plan .mu,.mu{color:var(--mu);font-size:13px;margin:0}.plan .btn{margin-top:auto}
+.math{display:flex;gap:14px;align-items:center;max-width:760px;margin:18px auto 0;background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.math>b{font:900 28px/1 var(--fd);color:var(--go);white-space:nowrap}.math p{margin:0;font-size:14px;color:#c6dadb}
+.star{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center;background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.star h3{font-size:24px;margin:8px 0 2px}.star blockquote{margin:12px 0 6px;font:700 18px/1.35 var(--fd);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.wcard{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16}
+.wcard video,.wcard img{width:100%;height:100%;object-fit:cover;object-position:top}
+.wplay{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);border:0;border-radius:99px;padding:8px 14px;font:800 13px/1 var(--fb);color:#06201e;background:linear-gradient(180deg,#5ff0e8,#2fc7bf);cursor:pointer;white-space:nowrap}
+.wcard.on .wplay{display:none}
+.psheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:end center}.psheet[hidden]{display:none}
+.ps-box{width:min(460px,100%);background:#0f2a2f;border-radius:22px 22px 0 0;padding:20px 18px 26px;position:relative;display:grid;gap:10px}
+.ps-box h3{font-size:20px}.ps-x{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--mu);font-size:28px;cursor:pointer}
+.ps-op{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--p1);color:var(--tx);font:600 15px/1 var(--fb);cursor:pointer}
+.ps-op:hover{border-color:var(--te)}
+@media (max-width:900px){.plans{grid-template-columns:1fr 1fr;gap:8px}.plan{padding:12px}.plan h3{font-size:17px}.plan .mu{font-size:11px}.plan .big{font-size:27px}.plan .big small{font-size:12px}.plan .big .c{font-size:14px}.plan .note{font-size:11px}.plan .inc{grid-template-columns:1fr}.plan .inc li{font-size:11.5px}.plan .btn{font-size:13px;min-height:44px;padding:0 8px}.plan .rib{font-size:9.5px;padding:5px 8px;white-space:normal;text-align:center;width:max-content;max-width:92%}
+ .star{grid-template-columns:120px 1fr;gap:12px;padding:10px}.star h3{font-size:18px}.star blockquote{font-size:14px}.wgrid{grid-template-columns:repeat(3,1fr);gap:6px}.wplay{font-size:11px;padding:6px 10px}.math>b{font-size:22px}.math p{font-size:12.5px}}
+@media (min-width:901px){.psheet{place-items:center}.ps-box{border-radius:22px}}
+</style>
+</head>
+<body id="topo">
+<div class="pbar" id="pbar">🎄 <b>ÚLTIMO DÍA</b> · Oferta de Navidad, 50% de descuento: hoy pagas <b>US$ 19.99</b> · termina en <span class="cd" data-cd><span data-k="d">0d</span><span data-k="h">00h</span><span data-k="m">00m</span><span data-k="s">00s</span></span></div>
+<header class="w nav"><a class="brand" href="#topo"><img src="../../media/logo.png" alt="">Vidraceiro Pro</a><a class="btn" href="#oferta">Empezar ahora</a></header>
+
+<section class="hero"><div class="w hgrid">
+ <div>
+  <span class="eyebrow">Para vidrieros y aluminieros</span>
+  <h1>Tu cliente ve el trabajo <span class="g">terminado en 3D</span> antes de que cortes el vidrio.</h1>
+  <p class="sub">Mides, eliges el modelo y mandas un presupuesto profesional con proyecto en 3D por enlace, desde tu celular. El cliente lo abre, lo gira y lo aprueba. Cierras más trabajos, más rápido.</p>
+  <a class="btn gold" href="#oferta">Quiero cerrar más trabajos →</a>
+  <p class="oflin" data-promo>🎄 Último día: US$ 19.99 hoy, US$ 39.99 solo a partir del próximo mes.</p>
+  <ul class="trust"><li>Acceso inmediato por email</li><li>Garantía de 7 días</li><li>Cancela cuando quieras</li></ul>
+ </div>
+ <div class="phone"><video data-auto muted playsinline loop autoplay preload="auto" poster="../../media/v4/es/hero.jpg"><source src="../../media/v4/es/hero.mp4" type="video/mp4"></video></div>
+ <div class="stats"><div><b>+150</b><span>modelos en 3D</span></div><div><b>2 min</b><span>para mandar un presupuesto</span></div><div><b>1 enlace</b><span>que el cliente aprueba</span></div></div>
+</div></section>
+
+<div class="strip" aria-hidden="true"><div class="rail"><img src="../../media/p/box-abrir.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/box-2f.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/box-walkin.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/jan-4f.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/jan-abrir.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/porta-piv.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/porta-alu-correr.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/gc-frameless.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/gc-piscina.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/sac-cortina.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/fachada.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/cobertura.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/pergolado.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/esp-led-front.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/arm-vidro-giro.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/div.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/escada-vidro.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/churr-2lat.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/box-abrir.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/box-2f.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/box-walkin.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/jan-4f.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/jan-abrir.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/porta-piv.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/porta-alu-correr.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/gc-frameless.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/gc-piscina.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/sac-cortina.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/fachada.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/cobertura.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/pergolado.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/esp-led-front.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/arm-vidro-giro.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/div.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/escada-vidro.webp" alt="" loading="lazy" width="190" height="142"><img src="../../media/p/churr-2lat.webp" alt="" loading="lazy" width="190" height="142"></div></div>
+<p class="strip-cap w">Mamparas, ventanas, puertas, barandas, fachadas, espejos y mucho más</p>
+
+<section><div class="w">
+ <div class="head"><span class="tag">Como se hace hoy</span><h2>El trabajo se pierde <span class="g">en el presupuesto.</span></h2><p class="lede">Un dibujo en papel, un precio por WhatsApp y después silencio. El cliente no se imagina el trabajo, te compara con el más barato y desaparece.</p></div>
+ <div class="pain"><div class="card rv"><div class="ic">😶</div><b>“Lo voy a pensar”</b><p>El cliente no ve el trabajo, entonces no confía en el precio.</p></div><div class="card rv"><div class="ic">🧮</div><b>Horas haciendo cuentas</b><p>Medidas del vidrio, herrajes, ganancia… cada presupuesto te roba la noche.</p></div><div class="card rv"><div class="ic">📉</div><b>Pelea por precio</b><p>Sin nada para mostrar, lo único que se compara es el número.</p></div><div class="card rv"><div class="ic">📏</div><b>Errores de medida</b><p>Un descuento mal hecho en el vidrio y la ganancia se va.</p></div></div>
+ <div class="ba">
+  <figure class="bad rv"><img src="../../media/antes_es.jpg" alt="" loading="lazy"><figcaption>✕ Antes: un dibujo y un precio</figcaption></figure>
+  <figure class="good rv"><img src="../../media/v4/depois_es.jpg" alt="" loading="lazy"><figcaption>✓ Ahora: el proyecto en 3D, con las medidas</figcaption></figure>
+ </div>
+</div></section>
+
+<section style="background:linear-gradient(180deg,transparent,var(--p1) 15%,var(--p1) 85%,transparent)"><div class="w">
+ <div class="head c"><span class="tag">Cómo funciona</span><h2>Tres pasos. <span class="g">Pocos minutos.</span></h2></div>
+ <div class="steps"><div class="step rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../../media/v4/es/galeria.jpg"><source src="../../media/v4/es/galeria.mp4" type="video/mp4"></video></div><div class="tx"><span class="n">1</span><h3>Elige el modelo</h3><p>Más de 150 modelos: mamparas, ventanas, puertas, barandas, fachadas y mucho más.</p></div></div><div class="step rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../../media/v4/es/passo1.jpg"><source src="../../media/v4/es/passo1.mp4" type="video/mp4"></video></div><div class="tx"><span class="n">2</span><h3>Pon las medidas</h3><p>La app calcula cada vidrio, los herrajes, el costo y tu ganancia.</p></div></div><div class="step rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../../media/v4/es/passo3.jpg"><source src="../../media/v4/es/passo3.mp4" type="video/mp4"></video></div><div class="tx"><span class="n">3</span><h3>Manda el enlace</h3><p>El cliente lo abre en el celular, lo ve en 3D, lo gira y lo aprueba.</p></div></div></div>
+</div></section>
+
+<section><div class="w">
+ <div class="head c"><span class="tag">Lo que instalas</span><h2>Todo lo que instalas, <span class="g">listo en 3D.</span></h2><p class="lede">Vidrio y aluminio: eliges el modelo, pones la medida y listo.</p></div>
+ <div class="gal"><figure class="rv"><img src="../../media/p/box-abrir.webp" alt="Mampara batiente" loading="lazy"><figcaption>Mampara batiente</figcaption></figure><figure class="rv"><img src="../../media/p/box-2f.webp" alt="Mampara corrediza" loading="lazy"><figcaption>Mampara corrediza</figcaption></figure><figure class="rv"><img src="../../media/p/box-walkin.webp" alt="Mampara walk-in" loading="lazy"><figcaption>Mampara walk-in</figcaption></figure><figure class="rv"><img src="../../media/p/jan-4f.webp" alt="Ventanas corredizas" loading="lazy"><figcaption>Ventanas corredizas</figcaption></figure><figure class="rv"><img src="../../media/p/jan-abrir.webp" alt="Ventanas batientes" loading="lazy"><figcaption>Ventanas batientes</figcaption></figure><figure class="rv"><img src="../../media/p/porta-piv.webp" alt="Puertas pivotantes" loading="lazy"><figcaption>Puertas pivotantes</figcaption></figure><figure class="rv"><img src="../../media/p/porta-alu-correr.webp" alt="Puertas de aluminio" loading="lazy"><figcaption>Puertas de aluminio</figcaption></figure><figure class="rv"><img src="../../media/p/gc-frameless.webp" alt="Barandas de vidrio" loading="lazy"><figcaption>Barandas de vidrio</figcaption></figure><figure class="rv"><img src="../../media/p/gc-piscina.webp" alt="Cercos de piscina" loading="lazy"><figcaption>Cercos de piscina</figcaption></figure><figure class="rv"><img src="../../media/p/sac-cortina.webp" alt="Cierres de balcón" loading="lazy"><figcaption>Cierres de balcón</figcaption></figure><figure class="rv"><img src="../../media/p/fachada.webp" alt="Fachadas" loading="lazy"><figcaption>Fachadas</figcaption></figure><figure class="rv"><img src="../../media/p/cobertura.webp" alt="Techos de vidrio" loading="lazy"><figcaption>Techos de vidrio</figcaption></figure><figure class="rv"><img src="../../media/p/pergolado.webp" alt="Pérgolas" loading="lazy"><figcaption>Pérgolas</figcaption></figure><figure class="rv"><img src="../../media/p/esp-led-front.webp" alt="Espejos con LED" loading="lazy"><figcaption>Espejos con LED</figcaption></figure><figure class="rv"><img src="../../media/p/arm-vidro-giro.webp" alt="Muebles de vidrio" loading="lazy"><figcaption>Muebles de vidrio</figcaption></figure><figure class="rv"><img src="../../media/p/div.webp" alt="Divisiones de oficina" loading="lazy"><figcaption>Divisiones de oficina</figcaption></figure><figure class="rv"><img src="../../media/p/escada-vidro.webp" alt="Barandas de escalera" loading="lazy"><figcaption>Barandas de escalera</figcaption></figure><figure class="more rv"><img src="../../media/p/sac-gourmet.webp" alt="" loading="lazy"><img src="../../media/p/porta-camarao.webp" alt="" loading="lazy"><img src="../../media/p/gc-escada.webp" alt="" loading="lazy"><img src="../../media/p/esp-camarim.webp" alt="" loading="lazy"><figcaption><b>+150</b>modelos más</figcaption></figure></div>
+</div></section>
+
+<section style="background:linear-gradient(180deg,transparent,var(--p1) 15%,var(--p1) 85%,transparent)"><div class="w">
+ <div class="head c"><span class="tag">Dentro de la app</span><h2>Toda tu vidriería <span class="g">en el bolsillo.</span></h2></div>
+ <div class="feats"><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../../media/v4/es/f_orcamento.jpg"><source src="../../media/v4/es/f_orcamento.mp4" type="video/mp4"></video></div><div><b>Presupuesto en 2 minutos</b><p>Vidrio, herrajes y mano de obra calculados.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../../media/v4/es/f_lucro.jpg"><source src="../../media/v4/es/f_lucro.mp4" type="video/mp4"></video></div><div><b>Ganancia en cada trabajo</b><p>Ves tu margen antes de mandar el precio.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../../media/v4/es/f_pdf.jpg"><source src="../../media/v4/es/f_pdf.mp4" type="video/mp4"></video></div><div><b>PDF profesional</b><p>Con tu logo, listo para mandar.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../../media/v4/es/f_temperadora.jpg"><source src="../../media/v4/es/f_temperadora.mp4" type="video/mp4"></video></div><div><b>Pedido para la templadora</b><p>Cada vidrio con medida y recortes.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../../media/es/f_obras.jpg?v=3"><source src="../../media/es/f_obras.mp4?v=3" type="video/mp4"></video></div><div><b>Obras organizadas</b><p>Agenda, estado y cliente en un solo lugar.</p></div></div><div class="feat rv"><div class="v"><video data-auto muted playsinline loop preload="none" poster="../../media/es/f_painel.jpg?v=3"><source src="../../media/es/f_painel.mp4?v=3" type="video/mp4"></video></div><div><b>Tus números</b><p>Cuánto presupuestaste, cerraste y ganaste.</p></div></div></div>
+</div></section>
+
+<section><div class="w cli">
+ <div class="phone rv"><video data-auto muted playsinline loop preload="none" poster="../../media/v4/es/cliente.jpg"><source src="../../media/v4/es/cliente.mp4" type="video/mp4"></video></div>
+ <div><span class="tag">Lo que ve tu cliente</span><h2>El cliente abre el enlace, lo gira <span class="g">y lo aprueba.</span></h2><p class="lede">Sin instalar nada. Tu cliente ve el trabajo en 3D con las medidas, el precio y un botón para aprobar. Pareces la vidriería más grande de la ciudad.</p><ul class="ck"><li>Proyecto en 3D con medidas</li><li>Tu logo y tu contacto</li><li>Precio y forma de pago</li><li>Botón para aprobar</li></ul></div>
+</div></section>
+
+<section style="padding-top:10px"><div class="w">
+ <div class="head c"><h2>Con papel vs. <span class="g">con Vidraceiro Pro</span></h2></div>
+ <div class="vs rv"><div class="r hd"><div>Papel</div><div>Vidraceiro Pro</div></div><div class="r"><div>Dibujo en papel</div><div>Proyecto en 3D con medidas</div></div><div class="r"><div>Precio por WhatsApp</div><div>Enlace de presupuesto profesional</div></div><div class="r"><div>Cuentas de noche</div><div>Calculado en 2 minutos</div></div><div class="r"><div>“Lo voy a pensar”</div><div>El cliente aprueba en el enlace</div></div><div class="r"><div>Ganancia a ojo</div><div>Ganancia en cada trabajo</div></div></div>
+</div></section>
+
+<section class="offer" id="oferta"><div class="w">
+ <div class="head c"><span class="tag" data-promo>Último día de la oferta de Navidad</span><h2 data-promo>Hoy pagas la mitad. <span class="g">El precio completo, solo el próximo mes.</span></h2><h2 data-normal hidden>Un solo plan. <span class="g">Todo incluido.</span></h2><p class="lede">Todo incluido, celulares y computadoras sin límite, para ti y todo tu equipo.</p></div>
+ <div class="ocard">
+  <span class="rib" data-promo>🎄 Último día · −50%</span>
+  <div class="tog"><button type="button" data-cy="mensal" aria-pressed="true">Mensual</button><button type="button" data-cy="anual" aria-pressed="false">Anual<i>ahorra 38%</i></button></div>
+  <div class="pr" id="pr"></div>
+  <ul class="inc"><li>Todos los proyectos en 3D (más de 150 modelos)</li><li>Presupuesto, ganancia y PDF</li><li>Enlace para que el cliente apruebe</li><li>Pedido para la templadora</li><li>Obras, agenda y clientes</li><li>Celulares y computadoras sin límite</li><li>Soporte por WhatsApp</li></ul>
+  <button type="button" class="btn gold full" data-buy>Quiero Vidraceiro Pro →</button>
+  <p class="secure">🔒 Pago seguro con tarjeta · Acceso inmediato por email</p>
+  <p class="ends" data-promo>⏰ Último día · termina en <span class="cd" data-cd><span data-k="d">0d</span><span data-k="h">00h</span><span data-k="m">00m</span><span data-k="s">00s</span></span></p>
+ </div>
+</div></section>
+
+<section style="padding-top:6px"><div class="w">
+ <div class="gar rv"><div class="seal">7<small>DÍAS</small></div><div><h2>Úsalo 7 días. <span class="g">Si no te gusta, te devolvemos todo tu dinero.</span></h2><p>Sin preguntas y sin vueltas. Mandas un email y te devolvemos todo.</p></div></div>
+</div></section>
+
+<section style="padding-top:6px"><div class="w who">
+ <div class="card y"><h3>✓ Para quién es</h3><ul><li>Vidrieros y aluminieros que presupuestan por WhatsApp</li><li>Vidrierías que quieren parecer más grandes y profesionales</li><li>Quien ya se cansó de perder trabajos por precio</li></ul></div>
+ <div class="card n"><h3>✕ No es para ti si</h3><ul><li>No quieres usar el celular para trabajar</li><li>Ya cierras todos los presupuestos que mandas</li></ul></div>
+</div></section>
+
+<section><div class="w">
+ <div class="head c"><span class="tag">FAQ</span><h2>Lo que todo vidriero pregunta</h2></div>
+ <div class="faq"><details><summary>¿Funciona en mi celular?</summary><p>Sí. iPhone, Android y computadora. Sin instalación complicada: abres el enlace y lo agregas a la pantalla de inicio.</p></details><details><summary>¿Puedo usar la moneda de mi país?</summary><p>Sí. Eliges tu moneda y la unidad de medida (centímetros o pulgadas).</p></details><details><summary>¿Mi cliente tiene que instalar algo?</summary><p>No. Solo abre el enlace que le mandas, en cualquier celular.</p></details><details data-promo><summary>¿Cómo funciona la oferta de Navidad?</summary><p>Hoy es el último día. Si te suscribes ahora al plan mensual, pagas US$ 19.99 (50% de descuento). El precio completo, US$ 39.99/mes, empieza solo el próximo mes. Cancelas cuando quieras.</p></details><details><summary>¿Puedo cancelar?</summary><p>Sí, cuando quieras, sin multa. Y tienes 7 días para pedir todo tu dinero de vuelta.</p></details></div>
+</div></section>
+
+<section class="final"><div class="w">
+ <h2>Tu competencia ya manda en 3D. <span class="g">¿Y tú?</span></h2><p>Manda tu próximo presupuesto en 3D hoy mismo.</p>
+ <a class="btn gold" href="#oferta">Quiero cerrar más trabajos →</a>
+</div></section>
+
+<footer><div class="w"><a class="brand" href="#topo"><img src="../../media/logo.png" alt="">Vidraceiro Pro</a><span>Soporte: suportevidraceiropro@gmail.com</span><span>© 2026 Vidraceiro Pro</span></div></footer>
+<div class="dock" id="dock"><div><small>Vidraceiro Pro</small><b id="dock-p"></b></div><a class="btn gold" href="#oferta">Empezar ahora</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const L = {"br": false, "fim": "2026-12-25T02:59:59Z", "lang": "es", "sck": "pagina-latam", "opening": "Abriendo el pago…", "err": "No se pudo abrir el pago. Inténtalo de nuevo.", "net": "Sin conexión. Inténtalo de nuevo.", "d": "d", "h": "h", "m": "m", "s": "s", "full": "39.99", "promo": "19.99", "yr": "297", "per": "/mes", "per_yr": "/año", "first": "el primer mes", "first_s": "1er mes", "then": "US$ 39.99/mes solo a partir del próximo mes", "yr_eq": "= US$ 24.75/mes", "mo_short": "/mes"};
+const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-latam', KEY = 'sb_publishable_ufkP6XFtMjHhZoTOtbL-hg_Z9sAQmWT';
+(function(){
+ const fim = new Date(L.fim).getTime(), qs = new URLSearchParams(location.search);
+ const promo = () => Date.now() < fim || qs.get('promo') === '1';
+ let cy = 'mensal';
+ /* preço */
+ const pr = document.getElementById('pr'), dockP = document.getElementById('dock-p');
+ const pinta = () => {
+  if (L.br) { document.querySelectorAll('[data-m]').forEach(el => el.textContent = cy === 'anual' ? el.dataset.a : el.dataset.m); dockP.innerHTML = 'a partir de R$ 89,90/mês'; return; }
+  const p = promo();
+  document.querySelectorAll('[data-promo]').forEach(el => el.hidden = !p); document.querySelectorAll('[data-normal]').forEach(el => el.hidden = p);
+  document.getElementById('pbar').hidden = !p;
+  if (cy === 'anual') pr.innerHTML = '<div class="big"><span class="c">US$</span>' + L.yr + '<small>' + L.per_yr + '</small></div><div class="note">' + L.yr_eq + '</div>';
+  else if (p) pr.innerHTML = '<div class="old">US$ ' + L.full + L.per + '</div><div class="big"><span class="c">US$</span>' + L.promo + '</div><div class="note"><b>' + L.first + '</b> · ' + L.then + '</div>';
+  else pr.innerHTML = '<div class="big"><span class="c">US$</span>' + L.full + '<small>' + L.per + '</small></div>';
+  dockP.innerHTML = p ? '<s>US$ ' + L.full + '</s>US$ ' + L.promo + ' <small style="display:inline;font-size:11px">' + L.first_s + '</small>' : 'US$ ' + L.full + L.mo_short;
+ };
+ document.querySelectorAll('.tog button').forEach(b => b.onclick = () => { cy = b.dataset.cy; document.querySelectorAll('.tog button').forEach(x => x.setAttribute('aria-pressed', x === b)); pinta(); });
+ pinta();
+ /* contador */
+ const cds = document.querySelectorAll('[data-cd]');
+ const tick = () => {
+  let r = Math.max(0, fim - Date.now()); if (r <= 0 && promo() && qs.get('promo') !== '1') { pinta(); return; } if (r <= 0) { pinta(); return; }
+  const d = Math.floor(r / 864e5), h = Math.floor(r / 36e5) % 24, m = Math.floor(r / 6e4) % 60, s = Math.floor(r / 1e3) % 60, z = n => String(n).padStart(2, '0');
+  cds.forEach(c => { c.querySelector('[data-k=d]').textContent = d + L.d; c.querySelector('[data-k=d]').hidden = !d; c.querySelector('[data-k=h]').textContent = z(h) + L.h; c.querySelector('[data-k=m]').textContent = z(m) + L.m; c.querySelector('[data-k=s]').textContent = z(s) + L.s; });
+ };
+ if (!L.br) { tick(); setInterval(tick, 1000); }
+ /* vídeos tocam sozinhos quando aparecem */
+ const vis = new Set(), toca = v => { v.muted = true; if (v.paused) { const p = v.play(); if (p) p.catch(()=>{}); } };
+ const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { vis.add(v); v.preload = 'auto'; toca(v); } else { vis.delete(v); v.pause(); } }), {rootMargin:'150px 0px'});
+ document.querySelectorAll('video[data-auto]').forEach(v => { v.muted = true; vio.observe(v); });
+ const acorda = () => vis.forEach(toca); ['touchstart','click','scroll'].forEach(ev => addEventListener(ev, acorda, {passive:true}));
+ /* aparecer ao rolar */
+ const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('.rv').forEach(el => rio.observe(el));
+ /* aviso */
+ const toast = document.getElementById('toast'); let tt; const say = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 3200); };
+ /* comprar */
+ const qf = qs.get('funil'), FUNIL = /^[a-z0-9_-]{2,20}$/i.test(qf || '') ? qf : 'pagina';
+ document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.ab) return;
+  const utm = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => { const v = qs.get(k); if (v) utm[k] = v; });
+  if (!utm.sck) utm.sck = L.sck;
+  const t0 = b.innerHTML; b.dataset.ab = '1'; b.innerHTML = L.opening; const volta = () => { b.innerHTML = t0; delete b.dataset.ab; };
+  fetch(FN_LATAM, { method:'POST', headers:{'Content-Type':'application/json', apikey: KEY},
+   body: JSON.stringify({ plano:'equipe', metodo:'cartao', periodo: cy, moeda:'usd', lang: L.lang, utm, funil: FUNIL }) })
+   .then(r => r.json()).then(j => { if (j && j.url) { location.href = j.url; setTimeout(volta, 8000); } else { volta(); say(L.err); } })
+   .catch(() => { volta(); say(L.net); });
+ }));
+ /* Brasil: escolhe cartão ou Pix e abre o pagamento pela compra-site */
+ if (L.br) {
+  const FN = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-site';
+  const ps = document.getElementById('psheet');
+  const PRECO = {individual:{nome:'Individual', mensal:{c:'89,90', p:'99,90'}, anual:{c:'657', p:'657'}}, equipe:{nome:'Equipe', mensal:{c:'119,90', p:'129,90'}, anual:{c:'997', p:'997'}}};
+  document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+   const pl = b.dataset.pick, P = PRECO[pl], v = P[cy] || P.mensal, an = cy === 'anual', per = an ? '/ano' : '/mês';
+   document.getElementById('ps-tag').textContent = 'Plano ' + P.nome + (an ? ' · anual' : ' · mensal');
+   document.getElementById('ps-cv').textContent = 'R$ ' + v.c + per; document.getElementById('ps-pv').textContent = 'R$ ' + v.p + per;
+   ps.querySelectorAll('.ps-op').forEach(o => o.dataset.plan = pl); ps.hidden = false; document.body.style.overflow = 'hidden';
+  }));
+  const fecha = () => { ps.hidden = true; document.body.style.overflow = ''; };
+  document.getElementById('ps-x').onclick = fecha; ps.addEventListener('click', e => { if (e.target === ps) fecha(); });
+  ps.querySelectorAll('[data-plan]').forEach(b => b.addEventListener('click', () => {
+   if (b.dataset.ab) return;
+   const utm = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck'].forEach(k => { const v = qs.get(k); if (v) utm[k] = v; });
+   if (!utm.sck) utm.sck = L.sck;
+   try { if (window.fbq) fbq('trackSingle', '1586880086287607', 'InitiateCheckout', {currency:'BRL', content_name: b.dataset.plan + ' ' + cy + ' ' + b.dataset.metodo}); } catch(e) {}
+   const t0 = b.innerHTML; b.dataset.ab = '1'; b.innerHTML = L.opening; const volta = () => { b.innerHTML = t0; delete b.dataset.ab; };
+   fetch(FN, { method:'POST', headers:{'Content-Type':'application/json', apikey: KEY}, body: JSON.stringify({ plano: b.dataset.plan, metodo: b.dataset.metodo, periodo: cy, utm, funil: FUNIL }) })
+    .then(r => r.json()).then(j => { if (j && j.url) { location.href = j.url; setTimeout(volta, 8000); } else { volta(); say(L.err); } })
+    .catch(() => { volta(); say(L.net); });
+  }));
+  /* depoimentos: toque liga o som */
+  let tocando = null;
+  document.querySelectorAll('.wcard').forEach(c => { const v = c.querySelector('video'), b = c.querySelector('.wplay'); if (!v || !b) return;
+   b.addEventListener('click', () => { if (tocando && tocando !== v) { tocando.pause(); tocando.closest('.wcard').classList.remove('on'); } v.muted = false; v.loop = false; v.currentTime = 0; v.controls = true; c.classList.add('on'); tocando = v; v.play().catch(() => {}); });
+   v.addEventListener('ended', () => { c.classList.remove('on'); v.controls = false; }); });
+  const g5 = document.querySelector('.star video'); if (g5) new IntersectionObserver(es => es.forEach(e => { if (!g5.muted) return; if (e.isIntersecting) g5.play().catch(()=>{}); else g5.pause(); }), {threshold:.4}).observe(g5);
+ }
+ /* barra fixa */
+ const dock = document.getElementById('dock'); let passou = false, naOferta = false; const up = () => dock.classList.toggle('show', passou && !naOferta);
+ new IntersectionObserver(es => { passou = !es[0].isIntersecting; up(); }).observe(document.querySelector('.hero'));
+ new IntersectionObserver(es => { naOferta = es[0].isIntersecting; up(); }, {threshold:.1}).observe(document.getElementById('oferta'));
+})();
+</script>
+</body>
+</html>
