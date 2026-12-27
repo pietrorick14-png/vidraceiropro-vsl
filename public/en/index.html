@@ -304,6 +304,8 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
   if (L.br) { document.querySelectorAll('[data-m]').forEach(el => el.textContent = cy === 'anual' ? el.dataset.a : el.dataset.m); dockP.innerHTML = 'a partir de R$ 89,90/mês'; return; }
   const p = promo();
   document.querySelectorAll('[data-promo]').forEach(el => el.hidden = !p); document.querySelectorAll('[data-normal]').forEach(el => el.hidden = p);
+  /* no anual não tem desconto de fim de ano: some o "metade" e o "−50%" */
+  if (cy === 'anual') { document.querySelectorAll('.offer .head [data-promo], .offer .rib, .offer .ends').forEach(el => el.hidden = true); document.querySelectorAll('.offer .head [data-normal]').forEach(el => el.hidden = false); }
   document.getElementById('pbar').hidden = !p;
   if (cy === 'anual') pr.innerHTML = '<div class="big"><span class="c">US$</span>' + L.yr + '<small>' + L.per_yr + '</small></div><div class="note">' + L.yr_eq + '</div>';
   else if (p) pr.innerHTML = '<div class="old">US$ ' + L.full + L.per + '</div><div class="big"><span class="c">US$</span>' + L.promo + '</div><div class="note"><b>' + L.first + '</b> · ' + L.then + '</div>';
