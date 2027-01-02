@@ -91,6 +91,10 @@ footer a{color:var(--mu)}
 .fixo{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(11,13,15,0),rgba(11,13,15,.94) 30%);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
 .fixo.on{transform:none;visibility:visible}
 .fixo .btn{max-width:528px;margin:0 auto;min-height:54px;animation:none;font-size:16px}
+.cron{display:none;max-width:400px;margin:14px auto 0;padding:13px 14px;border-radius:14px;background:linear-gradient(90deg,#8f1226,#c92540);color:#fff;text-align:center;font-size:15px;line-height:1.35}
+.cron.on{display:block;animation:cron .45s ease-out}@keyframes cron{from{opacity:0;transform:translateY(10px)}}
+.cron b{color:#ffe08a}.cron .r{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px;font-size:13.5px}
+.cron .r span{background:rgba(0,0,0,.32);border-radius:7px;padding:6px 8px;font:700 17px/1 ui-monospace,Menlo,Consolas,monospace}
 </style>
 </head>
 <body>
@@ -107,6 +111,7 @@ footer a{color:var(--mu)}
  <div class="vsl" id="vsl">
   <vturb-smartplayer id="ab-6b3880d757532d2e302ce23b" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/b2dd1386-ac01-45b3-9dc5-89e5f052f76d/ab-test/6b3880d757532d2e302ce23b/player.js", s.async=!0,document.head.appendChild(s); </script>
  </div>
+ <div class="cron" id="cron">⏳ <b>50% off</b> your first month<div class="r">ends in <span>00h</span><span>00m</span><span>00s</span></div></div>
  <p class="som">🔊 <b>Turn on the sound</b> and watch until the end</p>
 
 </main>
@@ -122,6 +127,19 @@ footer a{color:var(--mu)}
  function utm(a){if(a.dataset.utm)return;a.dataset.utm='1';var wa=/(^|\.)(wa\.me|whatsapp\.com)$/i.test(a.hostname||'');
   if(a.href.indexOf('checkout=')<0)a.href+=(a.href.indexOf('?')<0?'?':'&')+'checkout=1';if(q&&!wa)a.href+='&'+q;}
  if('MutationObserver' in window){new MutationObserver(function(){[].forEach.call(document.querySelectorAll('.smartplayer-anchor-button'),utm);}).observe(document.body,{childList:true,subtree:true});}
+})();
+</script>
+<script>
+/* Cronômetro da oferta: aparece quando o botão do VTurb aparece */
+(function(){
+ var fim=new Date('2027-01-03T02:59:59Z').getTime(),c=document.getElementById('cron'),s=c.querySelectorAll('.r span'),on=false;
+ function z(n){return (n<10?'0':'')+n;}
+ function t(){
+  var r=fim-Date.now();if(r<=0){c.classList.remove('on');return clearInterval(i);}
+  if(!on){on=[].some.call(document.querySelectorAll('.smartplayer-anchor-button'),function(a){return a.offsetHeight>0;});if(on)c.classList.add('on');}
+  s[0].textContent=z(Math.floor(r/36e5))+'h';s[1].textContent=z(Math.floor(r/6e4)%60)+'m';s[2].textContent=z(Math.floor(r/1e3)%60)+'s';
+ }
+ var i=setInterval(t,500);t();
 })();
 </script>
 </body>
