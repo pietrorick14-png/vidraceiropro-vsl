@@ -328,6 +328,8 @@ const FN_LATAM = 'https://mffrtkdxldcgcatsqgnj.supabase.co/functions/v1/compra-l
  const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { vis.add(v); v.preload = 'auto'; toca(v); } else { vis.delete(v); v.pause(); } }), {rootMargin:'150px 0px'});
  document.querySelectorAll('video[data-auto]').forEach(v => { v.muted = true; vio.observe(v); });
  const acorda = () => vis.forEach(toca); ['touchstart','click','scroll'].forEach(ev => addEventListener(ev, acorda, {passive:true}));
+ /* vem-da-vsl: quem clica no botão da VSL cai direto na oferta */
+ if (qs.get('funil') === 'vsl') { L.sck = 'vsl-' + L.lang; const vai = () => { const o = document.getElementById('oferta'); if (o) o.scrollIntoView({block:'start'}); }; vai(); addEventListener('load', () => setTimeout(vai, 60)); }
  /* aparecer ao rolar */
  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
  document.querySelectorAll('.rv').forEach(el => rio.observe(el));
